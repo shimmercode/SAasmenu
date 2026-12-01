@@ -1,0 +1,23 @@
+// Accessibility foundations: focus visibility + reduced motion.
+
+:focus-visible {
+  outline: 2px solid var(--theme-accent, #2563eb);
+  outline-offset: 3px;
+  border-radius: var(--dm-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

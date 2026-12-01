@@ -1,0 +1,4 @@
+.dm-focus-ring:focus-visible {
+  outline: 2px solid var(--theme-accent, #2563eb);
+  outline-offset: 3px;
+}

@@ -1,0 +1,24 @@
+// Warm Craft tokens (paper warmth, earthy ink, terracotta).
+
+[data-theme="warm-craft"] {
+  --theme-bg: #f7f1e5;
+  --theme-bg-raised: #fffaf0;
+  --theme-surface: #efe6d4;
+  --theme-surface-soft: #e6dac3;
+  --theme-text: #3a2e22;
+  --theme-muted: #7d6f5c;
+  --theme-faint: #a8977f;
+  --theme-accent: #b4552d;
+  --theme-accent-soft: rgb(180 85 45 / 0.12);
+  --theme-olive: #6b7c4f;
+  --theme-line: rgb(58 46 34 / 0.14);
+  --theme-line-strong: rgb(58 46 34 / 0.28);
+  --theme-display-font: "Noto Naskh Arabic", "Vazirmatn", georgia, serif;
+  --theme-body-font: "Vazirmatn", "Noto Naskh Arabic", system-ui, sans-serif;
+  --theme-radius-card: 1rem;
+  --theme-radius-button: 999px;
+  --theme-radius-image: 1rem;
+  --theme-shadow-card: 0 10px 28px rgb(58 46 34 / 0.12);
+  --theme-shadow-dialog: 0 24px 64px rgb(58 46 34 / 0.22);
+  --theme-content-max: 70rem;
+}

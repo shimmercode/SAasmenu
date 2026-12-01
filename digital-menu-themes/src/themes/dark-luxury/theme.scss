@@ -1,0 +1,38 @@
+// Dark Luxury Editorial — theme stylesheet.
+// Imports design-system foundations + theme partials. No global leakage.
+
+@use "../../design-system/tokens/global" as ds-tokens-global;
+@use "../../design-system/tokens/typography" as tokens-typography;
+@use "../../design-system/tokens/spacing" as tokens-spacing;
+@use "../../design-system/tokens/radius" as ds-tokens-radius;
+@use "../../design-system/tokens/shadows" as ds-tokens-shadows;
+@use "../../design-system/tokens/motion" as tokens-motion;
+@use "../../design-system/tokens/z-index" as ds-tokens-z-index;
+@use "../../design-system/foundations/reset" as ds-foundations-reset;
+@use "../../design-system/foundations/typography" as ds-foundations-typography;
+@use "../../design-system/foundations/spacing" as ds-foundations-spacing;
+@use "../../design-system/foundations/layout" as ds-foundations-layout;
+@use "../../design-system/foundations/accessibility" as ds-foundations-accessibility;
+@use "../../design-system/foundations/motion" as ds-foundations-motion;
+@use "../../design-system/foundations/rtl" as ds-foundations-rtl;
+@use "../../design-system/utilities/visually-hidden" as ds-utilities-visually-hidden;
+@use "../../design-system/utilities/text-balance" as ds-utilities-text-balance;
+@use "../../design-system/utilities/safe-area" as ds-utilities-safe-area;
+@use "./tokens" as theme-tokens;
+@use "./styles/header" as theme-styles-header;
+@use "./styles/navigation" as theme-styles-navigation;
+@use "./styles/featured" as theme-styles-featured;
+@use "./styles/products" as theme-styles-products;
+@use "./styles/dialogs" as theme-styles-dialogs;
+@use "./styles/cart" as theme-styles-cart;
+@use "./styles/footer" as theme-styles-footer;
+@use "./styles/responsive" as theme-styles-responsive;
+@use "./styles/motion" as theme-styles-motion;
+
+// Theme root
+.theme-dark-luxury {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--theme-body-font);
+  min-height: 100vh;
+}

@@ -1,0 +1,9 @@
+// Spacing foundations: section rhythm + container.
+
+.dm-section {
+  padding-block: var(--dm-section-block);
+}
+
+.dm-stack > * + * {
+  margin-block-start: var(--dm-gap-md);
+}

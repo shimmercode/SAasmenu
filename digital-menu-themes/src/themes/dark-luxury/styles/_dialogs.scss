@@ -1,0 +1,73 @@
+// Dark Luxury — product dialog (full-bleed image, serif title, quiet price).
+
+.theme-dark-luxury .dl-dialog {
+  inline-size: min(92vw, 30rem);
+  max-block-size: 88dvh;
+  padding: 0;
+  border: 1px solid var(--theme-line-strong);
+  border-radius: var(--theme-radius-image);
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+  box-shadow: var(--theme-shadow-dialog);
+  overflow: hidden;
+}
+
+.theme-dark-luxury .dl-dialog::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.theme-dark-luxury .dl-dialog__media {
+  aspect-ratio: 16 / 10;
+  background: var(--theme-surface);
+}
+
+.theme-dark-luxury .dl-dialog__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.theme-dark-luxury .dl-dialog__body {
+  padding: var(--dm-space-6);
+}
+
+.theme-dark-luxury .dl-dialog__name {
+  font-family: var(--theme-display-font);
+  font-size: var(--dm-text-h3);
+  font-weight: 600;
+}
+
+.theme-dark-luxury .dl-dialog__description {
+  margin-block-start: var(--dm-space-3);
+  color: var(--theme-muted);
+  line-height: var(--dm-leading-relaxed);
+}
+
+.theme-dark-luxury .dl-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-4);
+  margin-block-start: var(--dm-space-6);
+}
+
+.theme-dark-luxury .dl-dialog__price {
+  font-family: var(--theme-display-font);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--theme-accent);
+}
+
+.theme-dark-luxury .dl-dialog__close {
+  position: absolute;
+  inset-block-start: var(--dm-space-3);
+  inset-inline-end: var(--dm-space-3);
+  display: grid;
+  place-items: center;
+  inline-size: var(--dm-touch-target);
+  block-size: var(--dm-touch-target);
+  border: 1px solid var(--theme-line-strong);
+  border-radius: 50%;
+  background: rgb(18 16 14 / 0.8);
+  color: var(--theme-text);
+}

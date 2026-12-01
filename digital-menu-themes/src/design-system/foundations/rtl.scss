@@ -1,0 +1,16 @@
+// RTL foundations: logical properties everywhere; protect Latin content.
+
+[dir="rtl"] .dm-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.dm-bidi-isolate {
+  unicode-bidi: isolate;
+}
+
+// Icons that must not mirror in RTL (clock, phone, cart, etc.) stay as-is;
+// directional arrows use logical transforms where needed.
+[dir="rtl"] .dm-icon-directional {
+  transform: scaleX(-1);
+}

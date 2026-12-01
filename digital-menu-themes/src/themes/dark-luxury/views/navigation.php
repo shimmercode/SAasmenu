@@ -1,0 +1,28 @@
+<?php
+/**
+ * Dark Luxury — sticky category navigation. Context: $menu.
+ */
+$visibleCategories = array();
+foreach ($menu['categories'] as $category) {
+    if (!empty($category['isVisible'])) {
+        $visibleCategories[] = $category;
+    }
+}
+if (empty($visibleCategories)) {
+    return;
+}
+?>
+<nav class="dl-nav" aria-label="دسته‌بندی‌ها">
+  <ul class="dl-nav__list">
+    <?php foreach ($visibleCategories as $index => $category): ?>
+    <li>
+      <button type="button"
+              class="dl-nav__link<?php echo $index === 0 ? ' is-active' : ''; ?>"
+              data-category-link="<?php echo attr($category['id']); ?>"
+              aria-current="<?php echo $index === 0 ? 'true' : 'false'; ?>">
+        <?php echo e($category['name']); ?>
+      </button>
+    </li>
+    <?php endforeach; ?>
+  </ul>
+</nav>

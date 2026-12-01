@@ -1,0 +1,11 @@
+// Spacing tokens alias the global scale for semantic use.
+
+:root {
+  --dm-gap-xs: var(--dm-space-1);
+  --dm-gap-sm: var(--dm-space-2);
+  --dm-gap-md: var(--dm-space-4);
+  --dm-gap-lg: var(--dm-space-6);
+  --dm-gap-xl: var(--dm-space-10);
+  --dm-section-block: clamp(var(--dm-space-10), 8vw, var(--dm-space-20));
+  --dm-inline-padding: clamp(var(--dm-space-4), 4vw, var(--dm-space-8));
+}

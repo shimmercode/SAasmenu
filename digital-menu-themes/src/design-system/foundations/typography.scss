@@ -1,0 +1,28 @@
+// Typography foundations (shared rules; themes set their own scale).
+
+body {
+  font-size: var(--dm-text-body);
+  line-height: var(--dm-leading-normal);
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--dm-leading-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+// Persian text must never use artificial letter-spacing (breaks joined glyphs).
+[dir="rtl"] {
+  letter-spacing: normal;
+}
+
+// Latin micro-labels may use tracking where a theme opts in.
+.dm-label-latin {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

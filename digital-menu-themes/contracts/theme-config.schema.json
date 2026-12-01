@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://saasmenu.example/contracts/theme-config.schema.json",
+  "title": "Per-restaurant theme configuration (validated against theme configSchema)",
+  "type": "object",
+  "description": "Only keys declared in the theme's configSchema are accepted. Unknown keys are dropped by ThemeConfig.",
+  "properties": {
+    "logoMode": { "type": "string", "enum": ["mark", "wordmark", "both", "hidden"] },
+    "showCover": { "type": "boolean" },
+    "showDescription": { "type": "boolean" },
+    "showFeatured": { "type": "boolean" },
+    "showProductImages": { "type": "boolean" },
+    "showPrices": { "type": "boolean" },
+    "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "fontChoice": { "type": "string", "enum": ["default", "serif", "sans"] }
+  }
+}

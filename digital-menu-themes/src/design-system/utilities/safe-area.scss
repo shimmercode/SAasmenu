@@ -1,0 +1,9 @@
+// Safe-area insets for notched devices (sticky bars, cart footers).
+
+.dm-safe-bottom {
+  padding-block-end: env(safe-area-inset-bottom, 0);
+}
+
+.dm-safe-top {
+  padding-block-start: env(safe-area-inset-top, 0);
+}

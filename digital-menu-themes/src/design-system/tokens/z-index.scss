@@ -1,0 +1,9 @@
+// Z-index tokens (controlled scale).
+
+:root {
+  --dm-z-base: 1;
+  --dm-z-sticky: 20;
+  --dm-z-overlay: 50;
+  --dm-z-dialog: 60;
+  --dm-z-toast: 70;
+}

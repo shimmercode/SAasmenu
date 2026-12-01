@@ -1,0 +1,17 @@
+// Layout foundations: content container + grid helpers.
+
+.dm-container {
+  width: 100%;
+  max-width: var(--dm-content-max);
+  margin-inline: auto;
+  padding-inline: var(--dm-inline-padding);
+}
+
+.dm-container--narrow {
+  max-width: var(--dm-content-narrow);
+}
+
+.dm-grid {
+  display: grid;
+  gap: var(--dm-gap-md);
+}

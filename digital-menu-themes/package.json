@@ -1,0 +1,53 @@
+{
+  "name": "digital-menu-themes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium multi-tenant QR digital menu theme subsystem (PHP rendering + TypeScript/SCSS themes, RTL-first Persian)",
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build-themes.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts",
+    "lint:styles": "stylelint \"src/**/*.scss\"",
+    "format:check": "prettier --check .",
+    "test": "tsx --test tests/unit/*.test.ts",
+    "test:browser": "playwright test tests/browser",
+    "test:visual": "playwright test tests/visual",
+    "test:a11y": "playwright test tests/accessibility",
+    "validate:themes": "node scripts/validate-theme-manifests.mjs",
+    "validate:assets": "node scripts/validate-assets.mjs",
+    "validate:isolation": "node scripts/check-theme-isolation.mjs",
+    "report:themes": "node scripts/generate-theme-report.mjs",
+    "prototypes": "node scripts/generate-prototypes.mjs",
+    "clean": "node scripts/clean-build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-naskh-arabic": "5.1.0",
+    "@fontsource/vazirmatn": "5.1.0",
+    "gsap": "3.12.5",
+    "lucide": "0.454.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.48.2",
+    "@types/node": "22.9.0",
+    "@typescript-eslint/eslint-plugin": "^8.57.1",
+    "@typescript-eslint/parser": "^8.57.1",
+    "autoprefixer": "10.4.20",
+    "axe-core": "4.10.2",
+    "eslint": "8.57.1",
+    "postcss": "8.4.47",
+    "prettier": "3.3.3",
+    "sass": "1.80.6",
+    "stylelint": "16.10.0",
+    "stylelint-config-standard-scss": "13.1.0",
+    "tsx": "4.19.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.10"
+  }
+}

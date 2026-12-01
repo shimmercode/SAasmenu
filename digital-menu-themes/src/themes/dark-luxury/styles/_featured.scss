@@ -1,0 +1,97 @@
+// Dark Luxury — featured dishes (large editorial blocks, alternating image side).
+
+.theme-dark-luxury .dl-featured {
+  max-width: var(--theme-content-max);
+  margin-inline: auto;
+  padding: var(--dm-space-8) var(--dm-inline-padding) var(--dm-space-4);
+}
+
+.theme-dark-luxury .dl-featured__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dm-space-4);
+  margin-block-end: var(--dm-space-6);
+}
+
+.theme-dark-luxury .dl-featured__heading-title {
+  font-family: var(--theme-display-font);
+  font-size: var(--dm-text-h2);
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+.theme-dark-luxury .dl-featured__heading-line {
+  flex: 1;
+  block-size: 1px;
+  background: var(--theme-line);
+}
+
+.theme-dark-luxury .dl-featured__item {
+  display: grid;
+  gap: var(--dm-space-5);
+  padding-block: var(--dm-space-6);
+  border-block-start: 1px solid var(--theme-line);
+}
+
+.theme-dark-luxury .dl-featured__item--reverse .dl-featured__media {
+  order: -1;
+}
+
+.theme-dark-luxury .dl-featured__media {
+  border-radius: var(--theme-radius-image);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--theme-surface);
+}
+
+.theme-dark-luxury .dl-featured__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform var(--dm-motion-slow) var(--dm-ease-standard);
+}
+
+.theme-dark-luxury .dl-featured__item:hover .dl-featured__media img {
+  transform: scale(1.03);
+}
+
+.theme-dark-luxury .dl-featured__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-3);
+}
+
+.theme-dark-luxury .dl-featured__kicker {
+  color: var(--theme-accent);
+  font-size: var(--dm-text-micro);
+  font-weight: 500;
+}
+
+.theme-dark-luxury .dl-featured__name {
+  font-family: var(--theme-display-font);
+  font-size: var(--dm-text-h3);
+  font-weight: 600;
+  color: var(--theme-text);
+}
+
+.theme-dark-luxury .dl-featured__description {
+  color: var(--theme-muted);
+  line-height: var(--dm-leading-relaxed);
+  max-inline-size: 56ch;
+}
+
+.theme-dark-luxury .dl-featured__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-4);
+  margin-block-start: auto;
+  padding-block-start: var(--dm-space-3);
+}
+
+.theme-dark-luxury .dl-featured__price {
+  font-family: var(--theme-display-font);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--theme-accent);
+}

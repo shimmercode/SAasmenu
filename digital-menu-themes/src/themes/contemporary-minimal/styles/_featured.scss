@@ -1,0 +1,82 @@
+// Contemporary Minimal — featured (asymmetric editorial blocks).
+
+.theme-contemporary-minimal .cm-featured {
+  max-width: var(--theme-content-max);
+  margin-inline: auto;
+  padding: var(--dm-space-8) var(--dm-inline-padding) var(--dm-space-4);
+}
+
+.theme-contemporary-minimal .cm-featured__heading-title {
+  font-size: var(--dm-text-h2);
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .cm-featured__heading-note {
+  margin-block-start: var(--dm-space-2);
+  color: var(--theme-muted);
+  font-size: var(--dm-text-small);
+}
+
+.theme-contemporary-minimal .cm-featured__item {
+  display: grid;
+  gap: var(--dm-space-5);
+  padding-block: var(--dm-space-8);
+  border-block-start: 1px solid var(--theme-line);
+}
+
+.theme-contemporary-minimal .cm-featured__media {
+  border-radius: var(--theme-radius-image);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--theme-surface);
+}
+
+.theme-contemporary-minimal .cm-featured__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform var(--dm-motion-slow) var(--dm-ease-standard);
+}
+
+.theme-contemporary-minimal .cm-featured__item:hover .cm-featured__media img {
+  transform: scale(1.03);
+}
+
+.theme-contemporary-minimal .cm-featured__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-3);
+}
+
+.theme-contemporary-minimal .cm-featured__kicker {
+  color: var(--theme-accent);
+  font-size: var(--dm-text-micro);
+  font-weight: 700;
+}
+
+.theme-contemporary-minimal .cm-featured__name {
+  font-size: var(--dm-text-h3);
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .cm-featured__description {
+  color: var(--theme-muted);
+  line-height: var(--dm-leading-relaxed);
+  max-inline-size: 56ch;
+}
+
+.theme-contemporary-minimal .cm-featured__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--dm-space-3);
+  margin-block-start: auto;
+  padding-block-start: var(--dm-space-3);
+}
+
+.theme-contemporary-minimal .cm-featured__price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}

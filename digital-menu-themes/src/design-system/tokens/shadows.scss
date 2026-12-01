@@ -1,0 +1,8 @@
+// Shadow levels. Restrained by default; themes may deepen for dark surfaces.
+
+:root {
+  --dm-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --dm-shadow-md: 0 4px 16px rgb(0 0 0 / 0.1);
+  --dm-shadow-lg: 0 12px 40px rgb(0 0 0 / 0.16);
+  --dm-shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.28);
+}

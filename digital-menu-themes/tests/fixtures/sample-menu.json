@@ -1,0 +1,249 @@
+{
+  "id": "cafe-noor-menu",
+  "restaurant": {
+    "id": "cafe-noor",
+    "name": "کافه نور",
+    "slug": "cafe-noor",
+    "logo": null,
+    "coverImage": { "src": "/prototypes/shared/assets/latte-top.jpg", "alt": "لته کلاسیک", "width": 1200, "height": 800 },
+    "description": "کافه‌ای دنج در قلب تهران با قهوه تخصصی، برانچ تازه و شیرینی‌های دست‌ساز. هر روز از ساعت ۸ صبح تا ۱۱ شب پذیرای شما هستیم.",
+    "address": "تهران، خیابان ولیعصر، بالاتر از پارک ساعی، پلاک ۱۲",
+    "phone": "+982188776655",
+    "openingHours": [
+      { "day": "شنبه تا پنجشنبه", "open": "۸:۰۰", "close": "۲۳:۰۰" },
+      { "day": "جمعه", "open": "۹:۰۰", "close": "۲۳:۰۰" }
+    ],
+    "socialLinks": [
+      { "label": "اینستاگرام", "url": "https://instagram.com/cafenoor" },
+      { "label": "تلگرام", "url": "https://t.me/cafenoor" }
+    ],
+    "currency": { "code": "IRR", "symbol": "تومان", "displayName": "تومان", "minorUnit": 0, "numeralSystem": "persian" },
+    "locale": "fa-IR",
+    "direction": "rtl"
+  },
+  "categories": [
+    {
+      "id": "breakfast",
+      "name": "صبحانه و برانچ",
+      "description": "شروع روز با طعم‌های تازه و سالم",
+      "image": null,
+      "sortOrder": 1,
+      "isVisible": true,
+      "products": [
+        {
+          "id": "avocado-toast",
+          "categoryId": "breakfast",
+          "name": "تست آووکادو با تخم‌مرغ",
+          "description": "نان تست خمیرترش، آووکادوی تازه، تخم‌مرغ عسلی و دانه‌های کنجد",
+          "image": { "src": "/prototypes/shared/assets/avocado-toast.jpg", "alt": "تست آووکادو", "width": 800, "height": 1000 },
+          "price": 185000,
+          "compareAtPrice": 220000,
+          "isAvailable": true,
+          "isFeatured": true,
+          "isNew": false,
+          "allergens": ["گلوتن", "تخم‌مرغ"],
+          "options": [],
+          "sortOrder": 1
+        },
+        {
+          "id": "butter-croissant",
+          "categoryId": "breakfast",
+          "name": "کرواسان کره‌ای",
+          "description": "کرواسان لایه‌لایه با کره فرانسوی، پخت تازه هر صبح",
+          "image": { "src": "/prototypes/shared/assets/croissant.jpg", "alt": "کرواسان کره‌ای", "width": 800, "height": 600 },
+          "price": 95000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": true,
+          "isNew": false,
+          "allergens": ["گلوتن", "لبنیات"],
+          "options": [],
+          "sortOrder": 2
+        },
+        {
+          "id": "veggie-omelette",
+          "categoryId": "breakfast",
+          "name": "املت سبزیجات با نان تست",
+          "description": "",
+          "image": null,
+          "price": 145000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": false,
+          "isNew": false,
+          "allergens": ["تخم‌مرغ"],
+          "options": [],
+          "sortOrder": 3
+        },
+        {
+          "id": "quinoa-salad",
+          "categoryId": "breakfast",
+          "name": "سالاد کینوا و آووکادو",
+          "description": "کینوا، آووکادو، گوجه گیلاسی و سس لیمو ترش",
+          "image": { "src": "/prototypes/shared/assets/avocado-plate.jpg", "alt": "سالاد کینوا", "width": 800, "height": 1000 },
+          "price": 165000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": false,
+          "isNew": false,
+          "allergens": [],
+          "options": [],
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "coffee",
+      "name": "قهوه و نوشیدنی",
+      "description": "قهوه تخصصی با دانه‌های تازه‌رست",
+      "image": null,
+      "sortOrder": 2,
+      "isVisible": true,
+      "products": [
+        {
+          "id": "classic-latte",
+          "categoryId": "coffee",
+          "name": "لته کلاسیک",
+          "description": "اسپرسوی دو شات با شیر بخار‌دیده و طرح لته‌آرت",
+          "image": { "src": "/prototypes/shared/assets/latte.jpg", "alt": "لته کلاسیک", "width": 800, "height": 1000 },
+          "price": 85000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": true,
+          "isNew": false,
+          "allergens": ["لبنیات"],
+          "options": [
+            { "id": "size", "name": "سایز", "required": true, "options": [
+              { "id": "small", "label": "کوچک", "priceDelta": 0 },
+              { "id": "large", "label": "بزرگ", "priceDelta": 15000 }
+            ]}
+          ],
+          "sortOrder": 1
+        },
+        {
+          "id": "cappuccino",
+          "categoryId": "coffee",
+          "name": "کاپوچینو",
+          "description": "",
+          "image": { "src": "/prototypes/shared/assets/latte-wood.jpg", "alt": "کاپوچینو", "width": 800, "height": 600 },
+          "price": 80000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": false,
+          "isNew": false,
+          "allergens": ["لبنیات"],
+          "options": [],
+          "sortOrder": 2
+        },
+        {
+          "id": "iced-latte",
+          "categoryId": "coffee",
+          "name": "آیس لته",
+          "description": "لته سرد با یخ و شیر تازه",
+          "image": { "src": "/prototypes/shared/assets/latte-top.jpg", "alt": "آیس لته", "width": 800, "height": 600 },
+          "price": 90000,
+          "compareAtPrice": null,
+          "isAvailable": false,
+          "isFeatured": false,
+          "isNew": false,
+          "allergens": ["لبنیات"],
+          "options": [],
+          "sortOrder": 3
+        },
+        {
+          "id": "strawberry-smoothie",
+          "categoryId": "coffee",
+          "name": "اسموتی توت‌فرنگی",
+          "description": "توت‌فرنگی تازه، موز و ماست یونانی",
+          "image": { "src": "/prototypes/shared/assets/strawberry-smoothie.jpg", "alt": "اسموتی توت‌فرنگی", "width": 800, "height": 600 },
+          "price": 110000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": false,
+          "isNew": true,
+          "allergens": ["لبنیات"],
+          "options": [],
+          "sortOrder": 4
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "name": "غذای اصلی و دسر",
+      "description": "از استیک گریل‌شده تا شیرینی‌های دست‌ساز",
+      "image": null,
+      "sortOrder": 3,
+      "isVisible": true,
+      "products": [
+        {
+          "id": "belgian-chocolate-cake",
+          "categoryId": "dessert",
+          "name": "کیک شکلات بلژیکی",
+          "description": "کیک شکلات تلخ با گاناش شکلات و مغز فندق",
+          "image": { "src": "/prototypes/shared/assets/chocolate.jpg", "alt": "کیک شکلات بلژیکی", "width": 800, "height": 600 },
+          "price": 135000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": true,
+          "isNew": false,
+          "allergens": ["گلوتن", "لبنیات", "مغزها"],
+          "options": [],
+          "sortOrder": 1
+        },
+        {
+          "id": "tiramisu",
+          "categoryId": "dessert",
+          "name": "تیرامیسو کلاسیک",
+          "description": "ماسکارپونه، قهوه اسپرسو و پودر کاکائو",
+          "image": { "src": "/prototypes/shared/assets/steak-plate.jpg", "alt": "تیرامیسو", "width": 800, "height": 600 },
+          "price": 125000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": false,
+          "isNew": false,
+          "allergens": ["گلوتن", "لبنیات", "تخم‌مرغ"],
+          "options": [],
+          "sortOrder": 2
+        },
+        {
+          "id": "almond-croissant",
+          "categoryId": "dessert",
+          "name": "کرواسان بادامی",
+          "description": "کرواسان با کرم بادام و پرک بادام بوداده",
+          "image": { "src": "/prototypes/shared/assets/croissant-layers.jpg", "alt": "کرواسان بادامی", "width": 800, "height": 600 },
+          "price": 115000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": false,
+          "isNew": true,
+          "allergens": ["گلوتن", "لبنیات", "مغزها"],
+          "options": [],
+          "sortOrder": 3
+        },
+        {
+          "id": "grilled-steak",
+          "categoryId": "dessert",
+          "name": "استیک گریل‌شده با سس قارچ",
+          "description": "فیله گوساله گریل‌شده با سس قارچ جنگلی و سبزیجات فصلی",
+          "image": { "src": "/prototypes/shared/assets/steak.jpg", "alt": "استیک گریل‌شده", "width": 800, "height": 600 },
+          "price": 485000,
+          "compareAtPrice": null,
+          "isAvailable": true,
+          "isFeatured": false,
+          "isNew": false,
+          "allergens": [],
+          "options": [],
+          "sortOrder": 4
+        }
+      ]
+    }
+  ],
+  "featuredProducts": [],
+  "settings": {
+    "themeId": "contemporary-minimal",
+    "themeConfig": {},
+    "orderingEnabled": true,
+    "showPrices": true,
+    "showUnavailableProducts": true
+  }
+}

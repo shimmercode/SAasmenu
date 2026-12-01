@@ -1,0 +1,85 @@
+// Gallery review tool styles (not part of production themes).
+
+.gallery {
+  font-family: "Vazirmatn", system-ui, sans-serif;
+  background: #f6f4ef;
+  color: #1c1b18;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+.gallery__header {
+  max-width: 72rem;
+  margin-inline: auto;
+  margin-block-end: 2rem;
+}
+
+.gallery__title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.gallery__subtitle {
+  margin-block-start: 0.5rem;
+  color: #6f6c63;
+}
+
+.gallery__grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gallery-card {
+  background: #fff;
+  border: 1px solid rgb(28 27 24 / 0.1);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gallery-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.gallery-card__desc {
+  color: #6f6c63;
+  line-height: 1.8;
+}
+
+.gallery-card__meta,
+.gallery-card__tags {
+  font-size: 0.8125rem;
+  color: #a3a097;
+}
+
+.gallery-card__link {
+  margin-block-start: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  border-radius: 999px;
+  background: #2e5e4e;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gallery__footer {
+  max-width: 72rem;
+  margin-inline: auto;
+  margin-block-start: 2rem;
+  color: #a3a097;
+  font-size: 0.8125rem;
+}

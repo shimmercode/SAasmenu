@@ -1,0 +1,22 @@
+// Typography tokens. Persian line heights are generous; no letter-spacing on
+// Persian text (it breaks joined glyphs). Latin micro-labels may use tracking.
+
+:root {
+  --dm-font-sans: "Vazirmatn", "Noto Naskh Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dm-font-serif: "Noto Naskh Arabic", "Vazirmatn", georgia, serif;
+
+  // Fluid type scale (clamp-based; themes tune per-role values)
+  --dm-text-display: clamp(2rem, 6vw, 3.5rem);
+  --dm-text-h1: clamp(1.75rem, 4.5vw, 2.5rem);
+  --dm-text-h2: clamp(1.375rem, 3.5vw, 2rem);
+  --dm-text-h3: clamp(1.125rem, 2.5vw, 1.5rem);
+  --dm-text-body: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  --dm-text-small: 0.875rem;
+  --dm-text-micro: 0.75rem;
+  --dm-leading-tight: 1.35;
+  --dm-leading-normal: 1.7;
+  --dm-leading-relaxed: 1.9;
+  --dm-weight-regular: 400;
+  --dm-weight-medium: 500;
+  --dm-weight-bold: 700;
+}

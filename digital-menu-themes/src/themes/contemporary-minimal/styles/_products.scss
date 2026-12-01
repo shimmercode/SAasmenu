@@ -1,0 +1,153 @@
+// Contemporary Minimal — typographic product lists (no cards, generous air).
+
+.theme-contemporary-minimal .cm-categories {
+  max-width: var(--theme-content-max);
+  margin-inline: auto;
+  padding: var(--dm-space-4) var(--dm-inline-padding) var(--dm-space-16);
+}
+
+.theme-contemporary-minimal .cm-category {
+  padding-block-start: var(--dm-space-12);
+  scroll-margin-block-start: 7.5rem;
+}
+
+.theme-contemporary-minimal .cm-category__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dm-space-4);
+  margin-block-end: var(--dm-space-6);
+}
+
+.theme-contemporary-minimal .cm-category__index {
+  font-size: var(--dm-text-h2);
+  font-weight: 700;
+  color: var(--theme-accent);
+  line-height: 1;
+}
+
+.theme-contemporary-minimal .cm-category__title {
+  font-size: var(--dm-text-h2);
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .cm-category__description {
+  color: var(--theme-muted);
+  font-size: var(--dm-text-small);
+  line-height: var(--dm-leading-relaxed);
+  max-inline-size: 60ch;
+  margin-block-end: var(--dm-space-4);
+}
+
+.theme-contemporary-minimal .cm-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--dm-space-2) var(--dm-space-4);
+  align-items: baseline;
+  padding-block: var(--dm-space-4);
+  border-block-start: 1px solid var(--theme-line);
+}
+
+.theme-contemporary-minimal .cm-item__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--dm-space-2) var(--dm-space-3);
+}
+
+.theme-contemporary-minimal .cm-item__name {
+  font-size: var(--dm-text-body);
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .cm-item__badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent);
+  font-size: var(--dm-text-micro);
+  font-weight: 700;
+}
+
+.theme-contemporary-minimal .cm-item__description {
+  flex-basis: 100%;
+  color: var(--theme-muted);
+  font-size: var(--dm-text-small);
+  line-height: var(--dm-leading-relaxed);
+}
+
+.theme-contemporary-minimal .cm-item__price {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--theme-text);
+  white-space: nowrap;
+}
+
+.theme-contemporary-minimal .cm-item__compare {
+  color: var(--theme-faint);
+  font-size: var(--dm-text-small);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.theme-contemporary-minimal .cm-item__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--dm-space-2);
+  margin-block-start: var(--dm-space-2);
+}
+
+.theme-contemporary-minimal .cm-item__open {
+  min-block-size: var(--dm-touch-target);
+  padding-inline: var(--dm-space-4);
+  border: 1px solid var(--theme-line-strong);
+  border-radius: var(--theme-radius-button);
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+  font-size: var(--dm-text-small);
+  transition:
+    border-color var(--dm-motion-fast) var(--dm-ease-standard),
+    background var(--dm-motion-fast) var(--dm-ease-standard);
+}
+
+.theme-contemporary-minimal .cm-item__open:hover {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+}
+
+.theme-contemporary-minimal .cm-item__add {
+  min-block-size: var(--dm-touch-target);
+  padding-inline: var(--dm-space-4);
+  border: 1px solid var(--theme-accent);
+  border-radius: var(--theme-radius-button);
+  background: var(--theme-accent);
+  color: #fff;
+  font-size: var(--dm-text-small);
+  font-weight: 700;
+  transition: background var(--dm-motion-fast) var(--dm-ease-standard);
+}
+
+.theme-contemporary-minimal .cm-item__add:hover {
+  background: #25503f;
+}
+
+.theme-contemporary-minimal .cm-item--unavailable {
+  opacity: 0.55;
+}
+
+.theme-contemporary-minimal .cm-item--unavailable .cm-item__name {
+  text-decoration: line-through;
+  text-decoration-color: var(--theme-faint);
+}
+
+.theme-contemporary-minimal .cm-item__unavailable-label {
+  color: var(--theme-faint);
+  font-size: var(--dm-text-micro);
+}
+
+.theme-contemporary-minimal .cm-category__empty {
+  color: var(--theme-faint);
+  font-size: var(--dm-text-small);
+  padding-block: var(--dm-space-4);
+}

@@ -1,0 +1,50 @@
+// Contemporary Minimal — footer (airy, left-aligned editorial).
+
+.theme-contemporary-minimal .cm-footer {
+  border-block-start: 1px solid var(--theme-line);
+  padding: var(--dm-space-10) var(--dm-inline-padding) var(--dm-space-12);
+}
+
+.theme-contemporary-minimal .cm-footer__inner {
+  max-width: var(--theme-content-max);
+  margin-inline: auto;
+}
+
+.theme-contemporary-minimal .cm-footer__name {
+  font-size: var(--dm-text-h3);
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .cm-footer__meta {
+  margin-block-start: var(--dm-space-3);
+  color: var(--theme-muted);
+  font-size: var(--dm-text-small);
+  line-height: var(--dm-leading-relaxed);
+}
+
+.theme-contemporary-minimal .cm-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dm-space-2);
+  margin-block-start: var(--dm-space-5);
+}
+
+.theme-contemporary-minimal .cm-footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dm-space-2);
+  min-block-size: var(--dm-touch-target);
+  padding-inline: var(--dm-space-4);
+  border: 1px solid var(--theme-line-strong);
+  border-radius: var(--theme-radius-button);
+  color: var(--theme-text);
+  font-size: var(--dm-text-small);
+  text-decoration: none;
+}
+
+.theme-contemporary-minimal .cm-footer__note {
+  margin-block-start: var(--dm-space-6);
+  color: var(--theme-faint);
+  font-size: var(--dm-text-micro);
+}

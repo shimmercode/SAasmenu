@@ -1,0 +1,73 @@
+// Warm Craft — product dialog (warm sheet, arch image).
+
+.theme-warm-craft .wc-dialog {
+  inline-size: min(92vw, 30rem);
+  max-block-size: 88dvh;
+  padding: 0;
+  border: 1px solid var(--theme-line);
+  border-radius: var(--theme-radius-image);
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+  box-shadow: var(--theme-shadow-dialog);
+  overflow: hidden;
+}
+
+.theme-warm-craft .wc-dialog::backdrop {
+  background: rgb(58 46 34 / 0.5);
+}
+
+.theme-warm-craft .wc-dialog__media {
+  aspect-ratio: 16 / 10;
+  background: var(--theme-surface);
+}
+
+.theme-warm-craft .wc-dialog__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.theme-warm-craft .wc-dialog__body {
+  padding: var(--dm-space-6);
+}
+
+.theme-warm-craft .wc-dialog__name {
+  font-family: var(--theme-display-font);
+  font-size: var(--dm-text-h3);
+  font-weight: 700;
+}
+
+.theme-warm-craft .wc-dialog__description {
+  margin-block-start: var(--dm-space-3);
+  color: var(--theme-muted);
+  line-height: var(--dm-leading-relaxed);
+}
+
+.theme-warm-craft .wc-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-4);
+  margin-block-start: var(--dm-space-6);
+}
+
+.theme-warm-craft .wc-dialog__price {
+  font-family: var(--theme-display-font);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--theme-accent);
+}
+
+.theme-warm-craft .wc-dialog__close {
+  position: absolute;
+  inset-block-start: var(--dm-space-3);
+  inset-inline-end: var(--dm-space-3);
+  display: grid;
+  place-items: center;
+  inline-size: var(--dm-touch-target);
+  block-size: var(--dm-touch-target);
+  border: 1px solid var(--theme-line);
+  border-radius: 50%;
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+}

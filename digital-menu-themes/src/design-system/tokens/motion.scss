@@ -1,0 +1,9 @@
+// Motion tokens (mirror design/MOTION-DESIGN-SYSTEM.md).
+
+:root {
+  --dm-motion-micro: var(--dm-duration-micro);
+  --dm-motion-fast: var(--dm-duration-fast);
+  --dm-motion-normal: var(--dm-duration-normal);
+  --dm-motion-slow: var(--dm-duration-slow);
+  --dm-motion-editorial: var(--dm-duration-editorial);
+}

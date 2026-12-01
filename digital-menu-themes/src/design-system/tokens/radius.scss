@@ -1,0 +1,7 @@
+// Radius tokens. Themes map --theme-radius-* to these primitives.
+
+:root {
+  --dm-radius-card: var(--dm-radius-md);
+  --dm-radius-button: var(--dm-radius-pill);
+  --dm-radius-image: var(--dm-radius-lg);
+}

@@ -1,0 +1,57 @@
+// Contemporary Minimal — responsive composition.
+
+@media (min-width: 768px) {
+  .theme-contemporary-minimal .cm-intro {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--dm-space-10);
+    align-items: center;
+  }
+
+  .theme-contemporary-minimal .cm-intro__cover {
+    margin-block-start: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .theme-contemporary-minimal .cm-featured__item {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: var(--dm-space-10);
+  }
+
+  .theme-contemporary-minimal .cm-cart {
+    inset-inline-end: 0;
+    inset-inline-start: auto;
+    inset-block-end: 0;
+    inline-size: min(24rem, 92vw);
+    block-size: 100dvh;
+    max-block-size: none;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--theme-line);
+    border-radius: 0;
+    transform: translateX(-105%);
+  }
+
+  [dir="rtl"] .theme-contemporary-minimal .cm-cart {
+    transform: translateX(105%);
+  }
+
+  .theme-contemporary-minimal .cm-cart.is-open {
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .theme-contemporary-minimal .cm-categories {
+    padding-block-start: var(--dm-space-8);
+  }
+
+  .theme-contemporary-minimal .cm-item {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .theme-contemporary-minimal .cm-item__actions {
+    grid-column: auto;
+    margin-block-start: 0;
+  }
+}

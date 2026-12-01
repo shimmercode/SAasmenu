@@ -1,0 +1,30 @@
+// Dark Luxury — motion specifics (GSAP intro + CSS reveals).
+
+.theme-dark-luxury [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dm-motion-slow) var(--dm-ease-standard),
+    transform var(--dm-motion-slow) var(--dm-ease-standard);
+}
+
+.theme-dark-luxury [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.theme-dark-luxury .dl-intro__title,
+.theme-dark-luxury .dl-intro__meta {
+  will-change: opacity, transform;
+}
+
+.theme-dark-luxury .dl-intro__cover {
+  will-change: clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-dark-luxury [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

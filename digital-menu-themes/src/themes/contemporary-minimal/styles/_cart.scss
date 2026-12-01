@@ -1,0 +1,108 @@
+// Contemporary Minimal — cart panel (clean sheet).
+
+.theme-contemporary-minimal .cm-cart {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--dm-z-overlay);
+  background: var(--theme-bg-raised);
+  border-block-start: 1px solid var(--theme-line);
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: var(--theme-shadow-dialog);
+  transform: translateY(105%);
+  transition: transform var(--dm-motion-normal) var(--dm-ease-standard);
+  max-block-size: 80dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.theme-contemporary-minimal .cm-cart.is-open {
+  transform: none;
+}
+
+.theme-contemporary-minimal .cm-cart__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--dm-space-4) var(--dm-space-5);
+  border-block-end: 1px solid var(--theme-line);
+}
+
+.theme-contemporary-minimal .cm-cart__title {
+  font-size: var(--dm-text-h3);
+  font-weight: 700;
+}
+
+.theme-contemporary-minimal .cm-cart__items {
+  overflow-y: auto;
+  padding: var(--dm-space-4) var(--dm-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dm-space-4);
+}
+
+.theme-contemporary-minimal .cm-cart__empty {
+  color: var(--theme-muted);
+  text-align: center;
+  padding-block: var(--dm-space-8);
+}
+
+.theme-contemporary-minimal .cm-cart__footer {
+  padding: var(--dm-space-4) var(--dm-space-5);
+  border-block-start: 1px solid var(--theme-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-4);
+}
+
+.theme-contemporary-minimal .cm-cart__total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .dm-cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-4);
+}
+
+.theme-contemporary-minimal .dm-cart-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.theme-contemporary-minimal .dm-cart-item__name {
+  font-weight: 700;
+}
+
+.theme-contemporary-minimal .dm-cart-item__price {
+  color: var(--theme-muted);
+  font-size: var(--dm-text-small);
+}
+
+.theme-contemporary-minimal .dm-cart-item__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dm-space-2);
+}
+
+.theme-contemporary-minimal .dm-cart-item__btn,
+.theme-contemporary-minimal .dm-cart-item__remove {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid var(--theme-line-strong);
+  border-radius: 50%;
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .dm-cart-item__qty {
+  min-inline-size: 1.5rem;
+  text-align: center;
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://saasmenu.example/contracts/menu-data.schema.json",
+  "title": "Normalized public menu data (Layer B output / Layer D input)",
+  "type": "object",
+  "required": ["id", "restaurant", "categories", "settings"],
+  "properties": {
+    "id": { "type": "string" },
+    "restaurant": { "$ref": "#/definitions/Restaurant" },
+    "categories": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/MenuCategory" }
+    },
+    "featuredProducts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/Product" }
+    },
+    "settings": { "$ref": "#/definitions/MenuSettings" }
+  },
+  "definitions": {
+    "ImageAsset": {
+      "type": "object",
+      "required": ["src"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1 },
+        "alt": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "CurrencyConfig": {
+      "type": "object",
+      "required": ["code", "symbol"],
+      "properties": {
+        "code": { "type": "string" },
+        "symbol": { "type": "string" },
+        "displayName": { "type": "string" },
+        "minorUnit": { "type": "integer", "minimum": 0 },
+        "numeralSystem": { "type": "string", "enum": ["persian", "latin"] }
+      }
+    },
+    "OpeningHour": {
+      "type": "object",
+      "properties": {
+        "day": { "type": "string" },
+        "open": { "type": "string" },
+        "close": { "type": "string" }
+      }
+    },
+    "SocialLink": {
+      "type": "object",
+      "required": ["label", "url"],
+      "properties": {
+        "label": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "Restaurant": {
+      "type": "object",
+      "required": ["id", "name", "currency", "locale", "direction"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string" },
+        "logo": { "anyOf": [{ "$ref": "#/definitions/ImageAsset" }, { "type": "null" }] },
+        "coverImage": { "anyOf": [{ "$ref": "#/definitions/ImageAsset" }, { "type": "null" }] },
+        "description": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "openingHours": { "type": "array", "items": { "$ref": "#/definitions/OpeningHour" } },
+        "socialLinks": { "type": "array", "items": { "$ref": "#/definitions/SocialLink" } },
+        "currency": { "$ref": "#/definitions/CurrencyConfig" },
+        "locale": { "type": "string" },
+        "direction": { "type": "string", "enum": ["rtl", "ltr"] }
+      }
+    },
+    "ProductOptionGroup": {
+      "type": "object",
+      "required": ["id", "name", "options"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "required": { "type": "boolean" },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "priceDelta": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "Product": {
+      "type": "object",
+      "required": ["id", "categoryId", "name", "price", "isAvailable", "sortOrder"],
+      "properties": {
+        "id": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "image": { "anyOf": [{ "$ref": "#/definitions/ImageAsset" }, { "type": "null" }] },
+        "price": { "type": "number", "minimum": 0 },
+        "compareAtPrice": { "type": ["number", "null"], "minimum": 0 },
+        "isAvailable": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "allergens": { "type": "array", "items": { "type": "string" } },
+        "options": { "type": "array", "items": { "$ref": "#/definitions/ProductOptionGroup" } },
+        "sortOrder": { "type": "integer" }
+      }
+    },
+    "MenuCategory": {
+      "type": "object",
+      "required": ["id", "name", "sortOrder", "isVisible", "products"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "image": { "anyOf": [{ "$ref": "#/definitions/ImageAsset" }, { "type": "null" }] },
+        "sortOrder": { "type": "integer" },
+        "isVisible": { "type": "boolean" },
+        "products": { "type": "array", "items": { "$ref": "#/definitions/Product" } }
+      }
+    },
+    "MenuSettings": {
+      "type": "object",
+      "required": ["themeId", "orderingEnabled", "showPrices", "showUnavailableProducts"],
+      "properties": {
+        "themeId": { "type": "string" },
+        "themeConfig": { "type": "object" },
+        "orderingEnabled": { "type": "boolean" },
+        "showPrices": { "type": "boolean" },
+        "showUnavailableProducts": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+// Warm Craft — footer (warm, centered, scalloped top edge).
+
+.theme-warm-craft .wc-footer {
+  border-block-start: 1px solid var(--theme-line);
+  padding: var(--dm-space-10) var(--dm-inline-padding) var(--dm-space-12);
+  text-align: center;
+  background: var(--theme-surface);
+}
+
+.theme-warm-craft .wc-footer__name {
+  font-family: var(--theme-display-font);
+  font-size: var(--dm-text-h3);
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-warm-craft .wc-footer__meta {
+  margin-block-start: var(--dm-space-3);
+  color: var(--theme-muted);
+  font-size: var(--dm-text-small);
+  line-height: var(--dm-leading-relaxed);
+}
+
+.theme-warm-craft .wc-footer__socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--dm-space-2);
+  margin-block-start: var(--dm-space-5);
+}
+
+.theme-warm-craft .wc-footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dm-space-2);
+  min-block-size: var(--dm-touch-target);
+  padding-inline: var(--dm-space-4);
+  border: 1px solid var(--theme-line-strong);
+  border-radius: var(--theme-radius-button);
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+  font-size: var(--dm-text-small);
+  text-decoration: none;
+}
+
+.theme-warm-craft .wc-footer__note {
+  margin-block-start: var(--dm-space-6);
+  color: var(--theme-faint);
+  font-size: var(--dm-text-micro);
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "rules": {
+    "selector-class-pattern": "^[a-z][a-z0-9-_]*$",
+    "no-descending-specificity": null,
+    "color-function-notation": "modern",
+    "alpha-value-notation": "number",
+    "comment-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "custom-property-pattern": "^(dm|theme|font|color|space|radius|shadow|z|duration|ease)-[a-z0-9-]+$",
+    "scss/at-mixin-pattern": "^[a-z][a-z0-9-]*$",
+    "scss/percent-placeholder-pattern": "^[a-z][a-z0-9-]*$",
+    "media-feature-range-notation": null,
+    "declaration-block-no-redundant-longhand-properties": null
+  },
+  "ignoreFiles": [
+    "node_modules/**",
+    "public/**",
+    "prototypes/**"
+  ]
+}

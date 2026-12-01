@@ -1,0 +1,62 @@
+// Dark Luxury — sticky category navigation (quiet, underlined active state).
+
+.theme-dark-luxury .dl-nav {
+  position: sticky;
+  inset-block-start: 3.5rem;
+  z-index: var(--dm-z-sticky);
+  background: rgb(18 16 14 / 0.94);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid var(--theme-line);
+}
+
+.theme-dark-luxury .dl-nav__list {
+  display: flex;
+  gap: var(--dm-space-2);
+  max-width: var(--theme-content-max);
+  margin-inline: auto;
+  padding: var(--dm-space-2) var(--dm-inline-padding);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.theme-dark-luxury .dl-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.theme-dark-luxury .dl-nav__link {
+  position: relative;
+  flex: 0 0 auto;
+  min-block-size: var(--dm-touch-target);
+  padding: var(--dm-space-2) var(--dm-space-3);
+  border: 0;
+  background: transparent;
+  color: var(--theme-muted);
+  font-size: var(--dm-text-small);
+  scroll-snap-align: start;
+  transition: color var(--dm-motion-fast) var(--dm-ease-standard);
+}
+
+.theme-dark-luxury .dl-nav__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--dm-space-3);
+  inset-block-end: 0.25rem;
+  block-size: 1px;
+  background: var(--theme-accent);
+  transform: scaleX(0);
+  transform-origin: inline-start center;
+  transition: transform var(--dm-motion-normal) var(--dm-ease-standard);
+}
+
+.theme-dark-luxury .dl-nav__link:hover {
+  color: var(--theme-text);
+}
+
+.theme-dark-luxury .dl-nav__link.is-active {
+  color: var(--theme-text);
+}
+
+.theme-dark-luxury .dl-nav__link.is-active::after {
+  transform: scaleX(1);
+}

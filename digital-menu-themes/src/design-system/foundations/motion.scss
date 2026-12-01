@@ -1,0 +1,29 @@
+// Motion foundations: reveal primitives (transform/opacity only).
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dm-motion-slow) var(--dm-ease-standard),
+    transform var(--dm-motion-slow) var(--dm-ease-standard);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal="clip"] {
+  clip-path: inset(0 0 100% 0);
+  transform: none;
+}
+
+[data-reveal="clip"].is-revealed {
+  clip-path: inset(0 0 0 0);
+  transition-duration: var(--dm-motion-editorial);
+}

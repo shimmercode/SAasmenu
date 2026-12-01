@@ -1,0 +1,27 @@
+// Responsive foundations: mobile-first breakpoints.
+// sm: 480px, md: 768px, lg: 1024px, xl: 1440px.
+// Themes adapt composition per breakpoint (never just stretch mobile layout).
+
+@mixin dm-sm {
+  @media (min-width: 480px) {
+    @content;
+  }
+}
+
+@mixin dm-md {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin dm-lg {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin dm-xl {
+  @media (min-width: 1440px) {
+    @content;
+  }
+}

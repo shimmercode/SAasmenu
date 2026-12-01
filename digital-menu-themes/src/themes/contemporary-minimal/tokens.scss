@@ -1,0 +1,23 @@
+// Contemporary Minimal tokens (warm white, ink, matcha accent).
+
+[data-theme="contemporary-minimal"] {
+  --theme-bg: #faf8f4;
+  --theme-bg-raised: #fff;
+  --theme-surface: #f1ede5;
+  --theme-surface-soft: #e9e3d8;
+  --theme-text: #1c1b18;
+  --theme-muted: #6f6c63;
+  --theme-faint: #a3a097;
+  --theme-accent: #2e5e4e;
+  --theme-accent-soft: rgb(46 94 78 / 0.1);
+  --theme-line: rgb(28 27 24 / 0.1);
+  --theme-line-strong: rgb(28 27 24 / 0.22);
+  --theme-display-font: "Vazirmatn", system-ui, sans-serif;
+  --theme-body-font: "Vazirmatn", system-ui, sans-serif;
+  --theme-radius-card: 0.5rem;
+  --theme-radius-button: 999px;
+  --theme-radius-image: 0.75rem;
+  --theme-shadow-card: 0 10px 32px rgb(28 27 24 / 0.08);
+  --theme-shadow-dialog: 0 24px 64px rgb(28 27 24 / 0.18);
+  --theme-content-max: 72rem;
+}

@@ -1,0 +1,23 @@
+// Dark Luxury Editorial tokens (art-directed, not copied from examples).
+
+[data-theme="dark-luxury"] {
+  --theme-bg: #12100e;
+  --theme-bg-raised: #181511;
+  --theme-surface: #1d1a15;
+  --theme-surface-soft: #23201a;
+  --theme-text: #ece5d8;
+  --theme-muted: #a29885;
+  --theme-faint: #6f6a5e;
+  --theme-accent: #c9a86a;
+  --theme-accent-soft: rgb(201 168 106 / 0.14);
+  --theme-line: rgb(236 229 216 / 0.12);
+  --theme-line-strong: rgb(201 168 106 / 0.32);
+  --theme-display-font: "Noto Naskh Arabic", "Vazirmatn", georgia, serif;
+  --theme-body-font: "Vazirmatn", "Noto Naskh Arabic", system-ui, sans-serif;
+  --theme-radius-card: 0.25rem;
+  --theme-radius-button: 999px;
+  --theme-radius-image: 0.35rem;
+  --theme-shadow-card: 0 18px 48px rgb(0 0 0 / 0.45);
+  --theme-shadow-dialog: 0 32px 80px rgb(0 0 0 / 0.6);
+  --theme-content-max: 68rem;
+}

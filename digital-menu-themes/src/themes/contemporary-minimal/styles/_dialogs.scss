@@ -1,0 +1,71 @@
+// Contemporary Minimal — product dialog (clean sheet, rounded).
+
+.theme-contemporary-minimal .cm-dialog {
+  inline-size: min(92vw, 30rem);
+  max-block-size: 88dvh;
+  padding: 0;
+  border: 1px solid var(--theme-line);
+  border-radius: var(--theme-radius-image);
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+  box-shadow: var(--theme-shadow-dialog);
+  overflow: hidden;
+}
+
+.theme-contemporary-minimal .cm-dialog::backdrop {
+  background: rgb(28 27 24 / 0.45);
+}
+
+.theme-contemporary-minimal .cm-dialog__media {
+  aspect-ratio: 16 / 10;
+  background: var(--theme-surface);
+}
+
+.theme-contemporary-minimal .cm-dialog__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.theme-contemporary-minimal .cm-dialog__body {
+  padding: var(--dm-space-6);
+}
+
+.theme-contemporary-minimal .cm-dialog__name {
+  font-size: var(--dm-text-h3);
+  font-weight: 700;
+}
+
+.theme-contemporary-minimal .cm-dialog__description {
+  margin-block-start: var(--dm-space-3);
+  color: var(--theme-muted);
+  line-height: var(--dm-leading-relaxed);
+}
+
+.theme-contemporary-minimal .cm-dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dm-space-4);
+  margin-block-start: var(--dm-space-6);
+}
+
+.theme-contemporary-minimal .cm-dialog__price {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.theme-contemporary-minimal .cm-dialog__close {
+  position: absolute;
+  inset-block-start: var(--dm-space-3);
+  inset-inline-end: var(--dm-space-3);
+  display: grid;
+  place-items: center;
+  inline-size: var(--dm-touch-target);
+  block-size: var(--dm-touch-target);
+  border: 1px solid var(--theme-line);
+  border-radius: 50%;
+  background: var(--theme-bg-raised);
+  color: var(--theme-text);
+}

@@ -1,0 +1,21 @@
+// Contemporary Minimal — quiet motion (fades + gentle rises only).
+
+.theme-contemporary-minimal [data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dm-motion-normal) var(--dm-ease-standard),
+    transform var(--dm-motion-normal) var(--dm-ease-standard);
+}
+
+.theme-contemporary-minimal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-contemporary-minimal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
