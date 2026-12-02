@@ -2,46 +2,110 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رستوران رنگین‌کمان — منو</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رستوران — نوارهای رنگی</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../../shared/components/format.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Lalezar','Sahel',sans-serif;line-height:1.6;overflow-x:hidden;direction:rtl}
-.band{width:100%;min-height:160px;display:flex;align-items:center}
-.band-content{max-width:900px;width:100%;margin:0 auto;padding:1.5rem;display:flex;align-items:center;gap:1.5rem}
-.band-text{flex:1;text-align:center}
-.band-text h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:700;letter-spacing:0.1em}
-.band-img{flex-shrink:0;width:140px;height:140px;border-radius:50%;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.15)}
-.band-img img{width:100%;height:100%;object-fit:cover}
-.band-fish{background:#4A5568;color:#fff}
-.band-breakfast{background:#F5CBA7;color:#1A1A1A}
-.band-pasta{background:#FFFFFF;color:#2C3E50;border-top:1px solid #E0E0E0;border-bottom:1px solid #E0E0E0}
-.band-pizza{background:#E8945A;color:#fff}
-.band-lunch{background:#F0ECE4;color:#2C3E50}
-.band-coffee{background:#7EC8A0;color:#fff}
-.top-bar{background:#4A5568;color:#fff;padding:0.625rem 1.25rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.cat-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E0E0E0;display:flex;justify-content:space-around;padding:0.5rem 0;z-index:10}
-.cat-nav-item{display:flex;flex-direction:column;align-items:center;font-size:0.625rem;color:#888;cursor:pointer}
-.cat-nav-item.active{color:#4A5568;font-weight:600}
-.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
-@media(max-width:600px){.band-content{flex-direction:column;text-align:center;padding:1.25rem}.band-img{width:100px;height:100px}}
+html{scroll-behavior:smooth}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;background:#000}
+img{max-width:100%;display:block}
+
+/* Full-bleed bands */
+.band{width:100%;min-height:120px;position:relative;display:flex;align-items:center;overflow:hidden;cursor:pointer;scroll-snap-align:start}
+.band-img{width:45%;height:100%;min-height:120px;object-fit:cover;position:absolute}
+.band:nth-child(odd) .band-img{left:0}
+.band:nth-child(even) .band-img{right:0}
+.band-content{position:relative;z-index:2;padding:24px 20px;width:60%}
+.band:nth-child(odd) .band-content{margin-right:auto;text-align:left}
+.band:nth-child(even) .band-content{margin-left:auto;text-align:right}
+.band-title{font-size:32px;font-weight:900;letter-spacing:8px;color:#fff;text-transform:uppercase}
+.band:nth-child(1){background:#E8935A;min-height:140px}
+.band:nth-child(2){background:#F5EDE0;color:#3E2C1C;min-height:140px}
+.band:nth-child(2) .band-title{color:#3E2C1C}
+.band:nth-child(3){background:#7CC8A8;min-height:140px}
+.band:nth-child(4){background:#F0B894;min-height:140px}
+.band:nth-child(5){background:#F0E0E0;color:#3E2C1C;min-height:140px}
+.band:nth-child(5) .band-title{color:#3E2C1C}
+.band:nth-child(6){background:#2A3040;min-height:140px}
+
+/* Products section */
+.cat-section{padding:24px 20px}
+.cat-section h2{font-size:24px;font-weight:800;color:#fff;margin-bottom:16px;letter-spacing:4px;text-transform:uppercase}
+.cat-section .products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat-section .card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:14px;overflow:hidden;cursor:pointer}
+.cat-section .card-img{width:100%;aspect-ratio:1.2;object-fit:cover}
+.cat-section .card-body{padding:10px 12px}
+.cat-section .card-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.cat-section .card-desc{font-size:11px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.cat-section .card-price{font-size:14px;font-weight:800;color:#F0C878}
+.cat-section .card-missing{aspect-ratio:1.2;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:10px;font-weight:600;text-align:center;padding:8px}
+
+/* Detail */
+.detail{position:fixed;inset:0;z-index:200;background:#2A3040;overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
+.detail.open{transform:translateY(0)}
+.detail-hero{height:240px;position:relative}
+.detail-hero-img{width:100%;height:100%;object-fit:cover}
+.detail-back{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.5);display:grid;place-items:center;cursor:pointer;border:none}
+.detail-back svg{width:20px;height:20px;color:#fff}
+.detail-body{padding:24px 20px 40px}
+.detail-title{font-size:24px;font-weight:900;color:#fff;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase}
+.detail-desc{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:16px;line-height:1.7}
+.detail-price{font-size:24px;font-weight:900;color:#F0C878;margin-bottom:20px}
+.detail-section{margin-bottom:20px}
+.detail-section h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:2px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.8);font-weight:600}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<a href="index.html" class="back-link">← بازگشت</a>
-<div class="top-bar"><div style="font-size:1.125rem">☰</div><div style="font-weight:700;letter-spacing:0.1em">ماهی</div><div style="font-size:1.125rem">🔍</div></div>
-<section class="band band-breakfast"><div class="band-content"><div class="band-text"><h2>صبحانه</h2></div><div class="band-img"><img src="images/pancake-stack-syrup-butter-breakfast-pla-2.jpg" alt=""></div></div></section>
-<section class="band band-pasta"><div class="band-content"><div class="band-img"><img src="images/spaghetti-bolognese-meat-sauce-overhead--1.jpg" alt=""></div><div class="band-text"><h2>پاستا</h2></div></div></section>
-<section class="band band-pizza"><div class="band-content"><div class="band-text"><h2>پیتزا</h2></div><div class="band-img"><img src="images/beef-pizza-overhead-photography-melted-c-1.jpg" alt=""></div></div></section>
-<section class="band band-lunch"><div class="band-content"><div class="band-img"><img src="images/avocado-toast-egg-poached-sourdough-plat-1.jpg" alt=""></div><div class="band-text"><h2>ناهار</h2></div></div></section>
-<section class="band band-coffee"><div class="band-content"><div class="band-text"><h2>قهوه</h2></div><div class="band-img"><img src="images/turkish-coffee-cup-saucer-traditional-3.jpg" alt=""></div></div></section>
-<div style="height:60px"></div>
-<nav class="cat-nav">
-  <div class="cat-nav-item active"><span>🏠</span><span>خانه</span></div>
-  <div class="cat-nav-item"><span>🔍</span><span>جستجو</span></div>
-  <div class="cat-nav-item"><span>🛒</span><span>سبد</span></div>
-  <div class="cat-nav-item"><span>👤</span><span>پروفایل</span></div>
-</nav>
+<div class="bands-container" id="bands">
+  <div class="band" onclick="scrollToCat('breakfast')"><div class="band-content"><div class="band-title">صبحانه</div></div><img class="band-img" src="images/pancake-stack-syrup-butter-breakfast-pla-1.jpg" alt=""></div>
+  <div class="band" onclick="scrollToCat('pasta')"><div class="band-content"><div class="band-title">پاستا</div></div><img class="band-img" src="images/spaghetti-bolognese-meat-sauce-overhead--1.jpg" alt=""></div>
+  <div class="band" onclick="scrollToCat('coffee')"><div class="band-content"><div class="band-title">قهوه</div></div><img class="band-img" src="images/specialty-coffee-latte-art-minimal-cafe--1.jpg" alt=""></div>
+  <div class="band" onclick="scrollToCat('pizza')"><div class="band-content"><div class="band-title">پیتزا</div></div><img class="band-img" src="images/black-burger-dark-bun-sesame-overhead-1.jpg" alt=""></div>
+  <div class="band" onclick="scrollToCat('lunch')"><div class="band-content"><div class="band-title">ناهار</div></div><img class="band-img" src="images/avocado-toast-egg-poached-sourdough-plat-1.jpg" alt=""></div>
+  <div class="band" onclick="scrollToCat('drinks')"><div class="band-content"><div class="band-title">نوشیدنی</div></div><img class="band-img" src="images/fresh-juice-smoothie-colorful-glass-phot-1.jpg" alt=""></div>
+</div>
+
+<div id="cat-breakfast" class="cat-section" style="background:#E8935A"><h2>صبحانه</h2><div class="products" id="p-breakfast"></div></div>
+<div id="cat-pasta" class="cat-section" style="background:#F5EDE0"><h2 style="color:#3E2C1C">پاستا</h2><div class="products" id="p-pasta"></div></div>
+<div id="cat-coffee" class="cat-section" style="background:#7CC8A8"><h2>قهوه</h2><div class="products" id="p-coffee"></div></div>
+<div id="cat-pizza" class="cat-section" style="background:#F0B894"><h2>برگر</h2><div class="products" id="p-pizza"></div></div>
+<div id="cat-lunch" class="cat-section" style="background:#F0E0E0"><h2 style="color:#3E2C1C">سالاد</h2><div class="products" id="p-lunch"></div></div>
+<div id="cat-drinks" class="cat-section" style="background:#2A3040"><h2>نوشیدنی</h2><div class="products" id="p-drinks"></div></div>
+
+<div class="detail" id="detail"><div class="detail-hero"><img class="detail-hero-img" id="d-img" src=""><button class="detail-back" onclick="closeD()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="detail-body" id="d-body"></div></div>
+
+<script>
+const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',soy:'سویا',sesame:'کنجد'};
+const PRODUCTS=[
+{id:'pancakes',cat:'breakfast',name:'پنکیک',desc:'پنکیک با شربت افرا و کره',price:165000,available:true,img:'images/pancake-stack-syrup-butter-breakfast-pla-1.jpg',ingredients:['آرد','تخم‌مرغ','شیر','کره'],allergens:['gluten','milk','egg']},
+{id:'avocado-toast',cat:'breakfast',name:'آووکادو تست',desc:'نان تست با آووکادو و تخم‌مرغ',price:185000,available:true,img:'images/avocado-toast-brunch-minimal-food-photog-1.jpg',ingredients:['نان','آووکادو','تخم‌مرغ'],allergens:['gluten','egg']},
+{id:'croissant',cat:'breakfast',name:'کروسان',desc:'کروسان تازه با کره',price:95000,available:true,img:'images/artisan-croissant-bakery-warm-rustic-foo-1.jpg',ingredients:['آرد','کره','خمیرمایه'],allergens:['gluten','milk']},
+{id:'spaghetti',cat:'pasta',name:'اسپاگتی بولونز',desc:'پاستا با سس گوشت',price:195000,available:true,img:'images/spaghetti-bolognese-meat-sauce-overhead--1.jpg',ingredients:['اسپاگتی','گوشت','گوجه'],allergens:['gluten']},
+{id:'carbonara',cat:'pasta',name:'کربونارا',desc:'پاستا با بیکن و پارمزان',price:225000,available:true,img:'images/spaghetti-bolognese-meat-sauce-overhead--4.jpg',ingredients:['اسپاگتی','بیکن','تخم‌مرغ','پارمزان'],allergens:['gluten','egg','milk']},
+{id:'latte',cat:'coffee',name:'لاته',desc:'اسپرسو با شیر بخار',price:125000,available:true,img:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg',ingredients:['دانه قهوه','شیر'],allergens:['milk']},
+{id:'cappuccino',cat:'coffee',name:'کاپوچینو',desc:'اسپرسو، شیر و فوم',price:135000,available:true,img:'images/specialty-coffee-latte-art-minimal-cafe--2.png',ingredients:['دانه قهوه','شیر'],allergens:['milk']},
+{id:'turkish-coffee',cat:'coffee',name:'قهوه ترک',desc:'قهوه ترک سنتی',price:85000,available:true,img:'images/turkish-coffee-cup-saucer-traditional-4.jpg',ingredients:['دانه قهوه','هل'],allergens:[]},
+{id:'burger',cat:'pizza',name:'برگر کلاسیک',desc:'گوشت ۱۵۰ گرمی با پنیر',price:245000,available:true,img:'images/black-burger-dark-bun-sesame-overhead-1.jpg',ingredients:['گوشت','نان','پنیر','کاهو'],allergens:['gluten','milk']},
+{id:'bacon-burger',cat:'pizza',name:'برگر بیکن',desc:'برگر با بیکن کریسپی',price:285000,available:true,img:'images/black-burger-dark-bun-sesame-overhead-3.jpg',ingredients:['گوشت','بیکن','نان'],allergens:['gluten','milk']},
+{id:'caesar',cat:'lunch',name:'سالاد سزار',desc:'کاهو رومی با پارمزان',price:145000,available:true,img:'images/caesar-salad-overhead-photography-white--3.jpg',ingredients:['کاهو','نان','پارمزان'],allergens:['gluten','milk','egg']},
+{id:'greek-salad',cat:'lunch',name:'سالاد یونانی',desc:'گوجه، خیار، زیتون، فتا',price:135000,available:true,img:'images/caesar-salad-overhead-photography-white--4.jpg',ingredients:['گوجه','خیار','زیتون','فتا'],allergens:['milk']},
+{id:'smoothie',cat:'drinks',name:'اسموتی توت‌فرنگی',desc:'توت‌فرنگی با ماست',price:110000,available:true,img:'images/fresh-juice-smoothie-colorful-glass-phot-1.jpg',ingredients:['توت‌فرنگی','ماست'],allergens:['milk']},
+{id:'mango-smoothie',cat:'drinks',name:'اسموتی انبه',desc:'انبه با شیر نارگیل',price:115000,available:true,img:'images/fresh-juice-smoothie-colorful-glass-phot-2.jpg',ingredients:['انبه','شیر نارگیل'],allergens:[]},
+];
+const CATS={breakfast:[],pasta:[],coffee:[],pizza:[],lunch:[],drinks:[]};
+PRODUCTS.forEach(p=>{if(CATS[p.cat])CATS[p.cat].push(p);});
+function renderCat(catId){const el=document.getElementById('p-'+catId);if(!el)return;const items=CATS[catId]||[];el.innerHTML=items.map(p=>`<div class="card" onclick="openD('${p.id}')">${p.img?`<img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="card-missing">عکس در انتظار تأمین</div>`}<div class="card-body"><div class="card-name">${p.name}</div><div class="card-desc">${p.desc}</div><div class="card-price">${formatPrice(p.price)}</div></div></div>`).join('');}
+function scrollToCat(c){document.getElementById('cat-'+c).scrollIntoView({behavior:'smooth'});}
+function openD(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;document.getElementById('d-img').src=p.img||'';document.getElementById('d-img').style.display=p.img?'block':'none';document.getElementById('d-body').innerHTML=`<h2 class="detail-title">${p.name}</h2><p class="detail-desc">${p.desc}</p><div class="detail-price">${formatPrice(p.price)}</div><div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:rgba(255,255,255,.5);font-size:12px">—</span>'}</div></div><div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:rgba(255,255,255,.5);font-size:12px">ندارد</span>'}</div></div>`;if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';}
+function closeD(){document.getElementById('detail').classList.remove('open');document.body.style.overflow='';if(history&&history.replaceState)history.replaceState(null,'',location.pathname);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+Object.keys(CATS).forEach(renderCat);
+</script>
 </body>
 </html>

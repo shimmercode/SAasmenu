@@ -3,805 +3,606 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>پوسته T04 — منوی دیجیتال</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<title>کافه آتلیه — منوی دیجیتال</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../../shared/components/format.js"></script>
+<script src="../../shared/components/lightbox.js"></script>
+<script src="../../shared/components/dev-dataset-switcher.js"></script>
 <style>
-/* ========== T04 TAN CAFE APP — Design tokens ========== */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-:root{
-  --c-bg:#FFFFFF;
-  --c-surface:#FFFFFF;
-  --c-surface-2:#F6EEE8;
-  --c-hero:#CFAA8E;
-  --c-hero-deep:#B8946E;
-  --c-chip:#EBD7C6;
-  --c-accent:#C98A63;
-  --c-cta:#F2C58F;
-  --c-ink:#3B2B24;
-  --c-muted:#9B8C83;
-  --c-line:#EFE6DF;
-  --c-ok:#6AA47C;
-  --c-off:#A8988E;
-  --c-heart:#E94560;
-  --r-sm:12px;
-  --r-md:18px;
-  --r-lg:28px;
-  --r-sheet:32px;
-  --r-pill:999px;
-  --sh-1:0 6px 18px rgba(120,80,50,.10);
-  --sh-2:0 14px 34px rgba(120,80,50,.16);
-  --sh-hero:0 10px 30px rgba(180,130,90,.25);
-  --fs-xs:12px;
-  --fs-sm:13px;
-  --fs-md:16px;
-  --fs-lg:20px;
-  --fs-xl:28px;
-  --fs-2xl:40px;
-  --lh-body:1.9;
-  --lh-tight:1.4;
-  --container:1200px;
-}
-body{
-  font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;
-  background:var(--c-surface-2);
-  color:var(--c-ink);
-  line-height:var(--lh-body);
-  min-height:100vh;
-}
-/* ========== Top bar ========== */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  background:var(--c-bg);
-  border-bottom:1px solid var(--c-line);
-  padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.topbar-brand{font-size:var(--fs-md);font-weight:700;color:var(--c-ink)}
-.topbar-actions{display:flex;gap:8px}
-.topbar-btn{
-  width:36px;height:36px;border-radius:50%;
-  background:var(--c-surface-2);border:none;cursor:pointer;
-  display:grid;place-items:center;color:var(--c-ink);
-}
-.topbar-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ========== RESET ========== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#F5EDE0;color:#3E2C1C;line-height:1.6;min-height:100vh;overflow-x:hidden}
+img{max-width:100%;display:block}
 
-/* ========== Hero ========== */
-.hero{
-  background:linear-gradient(135deg,var(--c-hero) 0%,var(--c-chip) 60%,var(--c-surface-2) 100%);
-  padding:28px 24px 32px;
-  border-radius:0 0 var(--r-lg) var(--r-lg);
-  position:relative;overflow:hidden;
-  box-shadow:var(--sh-hero);
-}
-.hero::before{
-  content:'';position:absolute;top:-60px;left:-40px;
-  width:260px;height:260px;border-radius:50%;
-  background:rgba(255,255,255,.18);
-  pointer-events:none;
-}
-.hero::after{
-  content:'';position:absolute;bottom:-80px;right:-60px;
-  width:200px;height:200px;border-radius:50%;
-  background:rgba(180,130,90,.15);
-  pointer-events:none;
-}
-.hero-inner{position:relative;z-index:1;max-width:var(--container);margin:0 auto}
-.hero-cover{
-  position:absolute;top:-20px;left:-20px;
-  width:180px;height:220px;
-  border-radius:50% 50% 45% 55% / 55% 45% 55% 45%;
-  overflow:hidden;z-index:0;
-  box-shadow:0 12px 32px rgba(120,80,50,.25);
-}
-.hero-cover img{width:100%;height:100%;object-fit:cover}
-.hero-text{margin-left:170px;position:relative;z-index:2}
-.hero-title{font-size:var(--fs-xl);line-height:var(--lh-tight);color:var(--c-ink);margin-bottom:14px}
-.hero-cta{
-  display:inline-block;
-  background:var(--c-cta);color:var(--c-ink);
-  padding:10px 22px;border-radius:var(--r-pill);
-  font-size:var(--fs-sm);font-weight:700;
-  text-decoration:none;border:none;cursor:pointer;
-  font-family:inherit;
-}
-.hero-dots{display:flex;gap:6px;margin-top:14px}
-.hero-dot{width:6px;height:6px;border-radius:50%;background:rgba(59,43,36,.25)}
-.hero-dot.active{background:var(--c-ink);width:18px;border-radius:3px}
+/* ========== LAYOUT ========== */
+.app-container{max-width:480px;margin:0 auto;background:#F5EDE0;min-height:100vh;position:relative;padding-bottom:80px;overflow:hidden}
 
-/* ========== Category chips (sticky + scroll-spy) ========== */
-.chips{
-  display:flex;gap:14px;padding:18px 24px;
-  overflow-x:auto;scrollbar-width:none;
-  background:var(--c-bg);
-  position:sticky;top:60px;z-index:40;
-  border-bottom:1px solid var(--c-line);
-  scroll-snap-type:x mandatory;
-}
-.chips::-webkit-scrollbar{display:none}
-.chip{
-  flex-shrink:0;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  cursor:pointer;
-  scroll-snap-align:start;
-  transition:transform .2s;
-}
-.chip-icon{
-  width:56px;height:56px;border-radius:var(--r-md);
-  background:var(--c-surface-2);
-  display:grid;place-items:center;
-  border:2px solid transparent;
-  transition:all .2s ease;
-}
-.chip-icon svg{width:26px;height:26px;stroke:var(--c-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.chip.active .chip-icon{
-  border-color:var(--c-accent);
-  background:var(--c-chip);
-  box-shadow:var(--sh-1);
-}
-.chip.active .chip-icon svg{stroke:var(--c-accent)}
-.chip-label{font-size:var(--fs-xs);color:var(--c-muted);font-weight:500}
-.chip.active .chip-label{color:var(--c-accent);font-weight:700}
+/* ========== HEADER / HERO ========== */
+.hero{background:linear-gradient(135deg,#C49B7A 0%,#A07B5A 100%);padding:32px 24px 40px;border-radius:0 0 40px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30px;left:-30px;width:120px;height:120px;background:rgba(255,255,255,.08);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;background:rgba(255,255,255,.06);border-radius:50%}
+.hero-illustration{width:100%;text-align:center;margin-bottom:16px}
+.hero-illustration svg{width:140px;height:140px;opacity:.9}
+.hero-title{font-size:28px;font-weight:800;color:#fff;text-align:center;line-height:1.4;margin-bottom:8px}
+.hero-title span{color:#F5EDE0;opacity:.9}
+.hero-subtitle{font-size:13px;color:rgba(255,255,255,.75);text-align:center;margin-bottom:20px}
+.hero-cta{display:block;width:180px;margin:0 auto;padding:12px;background:#F5EDE0;color:#3E2C1C;border:none;border-radius:999px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center}
 
-/* ========== Sections ========== */
-.main{max-width:var(--container);margin:0 auto;padding:0 24px 32px}
-.section-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 0 10px;
-}
-.section-title{font-size:var(--fs-lg);font-weight:800;color:var(--c-ink)}
+/* ========== CATEGORY PILLS ========== */
+.categories-scroll{display:flex;gap:12px;padding:20px 20px 8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.categories-scroll::-webkit-scrollbar{display:none}
+.cat-pill{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;scroll-snap-align:start}
+.cat-icon{width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(62,44,28,.08);transition:all .2s}
+.cat-pill.active .cat-icon{background:#C49B7A;box-shadow:0 4px 16px rgba(196,155,122,.3)}
+.cat-pill.active .cat-icon svg{color:#fff}
+.cat-icon svg{width:26px;height:26px;color:#8B6F47}
+.cat-label{font-size:11px;font-weight:600;color:#8B6F47;white-space:nowrap}
+.cat-pill.active .cat-label{color:#C49B7A;font-weight:700}
 
-/* ========== Featured carousel ========== */
-.featured-scroll{
-  display:flex;gap:14px;padding:0 0 8px;
-  overflow-x:auto;scrollbar-width:none;
-}
-.featured-scroll::-webkit-scrollbar{display:none}
-.featured-card{
-  flex-shrink:0;width:160px;
-  background:var(--c-bg);border-radius:var(--r-lg);
-  overflow:hidden;box-shadow:var(--sh-1);
-  cursor:pointer;
-}
-.featured-img{aspect-ratio:1;background:var(--c-surface-2);overflow:hidden;position:relative}
-.featured-img img{width:100%;height:100%;object-fit:cover}
-.featured-badge{
-  position:absolute;top:8px;right:8px;
-  background:var(--c-accent);color:#fff;
-  padding:3px 8px;border-radius:var(--r-pill);
-  font-size:10px;font-weight:700;
-}
-.featured-info{padding:10px 12px 12px}
-.featured-name{font-size:var(--fs-sm);font-weight:700;color:var(--c-ink);margin-bottom:3px;line-height:1.3}
-.featured-desc{font-size:11px;color:var(--c-muted);line-height:1.4;margin-bottom:6px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.featured-price{font-size:var(--fs-sm);font-weight:800;color:var(--c-accent)}
+/* ========== SECTIONS ========== */
+.section{padding:20px 20px 0}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.section-title{font-size:20px;font-weight:800;color:#3E2C1C}
+.section-link{font-size:13px;color:#C49B7A;font-weight:600;text-decoration:none}
 
-/* ========== Category title ========== */
-.cat-title{
-  font-size:var(--fs-lg);font-weight:800;color:var(--c-ink);
-  padding:22px 0 10px;
-  border-top:1px solid var(--c-line);
-  margin-top:8px;
-  scroll-margin-top:180px;
-}
+/* ========== FAVORITES GRID ========== */
+.fav-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fav-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(62,44,28,.06);transition:transform .2s,box-shadow .2s}
+.fav-card:active{transform:scale(.97)}
+.fav-img{width:100%;aspect-ratio:1;object-fit:cover;background:#F5EDE0}
+.fav-body{padding:12px 14px}
+.fav-name{font-size:14px;font-weight:700;color:#3E2C1C;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-desc{font-size:11px;color:#8B6F47;margin-bottom:8px;height:32px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fav-footer{display:flex;justify-content:space-between;align-items:center}
+.fav-price{font-size:15px;font-weight:800;color:#C49B7A}
+.fav-add{width:32px;height:32px;border-radius:10px;border:2px solid #C49B7A;background:transparent;display:grid;place-items:center;cursor:pointer;transition:all .2s}
+.fav-add:hover{background:#C49B7A;color:#fff}
+.fav-add svg{width:16px;height:16px;color:#C49B7A}
+.fav-add:hover svg{color:#fff}
+.fav-heart{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer}
+.fav-heart svg{width:14px;height:14px;color:#E74C3C}
 
-/* ========== Product list rows ========== */
-.product-list{display:flex;flex-direction:column;gap:10px;padding-bottom:16px}
-.product-row{
-  display:flex;align-items:center;gap:12px;
-  background:var(--c-bg);border-radius:var(--r-md);
-  padding:10px;box-shadow:var(--sh-1);
-  cursor:pointer;
-  transition:transform .15s, box-shadow .15s;
-}
-.product-row:hover{
-  transform:translateY(-2px);
-  box-shadow:var(--sh-2);
-}
-.product-row.unavailable{opacity:.55}
-.product-row-img{
-  width:76px;height:76px;flex-shrink:0;
-  border-radius:var(--r-sm);overflow:hidden;
-  background:var(--c-surface-2);
-}
-.product-row-img img{width:100%;height:100%;object-fit:cover}
-.product-row-info{flex:1;min-width:0}
-.product-row-name{font-size:var(--fs-md);font-weight:700;color:var(--c-ink);margin-bottom:3px;line-height:1.3}
-.product-row-desc{font-size:12px;color:var(--c-muted);line-height:1.5;margin-bottom:4px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.product-row-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--c-muted)}
-.status-dot{width:6px;height:6px;border-radius:50%;background:var(--c-ok)}
-.status-dot.off{background:var(--c-off)}
-.product-row-price{font-size:var(--fs-md);font-weight:800;color:var(--c-accent);white-space:nowrap}
+/* ========== RECOMMENDED ROW ========== */
+.rec-scroll{display:flex;gap:12px;overflow-x:auto;padding:0 20px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rec-scroll::-webkit-scrollbar{display:none}
+.rec-item{flex:0 0 100px;text-align:center;scroll-snap-align:start}
+.rec-img-wrap{width:80px;height:80px;border-radius:20px;overflow:hidden;margin:0 auto 8px;position:relative;box-shadow:0 2px 8px rgba(62,44,28,.08)}
+.rec-img{width:100%;height:100%;object-fit:cover}
+.rec-name{font-size:11px;font-weight:600;color:#3E2C1C;margin-bottom:2px}
+.rec-price{font-size:12px;font-weight:700;color:#C49B7A}
 
-/* ========== Floating pill nav ========== */
-.floating-nav{
-  position:sticky;bottom:16px;z-index:40;
-  margin:0 auto;max-width:420px;
-  background:var(--c-bg);
-  border-radius:var(--r-pill);
-  padding:6px;
-  display:flex;justify-content:space-around;
-  box-shadow:var(--sh-2);
-}
-.fnav-item{
-  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 4px;border-radius:var(--r-pill);
-  cursor:pointer;color:var(--c-muted);
-}
-.fnav-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fnav-item span{font-size:10px;font-weight:500}
-.fnav-item.active{background:var(--c-chip);color:var(--c-accent)}
-.fnav-item.active svg{stroke:var(--c-accent)}
-.fnav-item.active span{font-weight:700}
+/* ========== PRODUCT LIST ========== */
+.product-list{padding:0 20px 20px}
+.product-item{display:flex;gap:14px;background:#fff;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 1px 6px rgba(62,44,28,.05);cursor:pointer;transition:transform .2s}
+.product-item:active{transform:scale(.98)}
+.product-thumb{width:80px;height:80px;border-radius:14px;object-fit:cover;flex:0 0 80px;background:#F5EDE0}
+.product-info{flex:1;display:flex;flex-direction:column;justify-content:center}
+.product-name{font-size:15px;font-weight:700;color:#3E2C1C;margin-bottom:4px}
+.product-desc{font-size:12px;color:#8B6F47;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product-bottom{display:flex;justify-content:space-between;align-items:center}
+.product-price{font-size:14px;font-weight:800;color:#C49B7A}
+.product-add-btn{width:28px;height:28px;border-radius:8px;background:#C49B7A;display:grid;place-items:center;cursor:pointer}
+.product-add-btn svg{width:14px;height:14px;color:#fff}
 
-/* ========== Detail sheet (improved per R2) ========== */
-.sheet-overlay{
-  position:fixed;inset:0;z-index:100;
-  background:rgba(0,0,0,.5);backdrop-filter:blur(4px);
-  opacity:0;pointer-events:none;
-  transition:opacity .25s ease;
-}
-.sheet-overlay.open{opacity:1;pointer-events:auto}
-.sheet{
-  position:fixed;bottom:0;left:0;right:0;z-index:101;
-  background:var(--c-bg);
-  border-radius:var(--r-sheet) var(--r-sheet) 0 0;
-  transform:translateY(100%);
-  transition:transform .3s ease;
-  max-height:92vh;overflow-y:auto;
-  padding-bottom:24px;
-}
-.sheet.open{transform:translateY(0)}
-.sheet-handle{
-  width:40px;height:4px;border-radius:2px;
-  background:var(--c-line);margin:10px auto 16px;
-}
-/* Caramel header with photo popping out */
-.sheet-header{
-  background:linear-gradient(135deg,var(--c-hero) 0%,var(--c-hero-deep) 100%);
-  padding:20px 24px 60px;position:relative;
-  min-height:200px;
-}
-.sheet-close{
-  position:absolute;top:14px;right:18px;
-  width:32px;height:32px;border-radius:50%;
-  background:rgba(255,255,255,.3);border:none;cursor:pointer;
-  display:grid;place-items:center;color:#fff;z-index:2;
-}
-.sheet-close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
-/* Product photo popping out of header onto white card */
-.sheet-img{
-  position:absolute;bottom:-40px;left:24px;
-  width:140px;height:140px;
-  border-radius:var(--r-md);overflow:hidden;
-  background:#fff;box-shadow:var(--sh-2);
-  border:4px solid #fff;
-}
-.sheet-img img{width:100%;height:100%;object-fit:cover;cursor:pointer}
-.sheet-title{margin-left:160px;color:#fff;padding-top:10px}
-.sheet-name{font-size:var(--fs-lg);font-weight:800;margin-bottom:6px;line-height:1.3}
-.sheet-desc{font-size:var(--fs-sm);opacity:.9;line-height:1.6;margin-bottom:8px}
-.sheet-price{font-size:var(--fs-lg);font-weight:800}
-.sheet-body{padding:56px 24px 20px}
-.sheet-block{margin-bottom:20px}
-.sheet-block-title{
-  font-size:var(--fs-sm);font-weight:700;color:var(--c-ink);
-  margin-bottom:10px;display:flex;align-items:center;gap:6px;
-}
-.sheet-block-title::before{
-  content:'';width:4px;height:14px;border-radius:2px;background:var(--c-accent);
-}
-.ingredient-chips,.allergen-chips,.variant-chips{
-  display:flex;flex-wrap:wrap;gap:6px;
-}
-.ingredient-chip,.variant-chip{
-  padding:6px 12px;border-radius:var(--r-pill);
-  background:var(--c-surface-2);color:var(--c-ink);
-  font-size:var(--fs-xs);font-weight:500;
-}
-.variant-chip .delta{color:var(--c-accent);font-weight:700}
-.allergen-chip{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:5px 10px;border-radius:var(--r-pill);
-  background:#FFF3E0;color:#D84315;
-  font-size:11px;font-weight:600;
-}
-.allergen-chip svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
-.status-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 14px;border-radius:var(--r-pill);
-  font-size:var(--fs-sm);font-weight:700;
-}
-.status-pill.available{background:#E8F5E9;color:#2E7D32}
-.status-pill.unavailable{background:#FFEBEE;color:#C62828}
-.sheet-footer{
-  padding:0 24px;
-  display:flex;justify-content:center;
-}
-.sheet-close-btn{
-  padding:12px 40px;border-radius:var(--r-pill);
-  background:var(--c-hero);color:#fff;border:none;
-  font-family:inherit;font-size:var(--fs-md);font-weight:700;
-  cursor:pointer;
-}
-/* Gallery in detail sheet */
-.sheet-gallery{
-  display:flex;gap:8px;padding:0 24px 16px;
-  overflow-x:auto;scrollbar-width:none;
-}
-.sheet-gallery::-webkit-scrollbar{display:none}
-.gallery-thumb{
-  flex-shrink:0;width:64px;height:64px;
-  border-radius:var(--r-sm);overflow:hidden;
-  cursor:pointer;border:2px solid transparent;
-  transition:border-color .2s;
-}
-.gallery-thumb.active{border-color:var(--c-accent)}
-.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+/* ========== MISSING IMAGE BADGE ========== */
+.missing-badge{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#F5EDE0;color:#C49B7A;font-size:10px;font-weight:600;text-align:center;padding:4px}
 
-/* Lightbox */
-.lightbox{
-  position:fixed;inset:0;z-index:200;
-  background:rgba(0,0,0,.95);
-  display:none;place-items:center;
-}
-.lightbox.open{display:grid}
-.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:var(--r-md)}
-.lightbox-close{
-  position:absolute;top:20px;right:20px;
-  width:40px;height:40px;border-radius:50%;
-  background:rgba(255,255,255,.2);border:none;cursor:pointer;
-  display:grid;place-items:center;color:#fff;
-}
-.lightbox-close svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+/* ========== BOTTOM NAV ========== */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid rgba(62,44,28,.06);padding:8px 0 env(safe-area-inset-bottom,12px);display:flex;justify-content:space-around;z-index:100}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 12px;position:relative}
+.nav-item svg{width:22px;height:22px;color:#8B6F47;transition:color .2s}
+.nav-item.active svg{color:#C49B7A}
+.nav-item span{font-size:10px;font-weight:600;color:#8B6F47}
+.nav-item.active span{color:#C49B7A;font-weight:700}
+.nav-badge{position:absolute;top:-2px;right:4px;width:16px;height:16px;border-radius:50%;background:#E74C3C;color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center}
 
-/* ========== Loading state ========== */
-.loading{
-  display:grid;place-items:center;
-  min-height:60vh;color:var(--c-muted);
-}
+/* ========== DETAIL VIEW ========== */
+.detail-overlay{position:fixed;inset:0;z-index:200;background:#F5EDE0;overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);max-width:480px;margin:0 auto}
+.detail-overlay.open{transform:translateY(0)}
+.detail-hero{height:280px;position:relative;background:linear-gradient(180deg,#C49B7A 0%,#A07B5A 50%,#F5EDE0 50%);display:flex;align-items:flex-end;justify-content:center}
+.detail-hero-img{width:180px;height:180px;border-radius:24px;object-fit:cover;box-shadow:0 8px 32px rgba(62,44,28,.2);transform:translateY(30px);border:4px solid #fff}
+.detail-back{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;border:none}
+.detail-back svg{width:20px;height:20px;color:#fff}
+.detail-body{padding:50px 24px 100px}
+.detail-title{font-size:24px;font-weight:800;color:#3E2C1C;margin-bottom:4px}
+.detail-subtitle{font-size:14px;color:#8B6F47;margin-bottom:16px}
+.detail-price-row{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.detail-price{font-size:22px;font-weight:800;color:#C49B7A}
+.detail-qty{display:flex;align-items:center;gap:12px;background:#fff;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(62,44,28,.06)}
+.detail-qty button{width:28px;height:28px;border-radius:8px;border:1px solid #E0D5C8;background:transparent;cursor:pointer;display:grid;place-items:center;font-size:16px;font-weight:700;color:#3E2C1C}
+.detail-qty span{font-size:16px;font-weight:700;min-width:20px;text-align:center}
 
-/* ========== Responsive: Tablet (≥768px) ========== */
+/* Options */
+.option-group{margin-bottom:20px}
+.option-title{font-size:15px;font-weight:700;color:#3E2C1C;margin-bottom:4px}
+.option-sub{font-size:12px;color:#8B6F47;margin-bottom:10px}
+.option-row{display:flex;gap:8px;flex-wrap:wrap}
+.option-chip{padding:8px 16px;border-radius:12px;border:2px solid #E0D5C8;background:#fff;font-family:inherit;font-size:13px;font-weight:600;color:#3E2C1C;cursor:pointer;transition:all .2s}
+.option-chip.active{border-color:#C49B7A;background:#FDF5EE;color:#C49B7A}
+.option-chip .delta{font-size:11px;color:#8B6F47;margin-right:4px}
+
+/* Topping icons */
+.topping-row{display:flex;gap:12px;flex-wrap:wrap}
+.topping-item{text-align:center;cursor:pointer}
+.topping-icon{width:56px;height:56px;border-radius:14px;background:#fff;border:2px solid #E0D5C8;display:grid;place-items:center;margin-bottom:4px;transition:all .2s;overflow:hidden}
+.topping-icon img{width:100%;height:100%;object-fit:cover}
+.topping-item.active .topping-icon{border-color:#C49B7A;background:#FDF5EE}
+.topping-name{font-size:10px;font-weight:600;color:#3E2C1C}
+.topping-price{font-size:10px;color:#C49B7A;font-weight:700}
+
+/* Bottom action bar */
+.action-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid rgba(62,44,28,.06);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;z-index:210}
+.action-total-label{font-size:12px;color:#8B6F47}
+.action-total-price{font-size:20px;font-weight:800;color:#3E2C1C}
+.action-btn{padding:14px 32px;border-radius:16px;background:#C49B7A;border:none;color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(196,155,122,.3)}
+
+/* Ingredients & Allergens */
+.detail-ingredients{display:flex;flex-wrap:wrap;gap:6px}
+.ingredient-chip{padding:6px 12px;border-radius:8px;background:#F5EDE0;font-size:12px;color:#8B6F47;font-weight:600}
+.detail-allergens{display:flex;flex-wrap:wrap;gap:6px}
+.allergen-chip{padding:6px 12px;border-radius:8px;background:#FFF3E0;font-size:12px;color:#E67E22;font-weight:600}
+
+/* Sticky category nav */
+.cat-nav-sticky{position:sticky;top:0;z-index:50;background:#F5EDE0;padding:12px 0}
+
+/* ========== DESKTOP ========== */
 @media(min-width:768px){
-  .main{padding:0 32px 40px}
-  .hero{padding:40px 32px 48px;border-radius:0 0 var(--r-lg) var(--r-lg)}
-  .hero-title{font-size:var(--fs-2xl)}
-  .hero-cover{width:220px;height:260px;top:-30px;left:-30px}
-  .hero-text{margin-left:210px}
-  .chips{padding:20px 32px}
-  .featured-scroll{gap:20px}
-  .featured-card{width:200px}
-  /* 4-col featured grid */
-  .featured-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
-  }
-  .featured-card{width:auto}
-  /* 2-col product grid */
-  .product-grid{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
-  }
-  .product-row{flex-direction:column;align-items:flex-start}
-  .product-row-img{width:100%;height:160px}
-  .product-row-info{width:100%}
-  .floating-nav{bottom:24px;max-width:560px}
-  .sheet{max-width:600px;margin:0 auto;border-radius:var(--r-sheet) var(--r-sheet) 0 0}
+  body{display:grid;place-items:center;min-height:100vh;background:#E8DDD0}
+  .app-container{box-shadow:0 8px 40px rgba(62,44,28,.12);border-radius:32px;overflow:hidden;min-height:auto;max-height:90vh}
+  .bottom-nav,.order-bar{border-radius:0 0 32px 32px}
 }
 
-/* ========== Responsive: Desktop (≥1024px) ========== */
-@media(min-width:1024px){
-  .featured-grid{grid-template-columns:repeat(4,1fr)}
-  /* 3-col product grid */
-  .product-grid{grid-template-columns:repeat(3,1fr)}
-  .hero{padding:56px 48px 64px}
-  .sheet{max-width:720px}
-  .sheet-body{padding:56px 40px 20px;max-width:800px;margin:0 auto}
-  /* Side-by-side layout for sheet header */
-  .sheet-header{min-height:240px;padding:24px 40px 60px}
-  .sheet-img{width:180px;height:180px;bottom:-50px;left:40px}
-  .sheet-title{margin-left:200px}
-  .sheet-name{font-size:var(--fs-xl)}
-  /* 4-col product grid on large desktop */
-  .product-grid-xl{grid-template-columns:repeat(4,1fr)}
-}
-
-/* ========== Responsive: Large desktop (≥1440px) ========== */
-@media(min-width:1440px){
-  .main{max-width:1400px}
-  .product-grid{grid-template-columns:repeat(4,1fr)}
-}
-
-/* ========== Reduced motion ========== */
+/* ========== REDUCED MOTION ========== */
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-
-/* ========== Back link ========== */
-.back-link{
-  position:fixed;top:16px;right:16px;z-index:200;
-  background:rgba(0,0,0,.85);backdrop-filter:blur(10px);
-  color:#fff;padding:8px 16px;border-radius:var(--r-pill);
-  text-decoration:none;font-size:13px;font-weight:500;
-}
-
-/* ========== Dataset toggle ========== */
-.dataset-toggle{
-  position:fixed;top:16px;left:16px;z-index:200;
-  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
-  border-radius:var(--r-pill);padding:4px;
-  display:flex;gap:2px;box-shadow:var(--sh-1);
-}
-.ds-btn{
-  padding:6px 14px;border-radius:var(--r-pill);
-  border:none;cursor:pointer;font-family:inherit;
-  font-size:12px;font-weight:600;background:transparent;
-  color:var(--c-muted);transition:all .2s;
-}
-.ds-btn.active{
-  background:var(--c-hero);color:#fff;
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
-<a href="index.html" class="back-link">← گالری پوسته‌ها</a>
+<div class="app-container" id="app">
 
-<!-- Dataset toggle -->
-<div class="dataset-toggle" id="datasetToggle">
-  <button class="ds-btn active" data-ds="atelier">آتلیه کافی</button>
-  <button class="ds-btn" data-ds="blackstone">بلک‌استون</button>
-</div>
-
-<!-- Top bar -->
-<header class="topbar">
-  <div class="topbar-brand" id="venueName">در حال بارگذاری...</div>
-  <div class="topbar-actions">
-    <button class="topbar-btn" aria-label="جستجو"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-    <button class="topbar-btn" aria-label="اطلاعات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-illustration">
+      <svg viewBox="0 0 140 140" fill="none">
+        <circle cx="70" cy="70" r="60" fill="rgba(255,255,255,.1)"/>
+        <circle cx="70" cy="70" r="45" fill="rgba(255,255,255,.08)"/>
+        <!-- Coffee cup illustration -->
+        <rect x="45" y="60" width="50" height="45" rx="8" fill="#F5EDE0"/>
+        <rect x="50" y="65" width="40" height="8" rx="4" fill="#C49B7A"/>
+        <rect x="48" y="70" width="44" height="30" rx="6" fill="#A07B5A"/>
+        <path d="M95 72 C105 72, 105 90, 95 90" stroke="#F5EDE0" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Steam -->
+        <path d="M60 55 Q58 45 62 38" stroke="#F5EDE0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>
+        <path d="M70 52 Q68 40 72 33" stroke="#F5EDE0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+        <path d="M80 55 Q78 45 82 38" stroke="#F5EDE0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".4"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">امروز <span>قهوه</span> خوردی؟</h1>
+    <p class="hero-subtitle">کافه آتلیه — قهوه تخصصی از بهترین دانه‌ها</p>
+    <button class="hero-cta" onclick="document.getElementById('cat-coffee').scrollIntoView({behavior:'smooth'})">مشاهده منو</button>
   </div>
-</header>
-
-<!-- Hero -->
-<section class="hero" id="hero">
-  <div class="hero-cover"><img src="" alt="" loading="lazy" id="heroImg"></div>
-  <div class="hero-text">
-    <h1 class="hero-title">امروز چی میل<br>دارید؟</h1>
-    <button class="hero-cta" onclick="document.getElementById('menuStart').scrollIntoView({behavior:'smooth'})">مشاهده منو</button>
-    <div class="hero-dots"><span class="hero-dot active"></span><span class="hero-dot"></span><span class="hero-dot"></span><span class="hero-dot"></span></div>
-  </div>
-</section>
-
-<!-- Category chips -->
-<nav class="chips" id="chips"></nav>
-
-<!-- Main content -->
-<main class="main" id="menuStart">
-  <!-- Featured -->
-  <div class="section-header">
-    <h2 class="section-title">پیشنهاد ویژه</h2>
-  </div>
-  <div class="featured-grid" id="featuredGrid"></div>
 
   <!-- Categories -->
-  <div id="categorySections"></div>
-
-  <!-- Venue info -->
-  <section id="venueInfo">
-    <h2 class="cat-title">اطلاعات کافه</h2>
-    <div class="product-list" id="venueInfoList"></div>
-  </section>
-  <section id="contact">
-    <h2 class="cat-title">تماس با ما</h2>
-    <div class="product-list" id="contactList"></div>
-  </section>
-</main>
-
-<!-- Floating pill nav -->
-<nav class="floating-nav" id="floatingNav">
-  <div class="fnav-item active" data-target="hero"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>خانه</span></div>
-  <div class="fnav-item" data-target="chips"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>دسته‌ها</span></div>
-  <div class="fnav-item" data-target="venueInfo"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>اطلاعات</span></div>
-  <div class="fnav-item" data-target="contact"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>تماس</span></div>
-</nav>
-
-<!-- Detail sheet -->
-<div class="sheet-overlay" id="sheetOverlay"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true">
-  <div class="sheet-handle"></div>
-  <div class="sheet-header">
-    <button class="sheet-close" id="sheetClose" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="sheet-img"><img id="sheetImg" src="" alt=""></div>
-    <div class="sheet-title">
-      <div class="sheet-name" id="sheetName"></div>
-      <div class="sheet-desc" id="sheetDesc"></div>
-      <div class="sheet-price" id="sheetPrice"></div>
+  <div class="cat-nav-sticky">
+  <div class="categories-scroll" id="cat-scroll">
+    <div class="cat-pill active" data-cat="hot-coffee" onclick="selectCategory(this,'hot-coffee')">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M5 11h14v2a6 6 0 01-6 6H11a6 6 0 01-6-6v-2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19 11h2a2 2 0 010 4h-2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7c0-1 1-2 2-2h4c1 0 2 1 2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="cat-label">قهوه گرم</span>
+    </div>
+    <div class="cat-pill" data-cat="iced-coffee" onclick="selectCategory(this,'iced-coffee')">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12l-1 14a2 2 0 01-2 2H9a2 2 0 01-2-2L6 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4V2M16 4V2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="cat-label">قهوه سرد</span>
+    </div>
+    <div class="cat-pill" data-cat="tea-hot" onclick="selectCategory(this,'tea-hot')">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M4 7h14v7a4 4 0 01-4 4H8a4 4 0 01-4-4V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 10h2a2 2 0 010 4h-2" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+      <span class="cat-label">چای و دمنوش</span>
+    </div>
+    <div class="cat-pill" data-cat="smoothies" onclick="selectCategory(this,'smoothies')">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M8 2h8l-1 8a6 6 0 01-6 0L8 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h10l-1 8a2 2 0 01-2 1.8h-4a2 2 0 01-2-1.8L7 12z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+      <span class="cat-label">اسموتی</span>
+    </div>
+    <div class="cat-pill" data-cat="breakfast" onclick="selectCategory(this,'breakfast')">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M4 18c4-8 12-8 16 0-4-2-12-2-16 0z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15c2-4 8-4 10 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+      <span class="cat-label">صبحانه</span>
+    </div>
+    <div class="cat-pill" data-cat="desserts" onclick="selectCategory(this,'desserts')">
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M4 18h16v3H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 14h12l-1-4H7l-1 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10V6M9 8l3-4 3 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <span class="cat-label">دسر</span>
     </div>
   </div>
-  <div class="sheet-gallery" id="sheetGallery"></div>
-  <div class="sheet-body" id="sheetBody"></div>
-  <div class="sheet-footer"><button class="sheet-close-btn" id="sheetCloseBtn">بستن</button></div>
-</div>
+  </div>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <img id="lightboxImg" src="" alt="">
+  <!-- Favorites -->
+  <div class="section" id="cat-coffee">
+    <div class="section-header">
+      <h2 class="section-title">محبوب‌ترین‌ها</h2>
+      <a class="section-link" href="#">مشاهده همه</a>
+    </div>
+    <div class="fav-grid" id="fav-grid"></div>
+  </div>
+
+  <!-- Recommended -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">پیشنهاد ویژه</h2>
+    </div>
+    <div class="rec-scroll" id="rec-scroll"></div>
+  </div>
+
+  <!-- Full Product List -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title" id="current-cat-title">قهوه گرم</h2>
+      <a class="section-link" href="#" onclick="scrollToTop();return false">بالا ↑</a>
+    </div>
+  </div>
+  <div class="product-list" id="product-list"></div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="9 22 9 12 15 12 15 22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>خانه</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>منو</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h.01M12 7h.01M17 7h.01M7 12h.01M12 12h.01M17 12h.01M7 17h.01M12 17h.01M17 17h.01" fill="currentColor"/></svg>
+      <span>اسکن</span>
+    </div>
+    <div class="nav-item" style="position:relative">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>پیام‌ها</span>
+      <span class="nav-badge">۲</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>پروفایل</span>
+    </div>
+  </nav>
+
+  <!-- Detail Overlay -->
+  <div class="detail-overlay" id="detail-overlay">
+    <div class="detail-hero" id="detail-hero">
+      <button class="detail-back" onclick="closeDetail()">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <img class="detail-hero-img" id="detail-img" src="" alt="">
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+    <div class="action-bar" id="action-bar">
+      <div>
+        <div class="action-total-label">مبلغ کل</div>
+        <div class="action-total-price" id="action-total">—</div>
+      </div>
+      <button class="action-btn" onclick="closeDetail()">بستن</button>
+    </div>
+  </div>
 </div>
 
 <script>
-/* ========== T04 Tan Cafe App — Data from fixtures ========== */
+// ========== DATA ==========
+const PRODUCTS = [
+  // Hot Coffee
+  {id:'espresso',cat:'hot-coffee',name:'اسپرسو',desc:'شات اسپرسو با کرمای غلیظ',price:95000,available:true,img:'images/turkish-coffee-cup-saucer-traditional-1.webp',verdict:'warn',ingredients:['دانه قهوه عربیکا','آب'],allergens:[]},
+  {id:'double-espresso',cat:'hot-coffee',name:'دبل اسپرسو',desc:'دو شات اسپرسوی قوی',price:110000,available:true,img:'images/turkish-coffee-cup-saucer-traditional-2.webp',verdict:'warn',ingredients:['دانه قهوه عربیکا','آب'],allergens:[]},
+  {id:'americano',cat:'hot-coffee',name:'آمریکانو',desc:'اسپرسو با آب داغ',price:105000,available:true,img:'images/turkish-coffee-cup-saucer-traditional-3.jpg',verdict:'warn',ingredients:['دانه قهوه عربیکا','آب'],allergens:[]},
+  {id:'latte',cat:'hot-coffee',name:'لاته',desc:'اسپرسو با شیر بخار داده‌شده و فوم نرم',price:125000,available:true,featured:true,img:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg',verdict:'ok',ingredients:['دانه قهوه','شیر','آب'],allergens:['milk']},
+  {id:'cappuccino',cat:'hot-coffee',name:'کاپوچینو',desc:'اسپرسو، شیر بخار و فوم غلیظ',price:135000,available:true,featured:true,img:'images/specialty-coffee-latte-art-minimal-cafe--2.png',verdict:'ok',ingredients:['دانه قهوه','شیر','آب'],allergens:['milk']},
+  {id:'flat-white',cat:'hot-coffee',name:'فلت وایت',desc:'اسپرسو دبل با شیر میکروفوم',price:130000,available:true,img:'images/specialty-coffee-latte-art-minimal-cafe--3.jpg',verdict:'ok',ingredients:['دانه قهوه','شیر'],allergens:['milk']},
+  {id:'mocha',cat:'hot-coffee',name:'موکا',desc:'اسپرسو، شکلات و شیر بخار',price:145000,available:true,img:'images/specialty-coffee-latte-art-minimal-cafe--4.jpg',verdict:'ok',ingredients:['دانه قهوه','شکلات','شیر'],allergens:['milk']},
+  {id:'caramel-macchiato',cat:'hot-coffee',name:'کارامل ماکیاتو',desc:'اسپرسو، شیر، وانیل و سس کارامل',price:150000,available:true,img:'images/specialty-coffee-latte-art-minimal-cafe--5.jpg',verdict:'ok',ingredients:['دانه قهوه','شیر','وانیل','سس کارامل'],allergens:['milk']},
+  {id:'turkish-coffee',cat:'hot-coffee',name:'قهوه ترک',desc:'قهوه ترک سنتی با هل',price:85000,available:true,img:'images/turkish-coffee-cup-saucer-traditional-4.jpg',verdict:'ok',ingredients:['دانه قهوه','هل','آب'],allergens:[]},
+  {id:'french-press',cat:'hot-coffee',name:'فرنچ پرس',desc:'قهوه دم‌کرده با فرنچ پرس',price:120000,available:true,img:'images/turkish-coffee-cup-saucer-traditional-5.jpg',verdict:'warn',ingredients:['دانه قهوه','آب'],allergens:[]},
+  {id:'vanilla-latte',cat:'hot-coffee',name:'وانیل لاته',desc:'لاته با طعم وانیل',price:140000,available:false,img:null,verdict:'missing',ingredients:['دانه قهوه','شیر','وانیل'],allergens:['milk']},
+  {id:'hot-chocolate',cat:'hot-coffee',name:'هات چاکلت',desc:'شکلات داغ غلیظ با خامه',price:130000,available:true,img:null,verdict:'missing',ingredients:['شکلات','شیر','خامه'],allergens:['milk']},
+  // Iced Coffee
+  {id:'iced-americano',cat:'iced-coffee',name:'آیس آمریکانو',desc:'اسپرسو سرد با آب و یخ',price:115000,available:true,img:'images/iced-latte-coffee-cold-glass-layered-mil-1.jpg',verdict:'ok'},
+  {id:'iced-latte',cat:'iced-coffee',name:'آیس لاته',desc:'اسپرسو سرد با شیر و یخ',price:130000,available:true,featured:true,img:'images/iced-latte-coffee-cold-glass-layered-mil-2.jpg',verdict:'ok'},
+  {id:'iced-mocha',cat:'iced-coffee',name:'آیس موکا',desc:'موکای سرد با شکلات و یخ',price:140000,available:true,img:'images/iced-latte-coffee-cold-glass-layered-mil-3.jpg',verdict:'ok'},
+  {id:'iced-caramel-macchiato',cat:'iced-coffee',name:'آیس کارامل ماکیاتو',desc:'ماکیاتوی سرد با کارامل',price:155000,available:true,img:'images/iced-latte-coffee-cold-glass-layered-mil-4.jpg',verdict:'ok'},
+  {id:'cold-brew',cat:'iced-coffee',name:'کلد برو',desc:'قهوه سرد دم‌کرده ۱۲ ساعته',price:135000,available:true,featured:true,img:'images/iced-latte-coffee-cold-glass-layered-mil-5.jpg',verdict:'ok'},
+  {id:'frappe',cat:'iced-coffee',name:'فراپه',desc:'قهوه یخ‌زده با فوم و خامه',price:145000,available:true,img:'images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg',verdict:'ok'},
+  {id:'iced-vanilla-latte',cat:'iced-coffee',name:'آیس وانیل لاته',desc:'لاته سرد با وانیل',price:145000,available:true,img:'images/iced-mocha-coffee-drink-whipped-cream-pl-2.jpg',verdict:'ok'},
+  {id:'espresso-tonic',cat:'iced-coffee',name:'اسپرسو تونیک',desc:'اسپرسو با آب تونیک و یخ',price:140000,available:true,img:'images/iced-mocha-coffee-drink-whipped-cream-pl-3.jpg',verdict:'warn'},
+  {id:'affogato',cat:'iced-coffee',name:'آفوگاتو',desc:'بستنی وانیلی با شات اسپرسو',price:155000,available:true,img:'images/iced-mocha-coffee-drink-whipped-cream-pl-5.jpg',verdict:'warn'},
+  {id:'nitro-cold-brew',cat:'iced-coffee',name:'نیترو کلد برو',desc:'کلد برو با نیتروژن، کف‌دار',price:150000,available:false,img:null,verdict:'missing'},
+  // Tea
+  {id:'black-tea',cat:'tea-hot',name:'چای مشکی',desc:'چای کلاسیک ایرانی',price:45000,available:true,img:'images/saffron-tea-persian-glass-cup-1.jpg',verdict:'warn'},
+  {id:'green-tea',cat:'tea-hot',name:'چای سبز',desc:'چای سبز با طعم ملایم',price:50000,available:true,img:'images/saffron-tea-persian-glass-cup-2.jpg',verdict:'warn'},
+  {id:'masala-chai',cat:'tea-hot',name:'ماسالا چای',desc:'چای هندی با ادویه‌های معطر',price:75000,available:true,img:'images/saffron-tea-persian-glass-cup-3.jpg',verdict:'warn'},
+  {id:'chamomile',cat:'tea-hot',name:'دمنوش بابونه',desc:'دمنوش آرامش‌بخش بابونه',price:55000,available:true,img:'images/saffron-tea-persian-glass-cup-4.jpg',verdict:'warn'},
+  {id:'lemon-verbena',cat:'tea-hot',name:'دمنوش به‌لیمو',desc:'دمنوش تازه به‌لیمو',price:50000,available:true,img:'images/saffron-tea-persian-glass-cup-5.jpg',verdict:'warn'},
+  {id:'matcha-latte',cat:'tea-hot',name:'ماچا لاته',desc:'چای سبز ژاپنی با شیر',price:120000,available:false,img:null,verdict:'missing'},
+  // Smoothies
+  {id:'strawberry-smoothie',cat:'smoothies',name:'اسموتی توت‌فرنگی',desc:'توت‌فرنگی تازه با ماست',price:110000,available:true,featured:true,img:'images/fresh-juice-smoothie-colorful-glass-phot-1.jpg',verdict:'ok'},
+  {id:'mango-smoothie',cat:'smoothies',name:'اسموتی انبه',desc:'انبه رسیده با شیر نارگیل',price:115000,available:true,img:'images/fresh-juice-smoothie-colorful-glass-phot-2.jpg',verdict:'ok'},
+  {id:'banana-pb',cat:'smoothies',name:'اسموتی موز و بادام‌زمینی',desc:'موز، کره بادام‌زمینی و شیر',price:120000,available:true,img:'images/fresh-juice-smoothie-colorful-glass-phot-3.jpg',verdict:'ok'},
+  {id:'berry-smoothie',cat:'smoothies',name:'اسموتی بری',desc:'میکس توت با ماست یونانی',price:115000,available:true,img:'images/fresh-juice-smoothie-colorful-glass-phot-4.jpg',verdict:'ok'},
+  {id:'chocolate-shake',cat:'smoothies',name:'میلک‌شیک شکلاتی',desc:'بستنی شکلاتی با شیر',price:125000,available:true,img:'images/fresh-juice-smoothie-colorful-glass-phot-5.jpg',verdict:'warn'},
+  // Breakfast
+  {id:'english-breakfast',cat:'breakfast',name:'صبحانه انگلیسی',desc:'تخم‌مرغ، بیکن، لوبیا و نان تست',price:245000,available:true,featured:true,img:'images/avocado-toast-egg-poached-sourdough-plat-1.jpg',verdict:'ok'},
+  {id:'pancakes',cat:'breakfast',name:'پنکیک',desc:'پنکیک با شربت افرا و کره',price:165000,available:true,img:'images/pancake-stack-syrup-butter-breakfast-pla-1.jpg',verdict:'ok'},
+  {id:'avocado-toast',cat:'breakfast',name:'آووکادو تست',desc:'نان تست با آووکادو و تخم‌مرغ',price:185000,available:true,img:'images/avocado-toast-brunch-minimal-food-photog-1.jpg',verdict:'ok'},
+  {id:'butter-croissant',cat:'breakfast',name:'کروسان کره‌ای',desc:'کروسان تازه با کره فرانسوی',price:95000,available:true,img:'images/artisan-croissant-bakery-warm-rustic-foo-1.jpg',verdict:'ok'},
+  // Desserts
+  {id:'brownie',cat:'desserts',name:'براونی',desc:'براونی شکلاتی با مغز گردو',price:115000,available:true,featured:true,img:'images/chocolate-brownie-fudgy-stack-plate-over-2.jpg',verdict:'ok'},
+  {id:'choc-chip-cookie',cat:'desserts',name:'کوکی شکلاتی',desc:'کوکی تازه با تکه‌های شکلات',price:85000,available:true,img:'images/chocolate-chip-cookies-stack-warm-baked-2.jpg',verdict:'ok'},
+  {id:'fruit-tart',cat:'desserts',name:'تارت میوه',desc:'تارت خامه‌ای با میوه‌های فصل',price:145000,available:true,img:'images/chocolate-dessert-cake-fine-dining-plate-1.jpg',verdict:'ok'},
+  {id:'creme-brulee',cat:'desserts',name:'کرم بروله',desc:'دسر فرانسوی با کارامل',price:135000,available:true,img:'images/chocolate-dessert-cake-fine-dining-plate-2.jpg',verdict:'ok'},
+];
 
-/* SVG icon set */
-const ICONS = {
-  bean: '<svg viewBox="0 0 24 24"><path d="M12 2C7 2 4 6 4 12s4 10 8 10 8-4 8-10S17 2 12 2z"/><path d="M12 2c2 3 3 6 3 10s-1 7-3 10"/></svg>',
-  'iced-cup': '<svg viewBox="0 0 24 24"><path d="M5 4h14l-1.5 14a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5 4z"/><path d="M5 8h14"/><path d="M12 4V2"/><circle cx="9" cy="11" r="1" fill="currentColor"/></svg>',
-  tea: '<svg viewBox="0 0 24 24"><path d="M4 7h14v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7z"/><path d="M18 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3c0 1 1 2 1 3M12 3c0 1 1 2 1 3M16 3c0 1 1 2 1 3"/></svg>',
-  smoothie: '<svg viewBox="0 0 24 24"><path d="M8 2h8l-1 8a6 6 0 0 1-6 0L8 2z"/><path d="M7 12h10l-1 8a2 2 0 0 1-2 1.8h-4a2 2 0 0 1-2-1.8L7 12z"/><path d="M10 6h4"/></svg>',
-  croissant: '<svg viewBox="0 0 24 24"><path d="M4 18c4-8 12-8 16 0-4-2-12-2-16 0z"/><path d="M7 15c2-4 8-4 10 0"/><path d="M9 13c1-2 5-2 6 0"/></svg>',
-  cake: '<svg viewBox="0 0 24 24"><path d="M4 18h16v3H4z"/><path d="M6 14h12l-1-4H7l-1 4z"/><path d="M12 10V6M9 8l3-4 3 4"/></svg>'
+const CAT_NAMES = {
+  'hot-coffee':'قهوه گرم','iced-coffee':'قهوه سرد','tea-hot':'چای و دمنوش',
+  'smoothies':'اسموتی و شیک','breakfast':'صبحانه و برانچ','desserts':'دسر و کیک'
 };
-const ALLERGEN_ICONS = {
-  milk:'<svg viewBox="0 0 24 24"><path d="M8 2h8l-1 8a4 4 0 0 1-8 0L8 2z"/><path d="M7 12h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8z"/></svg>',
-  egg:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="7" ry="9"/><path d="M9 10c1-1 3-1 4 0"/></svg>',
-  gluten:'<svg viewBox="0 0 24 24"><path d="M12 2v20M7 4c2 2 2 4 0 6M17 4c-2 2-2 4 0 6M7 14c2 2 2 4 0 6M17 14c-2 2-2 4 0 6"/></svg>',
-  nuts:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9c1 2 3 3 5 3M9 14c2-1 4-1 6 0"/></svg>',
-  peanut:'<svg viewBox="0 0 24 24"><ellipse cx="9" cy="12" rx="5" ry="8" transform="rotate(-30 9 12)"/><ellipse cx="15" cy="12" rx="5" ry="8" transform="rotate(30 15 12)"/></svg>',
-  soy:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><circle cx="8" cy="15" r="4"/><circle cx="16" cy="15" r="4"/></svg>',
-  fish:'<svg viewBox="0 0 24 24"><path d="M2 12c4-4 8-4 12 0 4 4 6 4 8 4-2 0-4 0-8-4"/><circle cx="17" cy="10" r="1" fill="currentColor"/></svg>',
-  shellfish:'<svg viewBox="0 0 24 24"><path d="M12 2c-4 4-4 10 0 14 4-4 4-10 0-14z"/><path d="M7 7c2 1 4 1 5 0M7 11c2 1 4 1 5 0M7 15c2 1 4 1 5 0"/></svg>',
-  sesame:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4" ry="8"/><ellipse cx="12" cy="12" rx="7" ry="10" fill="none" stroke="currentColor" stroke-dasharray="2 2"/></svg>'
-};
-const ALLERGEN_LABELS = {milk:'لبنیات',egg:'تخم‌مرغ',gluten:'گلوتن',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
 
-/* Helpers */
-const fmt = n => n.toLocaleString('fa-IR');
-const byId = id => document.getElementById(id);
+// ========== STATE ==========
+let currentCat = 'hot-coffee';
+let qty = 1;
+let selectedSize = 'regular';
+let selectedSugar = 'normal';
+let selectedIce = 'normal';
+let selectedToppings = [];
+let detailProduct = null;
 
-/* Data state */
-let activeData = null;
-let currentDataset = 'atelier';
-
-/* Load data from fixtures */
-async function loadData(dataset) {
-  const url = dataset === 'atelier' 
-    ? 'fixtures/atelier-coffee.json'
-    : 'fixtures/blackstone-grill.json';
-  try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
-  } catch (err) {
-    console.error(`Failed to load ${url}:`, err);
-    return null;
-  }
-}
-
-/* Render chips */
-function renderChips() {
-  const el = byId('chips');
-  const cats = activeData.categories;
-  el.innerHTML = cats.map((c,i) =>
-    `<div class="chip${i===0?' active':''}" data-cat="${c.id}" onclick="scrollToCategory('${c.id}')">
-      <div class="chip-icon">${ICONS[c.icon]||ICONS.bean}</div>
-      <div class="chip-label">${c.name}</div>
-    </div>`
-  ).join('');
-}
-
-/* Render featured */
-function renderFeatured() {
-  const featured = activeData.products.filter(p => p.featured).slice(0, 8);
-  byId('featuredGrid').innerHTML = featured.map(p => `
-    <div class="featured-card" onclick="openSheet('${p.id}')">
-      <div class="featured-img">
-        <img src="${p.photo}" alt="${p.name}" loading="lazy">
-      </div>
-      <div class="featured-info">
-        <div class="featured-name">${p.name}</div>
-        <div class="featured-desc">${p.description}</div>
-        <div class="featured-price">${fmt(p.price)} تومان</div>
+// ========== RENDER ==========
+function renderFavs() {
+  const featured = PRODUCTS.filter(p => p.featured && p.available).slice(0, 4);
+  const grid = document.getElementById('fav-grid');
+  grid.innerHTML = featured.map(p => `
+    <div class="fav-card" onclick="openDetail('${p.id}')" style="position:relative">
+      <img class="fav-img" src="${p.img || ''}" alt="${p.name}" loading="lazy" onerror="this.parentElement.querySelector('.fav-img').style.display='none';this.nextElementSibling.style.display='flex'">
+      <div style="display:none;align-items:center;justify-content:center;width:100%;aspect-ratio:1;background:#F5EDE0;color:#C49B7A;font-size:11px;font-weight:600;padding:8px;text-align:center">عکس در انتظار تأمین</div>
+      <div class="fav-body">
+        <div class="fav-name">${p.name}</div>
+        <div class="fav-desc">${p.desc}</div>
+        <div class="fav-footer">
+          <div class="fav-price">${formatPrice(p.price)}</div>
+          <button class="fav-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+        </div>
       </div>
     </div>
   `).join('');
 }
 
-/* Render categories */
-function renderCategories() {
-  const container = byId('categorySections');
-  container.innerHTML = activeData.categories.map(cat => {
-    const products = activeData.products.filter(p => p.category_id === cat.id);
-    return `
-      <section class="cat-section" data-cat="${cat.id}">
-        <h2 class="cat-title" id="cat-${cat.id}">${cat.name}</h2>
-        <div class="product-grid">
-          ${products.map(p => `
-            <div class="product-row ${p.available?'':'unavailable'}" id="p-${p.id}" onclick="openSheet('${p.id}')">
-              <div class="product-row-img"><img src="${p.photo}" alt="${p.name}" loading="lazy"></div>
-              <div class="product-row-info">
-                <div class="product-row-name">${p.name}</div>
-                <div class="product-row-desc">${p.description}</div>
-                <div class="product-row-meta">
-                  <span class="status-dot ${p.available?'':'off'}"></span>
-                  <span>${p.available?'موجود':'ناموجود'}</span>
-                  ${p.allergens.length ? '<span>·</span><span>'+p.allergens.map(a=>ALLERGEN_LABELS[a]||a).join('، ')+'</span>' : ''}
-                </div>
-              </div>
-              <div class="product-row-price">${fmt(p.price)}</div>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-    `;
-  }).join('');
+function renderRecs() {
+  const recs = PRODUCTS.filter(p => p.available && p.img).slice(0, 6);
+  const scroll = document.getElementById('rec-scroll');
+  scroll.innerHTML = recs.map(p => `
+    <div class="rec-item" onclick="openDetail('${p.id}')">
+      <div class="rec-img-wrap"><img class="rec-img" src="${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="rec-name">${p.name}</div>
+      <div class="rec-price">${formatPrice(p.price)}</div>
+    </div>
+  `).join('');
 }
 
-/* Render venue info */
-function renderVenue() {
-  const v = activeData.restaurant;
-  byId('venueName').textContent = v.name_fa;
-  byId('heroImg').src = activeData.products[0]?.photo || '';
-  
-  byId('venueInfoList').innerHTML = `
-    <div class="product-row"><div class="product-row-info"><div class="product-row-name">آدرس</div><div class="product-row-desc">${v.address}</div></div></div>
-    <div class="product-row"><div class="product-row-info"><div class="product-row-name">ساعت کار</div><div class="product-row-desc">${v.hours}</div></div></div>
-    <div class="product-row"><div class="product-row-info"><div class="product-row-name">تلفن</div><div class="product-row-desc" dir="ltr">${v.phone}</div></div></div>
-  `;
-  
-  byId('contactList').innerHTML = `
-    <div class="product-row"><div class="product-row-info"><div class="product-row-name">اینستاگرام</div><div class="product-row-desc" dir="ltr">${v.social.instagram}</div></div></div>
-  `;
-}
-
-/* Scroll to category */
-function scrollToCategory(catId) {
-  const el = byId('cat-' + catId);
-  if (el) {
-    el.scrollIntoView({behavior:'smooth', block:'start'});
-  }
-}
-
-/* Scroll spy */
-function initScrollSpy() {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const catId = entry.target.dataset.cat;
-        document.querySelectorAll('.chip').forEach(chip => {
-          chip.classList.toggle('active', chip.dataset.cat === catId);
-        });
+function renderProducts() {
+  const items = PRODUCTS.filter(p => p.cat === currentCat);
+  const list = document.getElementById('product-list');
+  list.innerHTML = items.map(p => `
+    <div class="product-item" onclick="openDetail('${p.id}')">
+      ${p.img 
+        ? `<img class="product-thumb" src="${p.img}" alt="${p.name}" loading="lazy">`
+        : `<div class="product-thumb" style="display:flex;align-items:center;justify-content:center"><span class="missing-badge">عکس در انتظار<br>تأمین</span></div>`
       }
-    });
-  }, {
-    rootMargin: '-200px 0px -60% 0px',
-    threshold: 0
-  });
-  
-  document.querySelectorAll('.cat-section').forEach(section => {
-    observer.observe(section);
-  });
+      <div class="product-info">
+        <div class="product-name">${p.name} ${!p.available?'<span style="color:#E74C3C;font-size:12px">ناموجود</span>':''}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-bottom">
+          <div class="product-price">${formatPrice(p.price)}</div>
+          <div class="product-add-btn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('current-cat-title').textContent = CAT_NAMES[currentCat] || currentCat;
 }
 
-/* Detail sheet */
-function openSheet(productId) {
-  const p = activeData.products.find(x => x.id === productId);
-  if (!p) return;
-  
-  // Update URL hash
-  history.replaceState(null, '', '#p-' + p.id);
-  
-  byId('sheetImg').src = p.photo;
-  byId('sheetImg').alt = p.name;
-  byId('sheetImg').onclick = () => openLightbox(p.photo);
-  byId('sheetName').textContent = p.name;
-  byId('sheetDesc').textContent = p.description;
-  byId('sheetPrice').textContent = fmt(p.price) + ' تومان';
+function selectCategory(el, catId) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  currentCat = catId;
+  renderProducts();
+}
 
-  // Gallery (show main photo + a few related from same category)
-  const related = activeData.products
-    .filter(x => x.category_id === p.category_id && x.id !== p.id)
-    .slice(0, 3);
-  byId('sheetGallery').innerHTML = [p, ...related].map((item, i) =>
-    `<div class="gallery-thumb${i===0?' active':''}" onclick="openLightbox('${item.photo}')">
-      <img src="${item.photo}" alt="${item.name}">
-    </div>`
-  ).join('');
+// ========== DETAIL ==========
+function openDetail(pid) {
+  detailProduct = PRODUCTS.find(p => p.id === pid);
+  if (!detailProduct) return;
+  qty = 1; selectedSize = 'regular'; selectedSugar = 'normal'; selectedIce = 'normal'; selectedToppings = [];
 
-  let html = '';
-  // Status
-  html += `<div class="sheet-block"><div class="sheet-block-title">وضعیت</div>
-    <span class="status-pill ${p.available?'available':'unavailable'}">
-      <span class="status-dot ${p.available?'':'off'}"></span>
-      ${p.available?'موجود':'ناموجود'}
-    </span></div>`;
+  const img = document.getElementById('detail-img');
+  img.src = detailProduct.img || '';
+  img.style.display = detailProduct.img ? 'block' : 'none';
+
+  const body = document.getElementById('detail-body');
+  body.innerHTML = `
+    <h2 class="detail-title">${detailProduct.name}</h2>
+    <p class="detail-subtitle">${detailProduct.desc}</p>
+    <div class="detail-price-row">
+      <div class="detail-price" id="detail-price">${formatPrice(detailProduct.price)}</div>
+      <div class="detail-qty">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qty-display">۱</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-title">سطح شکر</div>
+      <div class="option-sub">یکی را انتخاب کنید</div>
+      <div class="option-row">
+        <button class="option-chip active" onclick="selectOption(this,'sugar','normal')">نرمال</button>
+        <button class="option-chip" onclick="selectOption(this,'sugar','less')">کم‌شکر</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-title">اندازه</div>
+      <div class="option-sub">یکی را انتخاب کنید</div>
+      <div class="option-row">
+        <button class="option-chip active" onclick="selectOption(this,'size','regular')">عادی</button>
+        <button class="option-chip" onclick="selectOption(this,'size','large')">بزرگ <span class="delta">+۳۰٬۰۰۰</span></button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-title">سطح یخ</div>
+      <div class="option-sub">یکی را انتخاب کنید</div>
+      <div class="option-row">
+        <button class="option-chip active" onclick="selectOption(this,'ice','normal')">نرمال</button>
+        <button class="option-chip" onclick="selectOption(this,'ice','less')">کم‌یخ</button>
+        <button class="option-chip" onclick="selectOption(this,'ice','none')">بدون یخ</button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-title">مواد تشکیل‌دهنده</div>
+      <div class="detail-ingredients" id="detail-ingredients"></div>
+    </div>
+    <div class="option-group">
+      <div class="option-title">حساسیت‌زا</div>
+      <div class="detail-allergens" id="detail-allergens"></div>
+    </div>
+    <div class="option-group">
+      <div class="option-title">تاپینگ</div>
+      <div class="topping-row">
+        <div class="topping-item" onclick="toggleTopping(this,'espresso')">
+          <div class="topping-icon" style="background:#3E2C1C;color:#fff;font-size:10px;font-weight:700">Es</div>
+          <div class="topping-name">اسپرسو</div>
+          <div class="topping-price">+۳۰٬۰۰۰</div>
+        </div>
+        <div class="topping-item" onclick="toggleTopping(this,'arun')">
+          <div class="topping-icon" style="background:#F0E6D3;color:#3E2C1C;font-size:10px;font-weight:700">Ar</div>
+          <div class="topping-name">گروه آرون</div>
+          <div class="topping-price">+۳۰٬۰۰۰</div>
+        </div>
+        <div class="topping-item" onclick="toggleTopping(this,'boba')">
+          <div class="topping-icon" style="background:#2C2C2C;color:#fff;font-size:10px;font-weight:700">Bb</div>
+          <div class="topping-name">بوبا</div>
+          <div class="topping-price">+۵۰٬۰۰۰</div>
+        </div>
+        <div class="topping-item" onclick="toggleTopping(this,'jelly')">
+          <div class="topping-icon" style="background:#FF6B6B;color:#fff;font-size:10px;font-weight:700">Jl</div>
+          <div class="topping-name">پورمن جلی</div>
+          <div class="topping-price">+۵۰٬۰۰۰</div>
+        </div>
+        <div class="topping-item" onclick="toggleTopping(this,'oreo')">
+          <div class="topping-icon" style="background:#1a1a1a;color:#fff;font-size:10px;font-weight:700">Or</div>
+          <div class="topping-name">اورئو</div>
+          <div class="topping-price">+۵۰٬۰۰۰</div>
+        </div>
+      </div>
+    </div>
+  `;
+
   // Ingredients
-  if (p.ingredients && p.ingredients.length) {
-    html += `<div class="sheet-block"><div class="sheet-block-title">مواد تشکیل‌دهنده</div>
-      <div class="ingredient-chips">${p.ingredients.map(i=>`<span class="ingredient-chip">${i}</span>`).join('')}</div></div>`;
-  }
+  const ingEl = document.getElementById('detail-ingredients');
+  if (detailProduct.ingredients && detailProduct.ingredients.length) {
+    ingEl.innerHTML = detailProduct.ingredients.map(i => '<span class="ingredient-chip">' + i + '</span>').join('');
+  } else { ingEl.innerHTML = '<span style="color:#8B6F47;font-size:12px">—</span>'; }
+
   // Allergens
-  if (p.allergens && p.allergens.length) {
-    html += `<div class="sheet-block"><div class="sheet-block-title">مواد حساسیت‌زا</div>
-      <div class="allergen-chips">${p.allergens.map(a=>`<span class="allergen-chip">${ALLERGEN_ICONS[a]||''} ${ALLERGEN_LABELS[a]||a}</span>`).join('')}</div></div>`;
-  }
-  // Variants
-  const variants = [{label:'سایز عادی',price_delta:0},{label:'سایز بزرگ',price_delta:30000}];
-  html += `<div class="sheet-block"><div class="sheet-block-title">اندازه‌ها</div>
-    <div class="variant-chips">${variants.map(v=>`<span class="variant-chip">${v.label}${v.price_delta?' <span class="delta">+'+fmt(v.price_delta)+'</span>':''}</span>`).join('')}</div></div>`;
+  const ALLERGEN_FA = {gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
+  const alEl = document.getElementById('detail-allergens');
+  if (detailProduct.allergens && detailProduct.allergens.length) {
+    alEl.innerHTML = detailProduct.allergens.map(a => '<span class="allergen-chip">' + (ALLERGEN_FA[a]||a) + '</span>').join('');
+  } else { alEl.innerHTML = '<span style="color:#8B6F47;font-size:12px">ندارد</span>'; }
 
-  byId('sheetBody').innerHTML = html;
-  byId('sheetOverlay').classList.add('open');
-  byId('sheet').classList.add('open');
+  // Deep link
+  if (history && history.replaceState) history.replaceState(null, '', '#p-' + detailProduct.id);
+
+  document.getElementById('detail-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  updateOrderTotal();
 }
 
-function closeSheet() {
-  byId('sheetOverlay').classList.remove('open');
-  byId('sheet').classList.remove('open');
+function closeDetail() {
+  if (history && history.replaceState) history.replaceState(null, '', window.location.pathname);
+  document.getElementById('detail-overlay').classList.remove('open');
   document.body.style.overflow = '';
-  history.replaceState(null, '', window.location.pathname);
 }
 
-byId('sheetOverlay').addEventListener('click', closeSheet);
-byId('sheetClose').addEventListener('click', closeSheet);
-byId('sheetCloseBtn').addEventListener('click', closeSheet);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSheet(); closeLightbox(); }});
-
-/* Lightbox */
-function openLightbox(src) {
-  byId('lightboxImg').src = src;
-  byId('lightbox').classList.add('open');
-}
-function closeLightbox() {
-  byId('lightbox').classList.remove('open');
-  byId('lightboxImg').src = '';
-}
-byId('lightboxClose').addEventListener('click', closeLightbox);
-
-/* Dataset switching */
-async function switchDataset(ds) {
-  currentDataset = ds;
-  activeData = await loadData(ds);
-  if (!activeData) {
-    byId('venueName').textContent = 'خطا در بارگذاری داده';
-    return;
-  }
-  
-  document.querySelectorAll('.ds-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.ds === ds);
-  });
-  
-  renderVenue();
-  renderChips();
-  renderFeatured();
-  renderCategories();
-  
-  // Re-init scroll spy
-  setTimeout(initScrollSpy, 100);
-  
-  // Check for hash navigation
-  if (window.location.hash.startsWith('#p-')) {
-    const pid = window.location.hash.substring(3);
-    setTimeout(() => openSheet(pid), 300);
-  }
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('qty-display').textContent = toPersianDigits(qty);
+  updateOrderTotal();
 }
 
-/* Floating nav */
-document.querySelectorAll('.fnav-item').forEach(item => {
-  item.addEventListener('click', () => {
-    document.querySelectorAll('.fnav-item').forEach(x=>x.classList.remove('active'));
-    item.classList.add('active');
-    const target = byId(item.dataset.target);
-    if (target) target.scrollIntoView({behavior:'smooth'});
-  });
+function selectOption(el, type, val) {
+  el.parentElement.querySelectorAll('.option-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  if (type === 'sugar') selectedSugar = val;
+  if (type === 'size') selectedSize = val;
+  if (type === 'ice') selectedIce = val;
+  updateOrderTotal();
+}
+
+function toggleTopping(el, name) {
+  el.classList.toggle('active');
+  if (el.classList.contains('active')) selectedToppings.push(name);
+  else selectedToppings = selectedToppings.filter(t => t !== name);
+  updateOrderTotal();
+}
+
+function updateOrderTotal() {
+  if (!detailProduct) return;
+  let total = detailProduct.price * qty;
+  if (selectedSize === 'large') total += 30000;
+  const toppingPrices = {espresso:30000,arun:30000,boba:50000,jelly:50000,oreo:50000};
+  selectedToppings.forEach(t => total += toppingPrices[t] || 0);
+  document.getElementById('action-total').textContent = formatPrice(total);
+}
+
+function toPersianDigits(n) {
+  return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+function scrollToTop() {
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ========== INIT ==========
+renderFavs();
+renderRecs();
+renderProducts();
+
+// ESC key handler
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeDetail();
 });
 
-/* Init */
-document.querySelectorAll('.ds-btn').forEach(btn => {
-  btn.addEventListener('click', () => switchDataset(btn.dataset.ds));
+// Scroll-spy for category pills
+var catObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var catId = entry.target.id.replace('cat-', '');
+      document.querySelectorAll('.cat-pill').forEach(function(p) {
+        p.classList.toggle('active', p.dataset.cat === catId);
+      });
+    }
+  });
+}, {threshold: 0.3, rootMargin: '-80px 0px -60% 0px'});
+
+document.querySelectorAll('.section[id^="cat-"]').forEach(function(s) {
+  catObserver.observe(s);
 });
 
-// Load initial dataset
-switchDataset('atelier');
+// Dev switcher
+if (typeof DevSwitcher !== 'undefined') {
+  DevSwitcher.init({
+    datasets: [
+      {id:'atelier', label:'آتلیه قهوه'},
+      {id:'blackstone', label:'بلک‌استون'}
+    ]
+  });
+}
 </script>
 </body>
 </html>

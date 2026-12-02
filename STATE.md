@@ -1,8 +1,8 @@
 # Project State
 
 **Last Updated:** 2026-12-02  
-**Phase:** 0 — COMPLETE ✅  
-**Next:** Phase 1 — Rebuild T04-T13
+**Phase:** 1 — COMPLETE ✅ (T04-T13 rebuilt)  
+**Next:** Phase 2 — Gallery completion
 
 ---
 

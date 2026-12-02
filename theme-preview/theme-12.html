@@ -2,73 +2,98 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YumGo — منوی غذا</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منوی هفتگی — رستوران</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../../components/format.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--font-display:'Sahel',sans-serif;--font-body:'Vazirmatn',sans-serif;--red:#E63946;--red-dark:#C1121F;--bg:#FFFFFF;--text:#1A1A1A;--muted:#6B7280}
-body{font-family:var(--font-body);background:#f0f0f0;display:flex;justify-content:center;padding:1rem;direction:rtl}
-.phone{max-width:400px;width:100%;background:var(--bg);border-radius:2rem;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.1);min-height:850px}
-.header{background:var(--red);color:#fff;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
-.header-title{font-size:1.25rem;font-weight:800;font-family:var(--font-display)}
-.header-icons{display:flex;gap:0.5rem}
-.header-icon{width:2rem;height:2rem;background:rgba(255,255,255,0.2);border-radius:50%;display:grid;place-items:center;font-size:0.875rem}
-.cat-scroll{display:flex;gap:0.5rem;padding:0.75rem 1rem;overflow-x:auto;background:#fff;border-bottom:1px solid #E5E7EB}
-.cat-scroll::-webkit-scrollbar{display:none}
-.cat-tab{flex-shrink:0;padding:0.5rem 1rem;background:#F3F4F6;border-radius:2rem;font-size:0.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.2s}
-.cat-tab.active{background:var(--red);color:#fff}
-.section-title{font-size:1rem;font-weight:700;color:var(--text);padding:0.75rem 1rem}
-.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;padding:0 1rem 1rem}
-.product-card{background:#fff;border-radius:1rem;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer;transition:transform 0.2s}
-.product-card:hover{transform:translateY(-2px)}
-.product-img{aspect-ratio:1;background:#F3F4F6;position:relative;overflow:hidden}
-.product-img img{width:100%;height:100%;object-fit:cover}
-.product-add{position:absolute;bottom:0.5rem;right:0.5rem;width:2rem;height:2rem;background:var(--red);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
-.product-info{padding:0.5rem}
-.product-name{font-size:0.8125rem;font-weight:700;color:var(--text);margin-bottom:0.125rem}
-.product-price{font-size:0.875rem;font-weight:700;color:var(--red)}
-.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding:0.5rem 0 0.75rem}
-.nav-item{display:flex;flex-direction:column;align-items:center;font-size:0.5rem;color:var(--muted);cursor:pointer}
-.nav-item.active{color:var(--red)}
-.nav-icon{font-size:1.25rem}
-.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
+html{scroll-behavior:smooth}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#D8DEE4;color:#1A1A1A;min-height:100vh;overflow-x:hidden}
+img{max-width:100%;display:block}
+.app{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+
+/* Header */
+.header{margin-bottom:20px}
+.header h1{font-size:32px;font-weight:900;color:#1A1A1A}
+.header p{font-size:13px;color:#666;margin-top:4px}
+
+/* Meal pills */
+.meals{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none;scroll-snap-type:x mandatory}
+.meals::-webkit-scrollbar{display:none}
+.meal-pill{flex:0 0 auto;padding:8px 18px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:#666;cursor:pointer;scroll-snap-align:start;border:none;font-family:inherit;transition:all .2s}
+.meal-pill.active{background:#1A1A1A;color:#fff}
+
+/* Search */
+.search{margin:12px 0}
+.search input{width:100%;padding:12px 16px;border-radius:12px;border:none;background:#fff;font-family:inherit;font-size:14px;color:#1A1A1A;outline:none}
+
+/* 3-col grid */
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.card:active{transform:scale(.96)}
+.card-img{width:100%;aspect-ratio:1.2;object-fit:cover}
+.card-missing{width:100%;aspect-ratio:1.2;background:#F0F0F0;display:grid;place-items:center;font-size:9px;color:#888;font-weight:600;text-align:center;padding:4px}
+.card-body{padding:8px 10px}
+.card-name{font-size:12px;font-weight:700;color:#1A1A1A;margin-bottom:2px}
+.card-sub{font-size:10px;color:#F57C00;font-weight:600;margin-bottom:4px}
+.card-desc{font-size:9px;color:#888;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-price{font-size:12px;font-weight:800;color:#F57C00}
+
+/* Detail */
+.detail{position:fixed;inset:0;z-index:200;background:#fff;overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
+.detail.open{transform:translateY(0)}
+.detail-hero{height:200px;position:relative}
+.detail-hero-img{width:100%;height:100%;object-fit:cover}
+.detail-back{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;border:none}
+.detail-back svg{width:20px;height:20px;color:#1A1A1A}
+.detail-body{padding:24px 20px 40px}
+.detail-title{font-size:22px;font-weight:800;color:#1A1A1A;margin-bottom:6px}
+.detail-sub{font-size:14px;color:#F57C00;font-weight:600;margin-bottom:8px}
+.detail-desc{font-size:13px;color:#666;margin-bottom:16px;line-height:1.7}
+.detail-price{font-size:22px;font-weight:800;color:#F57C00;margin-bottom:20px}
+.detail-section{margin-bottom:20px}
+.detail-section h4{font-size:14px;font-weight:700;color:#1A1A1A;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:8px;background:#F5F5F5;font-size:12px;color:#666;font-weight:600}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<a href="index.html" class="back-link">← بازگشت</a>
-<div class="phone">
-  <div class="header">
-    <div class="header-title">YumGo</div>
-    <div class="header-icons"><div class="header-icon">🔍</div><div class="header-icon">🛒</div></div>
-  </div>
-  <div class="cat-scroll">
-    <div class="cat-tab active">همه</div>
-    <div class="cat-tab">پیتزا</div>
-    <div class="cat-tab">برگر</div>
-    <div class="cat-tab">پاستا</div>
-    <div class="cat-tab">نوشیدنی</div>
-  </div>
-  <div class="section-title">محبوب‌ترین‌ها 🔥</div>
-  <div class="product-grid" id="productGrid"></div>
-  <nav class="bottom-nav">
-    <div class="nav-item active"><span class="nav-icon">🏠</span><span>خانه</span></div>
-    <div class="nav-item"><span class="nav-icon">🔍</span><span>جستجو</span></div>
-    <div class="nav-item"><span class="nav-icon">🛒</span><span>سبد</span></div>
-    <div class="nav-item"><span class="nav-icon">👤</span><span>پروفایل</span></div>
-  </nav>
+<div class="app">
+  <div class="header"><h1>هفته</h1><p>منوی هفتگی رستوران</p></div>
+  <div class="meals" id="meals"></div>
+  <div class="search"><input type="search" placeholder="جستجو..." oninput="filterP(this.value)"></div>
+  <div class="grid" id="grid"></div>
+  <div class="detail" id="detail"><div class="detail-hero"><img class="detail-hero-img" id="d-img" src=""><button class="detail-back" onclick="closeD()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="detail-body" id="d-body"></div></div>
 </div>
 <script>
-const products=[
-  {name:'پیتزا پپرونی',price:'۱۶۵٬۰۰۰',img:'images/beef-pizza-overhead-photography-melted-c-2.jpg'},
-  {name:'چیزبرگر',price:'۱۴۵٬۰۰۰',img:'images/black-burger-dark-bun-sesame-overhead-2.jpg'},
-  {name:'پاستا آلفردو',price:'۱۵۵٬۰۰۰',img:'images/spaghetti-bolognese-meat-sauce-overhead--2.jpg'},
-  {name:'استیک',price:'۲۴۵٬۰۰۰',img:'images/grilled-steak-fine-dining-dark-moody-foo-1.jpg'},
-  {name:'سالاد سزار',price:'۸۵٬۰۰۰',img:'images/caesar-salad-overhead-photography-white--1.jpg'},
-  {name:'پنکیک',price:'۹۵٬۰۰۰',img:'images/pancake-stack-syrup-butter-breakfast-pla-2.jpg'}
+const MEALS=[{id:'breakfast',name:'صبحانه'},{id:'lunch',name:'ناهار'},{id:'dinner',name:'شام'}];
+const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',soy:'سویا'};
+const PRODUCTS=[
+{id:'pancakes',cat:'breakfast',name:'پنکیک',sub:'صبحانه',desc:'پنکیک با شربت افرا',price:165000,img:'images/pancake-stack-syrup-butter-breakfast-pla-1.jpg',ingredients:['آرد','تخم‌مرغ','شیر'],allergens:['gluten','milk','egg']},
+{id:'avocado-toast',cat:'breakfast',name:'آووکادو تست',sub:'صبحانه',desc:'نان تست با آووکادو',price:185000,img:'images/avocado-toast-brunch-minimal-food-photog-1.jpg',ingredients:['نان','آووکادو','تخم‌مرغ'],allergens:['gluten','egg']},
+{id:'croissant',cat:'breakfast',name:'کروسان',sub:'صبحانه',desc:'کروسان تازه',price:95000,img:'images/artisan-croissant-bakery-warm-rustic-foo-1.jpg',ingredients:['آرد','کره'],allergens:['gluten','milk']},
+{id:'english-breakfast',cat:'breakfast',name:'صبحانه انگلیسی',sub:'صبحانه',desc:'تخم‌مرغ و بیکن',price:245000,img:'images/avocado-toast-egg-poached-sourdough-plat-1.jpg',ingredients:['تخم‌مرغ','بیکن','نان'],allergens:['gluten','egg']},
+{id:'spaghetti',cat:'lunch',name:'اسپاگتی',sub:'ناهار',desc:'پاستا با سس گوشت',price:195000,img:'images/spaghetti-bolognese-meat-sauce-overhead--1.jpg',ingredients:['اسپاگتی','گوشت','گوجه'],allergens:['gluten']},
+{id:'caesar',cat:'lunch',name:'سالاد سزار',sub:'ناهار',desc:'کاهو رومی با پارمزان',price:145000,img:'images/caesar-salad-overhead-photography-white--3.jpg',ingredients:['کاهو','نان','پارمزان'],allergens:['gluten','milk','egg']},
+{id:'soup',cat:'lunch',name:'سوپ روز',sub:'ناهار',desc:'سوپ تازه',price:85000,img:'images/barley-soup-persian-warm-bowl-overhead-1.webp',ingredients:['سبزیجات','آب'],allergens:[]},
+{id:'burger',cat:'dinner',name:'برگر کلاسیک',sub:'شام',desc:'گوشت با پنیر',price:245000,img:'images/black-burger-dark-bun-sesame-overhead-1.jpg',ingredients:['گوشت','نان','پنیر'],allergens:['gluten','milk']},
+{id:'steak',cat:'dinner',name:'ریب‌آی',sub:'شام',desc:'استیک ۳۰۰ گرمی',price:520000,img:'images/grilled-steak-fine-dining-dark-moody-foo-1.jpg',ingredients:['گوشت ریب‌آی','نمک','فلفل'],allergens:[]},
+{id:'pasta',cat:'dinner',name:'کربونارا',sub:'شام',desc:'پاستا با بیکن',price:225000,img:'images/spaghetti-bolognese-meat-sauce-overhead--4.jpg',ingredients:['اسپاگتی','بیکن','تخم‌مرغ'],allergens:['gluten','egg','milk']},
+{id:'brownie',cat:'dinner',name:'براونی',sub:'دسر',desc:'براونی شکلاتی',price:115000,img:'images/chocolate-brownie-fudgy-stack-plate-over-2.jpg',ingredients:['شکلات','آرد','گردو'],allergens:['gluten','nuts']},
+{id:'cookie',cat:'dinner',name:'کوکی',sub:'دسر',desc:'کوکی شکلاتی',price:85000,img:'images/chocolate-chip-cookies-stack-warm-baked-2.jpg',ingredients:['آرد','شکلات','کره'],allergens:['gluten','milk']},
 ];
-document.getElementById('productGrid').innerHTML=products.map(p=>`<div class="product-card"><div class="product-img"><img src="${p.img}" alt="" loading="lazy"><div class="product-add">+</div></div><div class="product-info"><div class="product-name">${p.name}</div><div class="product-price">${p.price}</div></div></div>`).join('');
-document.querySelectorAll('.cat-tab').forEach(t=>t.addEventListener('click',function(){this.parentElement.querySelectorAll('.cat-tab').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+let curMeal='all',flt='';
+function renderMeals(){document.getElementById('meals').innerHTML=[{id:'all',name:'همه'},...MEALS].map(m=>`<button class="meal-pill${m.id===curMeal?' active':''}" onclick="setMeal('${m.id}')">${m.name}</button>`).join('');}
+function setMeal(m){curMeal=m;renderMeals();renderGrid();}
+function filterP(v){flt=v.toLowerCase();renderGrid();}
+function renderGrid(){const items=PRODUCTS.filter(p=>(curMeal==='all'||p.cat===curMeal)&&(!flt||p.name.toLowerCase().includes(flt)));document.getElementById('grid').innerHTML=items.map(p=>`<div class="card" onclick="openD('${p.id}')">${p.img?`<img class="card-img" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="card-missing">عکس در انتظار تأمین</div>`}<div class="card-body"><div class="card-name">${p.name}</div><div class="card-sub">${p.sub}</div><div class="card-desc">${p.desc}</div><div class="card-price">${formatPrice(p.price)}</div></div></div>`).join('');}
+function openD(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;document.getElementById('d-img').src=p.img||'';document.getElementById('d-img').style.display=p.img?'block':'none';document.getElementById('d-body').innerHTML=`<h2 class="detail-title">${p.name}</h2><div class="detail-sub">${p.sub}</div><p class="detail-desc">${p.desc}</p><div class="detail-price">${formatPrice(p.price)}</div><div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:#888;font-size:12px">—</span>'}</div></div><div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:#888;font-size:12px">ندارد</span>'}</div></div>`;if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';}
+function closeD(){document.getElementById('detail').classList.remove('open');document.body.style.overflow='';if(history&&history.replaceState)history.replaceState(null,'',location.pathname);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+renderMeals();renderGrid();
 </script>
 </body>
 </html>

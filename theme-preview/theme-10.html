@@ -2,62 +2,104 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ماتنادانگ — کافه کره‌ای</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کافه — منوی کره‌ای</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../../components/format.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--font-display:'Gandom',Georgia,serif;--font-body:'Vazirmatn',sans-serif;--bg:#F5EDE0;--text:#1A1410;--muted:#8B7355;--accent:#C4956A;--border:#E0D5C5}
-body{font-family:var(--font-body);background:#E8E0D4;display:flex;justify-content:center;padding:1rem;direction:rtl}
-.poster{max-width:800px;width:100%;background:var(--bg);border-radius:0.5rem;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.1)}
-.poster-header{text-align:center;padding:2rem 1.5rem 1.25rem;position:relative}
-.poster-kr{font-size:clamp(2.5rem,8vw,4rem);font-weight:900;color:var(--text);margin-bottom:0.125rem;letter-spacing:0.1em;font-family:var(--font-display)}
-.poster-en{font-size:0.8125rem;letter-spacing:0.25em;color:var(--muted);text-transform:uppercase}
-.poster-line{display:flex;align-items:center;justify-content:center;gap:0.625rem;margin-top:0.625rem}
-.poster-line::before,.poster-line::after{content:'';width:50px;height:1px;background:var(--text)}
-.menu-section{padding:1.25rem 1.5rem}
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.875rem;padding-bottom:0.375rem;border-bottom:2px solid var(--text)}
-.section-title{font-size:1.5rem;font-weight:900;color:var(--text);letter-spacing:0.05em;font-family:var(--font-display)}
-.product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0.875rem}
-.product-item{text-align:center;cursor:pointer}
-.product-item:hover{transform:translateY(-2px)}
-.product-number{font-size:0.8125rem;font-weight:700;color:var(--accent);margin-bottom:0.125rem}
-.product-name{font-size:0.875rem;font-weight:700;color:var(--text);margin-bottom:0.125rem;line-height:1.2}
-.product-desc{font-size:0.625rem;color:var(--muted);line-height:1.3;margin-bottom:0.375rem;min-height:2rem}
-.product-img{width:100%;aspect-ratio:1;border-radius:0.375rem;overflow:hidden;background:#fff;margin-bottom:0.375rem}
-.product-img img{width:100%;height:100%;object-fit:cover}
-.product-price{font-size:0.875rem;font-weight:700;color:var(--text)}
-.signature-box{margin:0.75rem 1.5rem 1.5rem;border:1px solid var(--border);border-radius:0.625rem;padding:1rem;text-align:center;background:rgba(255,255,255,0.5);font-size:0.625rem;color:var(--muted);letter-spacing:0.15em}
-.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
-@media(max-width:700px){.product-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:480px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+html{scroll-behavior:smooth}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#F5EDE0;color:#3E2C1C;min-height:100vh;overflow-x:hidden}
+img{max-width:100%;display:block}
+.app{max-width:480px;margin:0 auto;padding:24px 16px 40px}
+
+/* Header */
+.header{text-align:center;margin-bottom:32px}
+.header h1{font-size:32px;font-weight:900;letter-spacing:4px;margin-bottom:4px}
+.header .sub{font-size:14px;color:#8B7D6B;letter-spacing:2px}
+.header .deco{width:60px;height:2px;background:#D4A94A;margin:12px auto}
+
+/* Section */
+.section{margin-bottom:32px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-title{font-size:22px;font-weight:800;letter-spacing:2px}
+.section-time{font-size:11px;background:#D4A94A;color:#fff;padding:3px 10px;border-radius:4px;font-weight:700}
+.section-divider{width:100%;height:2px;background:#E0D5C8;margin:24px 0;position:relative}
+.section-divider::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:20px;height:20px;background:#F5EDE0;border:2px solid #D4A94A;border-radius:50%}
+
+/* 5-column grid */
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.item{text-align:center}
+.item-num{font-size:11px;font-weight:700;color:#D4A94A;margin-bottom:4px}
+.item-name{font-size:12px;font-weight:700;color:#3E2C1C;margin-bottom:3px;min-height:32px}
+.item-desc{font-size:10px;color:#8B7D6B;margin-bottom:6px;min-height:28px}
+.item-img{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;margin-bottom:4px}
+.item-missing{width:100%;aspect-ratio:1;border-radius:10px;background:#F5EDE0;display:grid;place-items:center;font-size:9px;color:#8B7D6B;font-weight:600;text-align:center;padding:4px}
+.item-price{font-size:12px;font-weight:800;color:#D4A94A}
+
+/* Signature bar */
+.signature{background:#3E2C1C;color:#F5EDE0;padding:16px;border-radius:12px;display:flex;align-items:center;gap:12px;margin-top:24px}
+.signature h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.signature p{font-size:11px;opacity:.8}
+.signature-imgs{display:flex;gap:8px}
+.signature-img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+
+/* Detail */
+.detail{position:fixed;inset:0;z-index:200;background:#F5EDE0;overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
+.detail.open{transform:translateY(0)}
+.detail-hero{height:220px;position:relative}
+.detail-hero-img{width:100%;height:100%;object-fit:cover}
+.detail-back{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;background:rgba(245,237,224,.8);display:grid;place-items:center;cursor:pointer;border:none}
+.detail-back svg{width:20px;height:20px;color:#3E2C1C}
+.detail-body{padding:24px 20px 40px}
+.detail-title{font-size:22px;font-weight:800;color:#3E2C1C;margin-bottom:6px}
+.detail-desc{font-size:13px;color:#8B7D6B;margin-bottom:16px;line-height:1.7}
+.detail-price{font-size:22px;font-weight:800;color:#D4A94A;margin-bottom:20px}
+.detail-section{margin-bottom:20px}
+.detail-section h4{font-size:14px;font-weight:700;color:#3E2C1C;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:8px;background:#fff;font-size:12px;color:#8B7D6B;font-weight:600;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<a href="index.html" class="back-link">← بازگشت</a>
-<div class="poster">
-  <header class="poster-header"><div class="poster-kr">ماتنادانگ</div><div class="poster-en">کافه و دسر</div><div class="poster-line"></div></header>
-  <section class="menu-section">
-    <div class="section-header"><div class="section-title">برانچ</div></div>
-    <div class="product-grid">
-      <div class="product-item"><div class="product-number">۰۱</div><div class="product-name">تست آووکادو</div><div class="product-desc">نان، آووکادو، تخم‌مرغ</div><div class="product-img"><img src="images/avocado-toast-egg-poached-sourdough-plat-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۸۵٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۲</div><div class="product-name">تست قارچ</div><div class="product-desc">تست با سس قارچ</div><div class="product-img"><img src="images/garlic-bread-fresh-baked-baguette-3.jpg" alt="" loading="lazy"></div><div class="product-price">۱۶۵٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۳</div><div class="product-name">ساندویچ مرغ</div><div class="product-desc">نان، مرغ، کلم</div><div class="product-img"><img src="images/chicken-steak-grilled-plate-vegetables-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۹۵٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۴</div><div class="product-name">کروسان</div><div class="product-desc">کروسان کره‌ای</div><div class="product-img"><img src="images/artisan-croissant-bakery-warm-rustic-foo-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۷۵٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۵</div><div class="product-name">برنج مرغ</div><div class="product-desc">برنج، مرغ، تخم‌مرغ</div><div class="product-img"><img src="images/persian-koobideh-kebab-with-rice-grilled-2.jpg" alt="" loading="lazy"></div><div class="product-price">۲۱۵٬۰۰۰</div></div>
-    </div>
-  </section>
-  <section class="menu-section">
-    <div class="section-header"><div class="section-title">دسر</div></div>
-    <div class="product-grid">
-      <div class="product-item"><div class="product-number">۰۱</div><div class="product-name">چیزکیک</div><div class="product-desc">چیزکیک خامه‌ای</div><div class="product-img"><img src="images/chocolate-brownie-fudgy-stack-plate-over-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۶۵٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۲</div><div class="product-name">تیرامیسو</div><div class="product-desc">کرم ماسکارپونه</div><div class="product-img"><img src="images/specialty-coffee-latte-art-minimal-cafe--3.jpg" alt="" loading="lazy"></div><div class="product-price">۱۷۰٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۳</div><div class="product-name">کیک لاوا</div><div class="product-desc">کیک شکلاتی گرم</div><div class="product-img"><img src="images/chocolate-chip-cookies-stack-warm-baked-2.jpg" alt="" loading="lazy"></div><div class="product-price">۱۸۰٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۴</div><div class="product-name">پنکیک</div><div class="product-desc">اسفنج نرم، خامه</div><div class="product-img"><img src="images/pancake-stack-syrup-butter-breakfast-pla-2.jpg" alt="" loading="lazy"></div><div class="product-price">۱۶۰٬۰۰۰</div></div>
-      <div class="product-item"><div class="product-number">۰۵</div><div class="product-name">پاناکوتا</div><div class="product-desc">پاناکوتا وانیل</div><div class="product-img"><img src="images/ferni-persian-rice-pudding-milk-dessert--2.jpg" alt="" loading="lazy"></div><div class="product-price">۱۴۵٬۰۰۰</div></div>
-    </div>
-  </section>
-  <div class="signature-box">🌿 پیشنهاد ویژه سرآشپز 🌿</div>
+<div class="app">
+  <div class="header"><h1>کافه آتلیه</h1><div class="deco"></div><div class="sub">CAFE & DESSERT</div></div>
+  <div id="content"></div>
+  <div class="signature"><div><h3>پیشنهاد ویژه</h3><p>ترکیب‌های منتخب سرآشپز</p></div><div class="signature-imgs"><img class="signature-img" src="images/specialty-coffee-latte-art-minimal-cafe--1.jpg"><img class="signature-img" src="images/chocolate-brownie-fudgy-stack-plate-over-2.jpg"></div></div>
+  <div class="detail" id="detail"><div class="detail-hero"><img class="detail-hero-img" id="d-img" src=""><button class="detail-back" onclick="closeD()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="detail-body" id="d-body"></div></div>
 </div>
+<script>
+const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',soy:'سویا'};
+const SECTIONS=[
+{id:'brunch',title:'برانچ',time:'10:00 - 14:00',items:[
+{id:'avocado-toast',name:'آووکادو تست',desc:'نان تست با آووکادو',price:185000,img:'images/avocado-toast-brunch-minimal-food-photog-1.jpg',ingredients:['نان','آووکادو','تخم‌مرغ'],allergens:['gluten','egg']},
+{id:'mushroom-toast',name:'تست قارچ',desc:'نان با قارچ و پنیر',price:165000,img:'images/avocado-toast-brunch-minimal-food-photog-2.jpg',ingredients:['نان','قارچ','پنیر'],allergens:['gluten','milk']},
+{id:'pancakes',name:'پنکیک',desc:'پنکیک با شربت',price:165000,img:'images/pancake-stack-syrup-butter-breakfast-pla-1.jpg',ingredients:['آرد','تخم‌مرغ','شیر'],allergens:['gluten','milk','egg']},
+{id:'croissant',name:'کروسان',desc:'کروسان تازه',price:95000,img:'images/artisan-croissant-bakery-warm-rustic-foo-1.jpg',ingredients:['آرد','کره'],allergens:['gluten','milk']},
+{id:'english-breakfast',name:'صبحانه انگلیسی',desc:'تخم‌مرغ و بیکن',price:245000,img:'images/avocado-toast-egg-poached-sourdough-plat-1.jpg',ingredients:['تخم‌مرغ','بیکن','نان'],allergens:['gluten','egg']},
+]},
+{id:'desserts',title:'دسر',time:'',items:[
+{id:'brownie',name:'براونی',desc:'براونی شکلاتی',price:115000,img:'images/chocolate-brownie-fudgy-stack-plate-over-2.jpg',ingredients:['شکلات','آرد','گردو'],allergens:['gluten','nuts']},
+{id:'cookie',name:'کوکی',desc:'کوکی با شکلات',price:85000,img:'images/chocolate-chip-cookies-stack-warm-baked-2.jpg',ingredients:['آرد','شکلات','کره'],allergens:['gluten','milk']},
+{id:'tart',name:'تارت میوه',desc:'تارت با میوه',price:145000,img:'images/chocolate-dessert-cake-fine-dining-plate-1.jpg',ingredients:['خامه','میوه','آرد'],allergens:['gluten','milk','egg']},
+{id:'creme-brulee',name:'کرم بروله',desc:'دسر فرانسوی',price:135000,img:'images/chocolate-dessert-cake-fine-dining-plate-2.jpg',ingredients:['خامه','تخم‌مرغ','شکر'],allergens:['milk','egg']},
+{id:'fruit-tart',name:'تارت فصل',desc:'تارت با میوه فصل',price:140000,img:null,ingredients:['خامه','میوه'],allergens:['gluten','milk']},
+]},
+{id:'drinks',title:'نوشیدنی',time:'گرم / سرد',items:[
+{id:'latte',name:'لاته',desc:'اسپرسو با شیر',price:125000,img:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg',ingredients:['دانه قهوه','شیر'],allergens:['milk']},
+{id:'cappuccino',name:'کاپوچینو',desc:'اسپرسو و فوم',price:135000,img:'images/specialty-coffee-latte-art-minimal-cafe--2.png',ingredients:['دانه قهوه','شیر'],allergens:['milk']},
+{id:'americano',name:'آمریکانو',desc:'اسپرسو با آب',price:105000,img:'images/turkish-coffee-cup-saucer-traditional-3.jpg',ingredients:['دانه قهوه','آب'],allergens:[]},
+{id:'turkish-coffee',name:'قهوه ترک',desc:'قهوه ترک',price:85000,img:'images/turkish-coffee-cup-saucer-traditional-4.jpg',ingredients:['دانه قهوه','هل'],allergens:[]},
+{id:'matcha',name:'ماچا لاته',desc:'چای سبز',price:120000,img:null,ingredients:['ماچا','شیر'],allergens:['milk']},
+]},
+];
+const PRODUCTS=SECTIONS.flatMap(s=>s.items);
+document.getElementById('content').innerHTML=SECTIONS.map((s,si)=>`<div class="section"><div class="section-header"><div class="section-title">${s.title}</div>${s.time?`<div class="section-time">${s.time}</div>`:''}</div><div class="grid">${s.items.map((p,i)=>`<div class="item"><div class="item-num">۰${i+1}</div><div class="item-name">${p.name}</div><div class="item-desc">${p.desc}</div>${p.img?`<img class="item-img" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="item-missing">عکس در انتظار تأمین</div>`}<div class="item-price">${formatPrice(p.price)}</div></div>`).join('')}</div></div>${si<SECTIONS.length-1?'<div class="section-divider"></div>':''}`).join('');
+function openD(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;document.getElementById('d-img').src=p.img||'';document.getElementById('d-img').style.display=p.img?'block':'none';document.getElementById('d-body').innerHTML=`<h2 class="detail-title">${p.name}</h2><p class="detail-desc">${p.desc}</p><div class="detail-price">${formatPrice(p.price)}</div><div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:#8B7D6B;font-size:12px">—</span>'}</div></div><div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:#8B7D6B;font-size:12px">ندارد</span>'}</div></div>`;if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';}
+function closeD(){document.getElementById('detail').classList.remove('open');document.body.style.overflow='';if(history&&history.replaceState)history.replaceState(null,'',location.pathname);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+</script>
 </body>
 </html>

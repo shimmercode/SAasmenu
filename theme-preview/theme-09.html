@@ -2,47 +2,84 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رستوران لوکس — منو</title>
-<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رستوران — منوی تاریک</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../../components/format.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--font-display:'Parastoo',Georgia,serif;--font-body:'Vazirmatn',sans-serif;--bg:#1A1E2E;--gold:#C9A96E;--gold-light:#E8D5A3;--text:#F0EDE5;--muted:#8B99A8}
-body{font-family:var(--font-body);background:#0f1118;display:flex;justify-content:center;padding:1rem;direction:rtl}
-.poster{max-width:700px;width:100%;background:var(--bg);position:relative;overflow:hidden;border-radius:0.5rem}
-.deco-circle{position:absolute;border-radius:50%;border:1px solid rgba(201,169,110,0.15);pointer-events:none}
-.deco-circle.c1{width:180px;height:180px;top:-40px;right:-70px}
-.deco-circle.c2{width:130px;height:130px;bottom:80px;left:-50px}
-.poster-header{text-align:center;padding:2rem 1.5rem 1.5rem;position:relative;z-index:1}
-.poster-label{font-size:0.625rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:0.625rem}
-.poster-title{font-size:clamp(2rem,7vw,3rem);font-weight:300;color:var(--text);letter-spacing:0.1em;font-family:var(--font-display)}
-.poster-line{width:40px;height:1px;background:var(--gold);margin:0.875rem auto}
-.dish-list{position:relative;z-index:1;padding:0 1.5rem 1.5rem}
-.dish-item{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem}
-.dish-item:nth-child(even){flex-direction:row-reverse}
-.dish-img-wrap{width:150px;height:150px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(201,169,110,0.2);box-shadow:0 0 30px rgba(201,169,110,0.08)}
-.dish-img-wrap img{width:100%;height:100%;object-fit:cover}
-.dish-cal-badge{position:absolute;background:var(--gold);color:var(--bg);padding:0.125rem 0.5rem;border-radius:0.0625rem;font-size:0.5625rem;font-weight:700}
-.dish-info{flex:1}
-.dish-name{font-size:1.5rem;font-weight:300;color:var(--text);margin-bottom:0.125rem;font-family:var(--font-display)}
-.dish-subtitle{font-size:0.8125rem;color:var(--muted);margin-bottom:0.375rem;font-style:italic}
-.dish-desc{font-size:0.6875rem;color:var(--muted);line-height:1.5;margin-bottom:0.375rem}
-.dish-catalog{font-size:0.625rem;color:var(--gold);cursor:pointer}
-.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
-@media(max-width:600px){.dish-item,.dish-item:nth-child(even){flex-direction:column;text-align:center}.dish-img-wrap{width:120px;height:120px}}
+html{scroll-behavior:smooth}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#1E2330;color:#E8E0D4;min-height:100vh;overflow-x:hidden}
+img{max-width:100%;display:block}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
+
+/* Editorial layout with circles */
+.header{padding:32px 24px;text-align:center}
+.header h1{font-size:28px;font-weight:800;color:#E8E0D4;letter-spacing:2px}
+.header p{font-size:13px;color:#8B8680;margin-top:8px}
+
+/* Connected circles layout */
+.circles-container{position:relative;padding:20px;min-height:400px}
+.circle-item{position:relative;margin-bottom:32px;display:flex;align-items:center;gap:16px}
+.circle-item:nth-child(even){flex-direction:row-reverse}
+.circle-photo{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:0 0 120px;border:3px solid #D4A94A;box-shadow:0 4px 16px rgba(212,169,74,.3)}
+.circle-missing{width:120px;height:120px;border-radius:50%;background:#2A2F3A;display:grid;place-items:center;font-size:10px;color:#8B8680;font-weight:600;text-align:center;padding:8px;border:3px solid #D4A94A;flex:0 0 120px}
+.circle-info{flex:1}
+.circle-title{font-size:20px;font-weight:700;color:#E8E0D4;font-style:italic;margin-bottom:4px}
+.circle-subtitle{font-size:12px;color:#8B8680;margin-bottom:6px}
+.circle-desc{font-size:12px;color:#8B8680;line-height:1.6;margin-bottom:8px}
+.circle-cal{display:inline-block;padding:4px 10px;background:#D4A94A;color:#1E2330;font-size:11px;font-weight:700;border-radius:6px}
+.circle-link{font-size:12px;color:#D4A94A;font-weight:600;margin-top:8px;display:inline-block}
+
+/* Decorative leaves */
+.deco{position:absolute;opacity:.15}
+.deco-1{top:20px;right:10px;width:40px;height:40px;background:#4CAF50;border-radius:50% 0 50% 0}
+.deco-2{bottom:40px;left:20px;width:30px;height:30px;background:#E74C3C;border-radius:50%}
+
+/* Detail */
+.detail{position:fixed;inset:0;z-index:200;background:#1E2330;overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
+.detail.open{transform:translateY(0)}
+.detail-hero{height:240px;position:relative}
+.detail-hero-img{width:100%;height:100%;object-fit:cover;border-radius:0 0 24px 24px}
+.detail-back{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:12px;background:rgba(30,35,48,.8);display:grid;place-items:center;cursor:pointer;border:none}
+.detail-back svg{width:20px;height:20px;color:#E8E0D4}
+.detail-body{padding:24px 20px 40px}
+.detail-title{font-size:24px;font-weight:800;color:#E8E0D4;font-style:italic;margin-bottom:8px}
+.detail-desc{font-size:14px;color:#8B8680;margin-bottom:16px;line-height:1.7}
+.detail-price{font-size:22px;font-weight:800;color:#D4A94A;margin-bottom:20px}
+.detail-section{margin-bottom:20px}
+.detail-section h4{font-size:14px;font-weight:700;color:#E8E0D4;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 14px;border-radius:10px;background:#2A2F3A;font-size:12px;color:#8B8680;font-weight:600}
+.chip.gold{background:#D4A94A;color:#1E2330}
+
+@media(min-width:768px){body{display:grid;place-items:center;min-height:100vh;background:#151A22}.app{box-shadow:0 8px 40px rgba(0,0,0,.3);border-radius:32px;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<a href="index.html" class="back-link">← بازگشت</a>
-<div class="poster">
-  <div class="deco-circle c1"></div><div class="deco-circle c2"></div>
-  <header class="poster-header"><div class="poster-label">منوی ویژه</div><h1 class="poster-title">غذاهای خاص</h1><div class="poster-line"></div></header>
-  <div class="dish-list">
-    <div class="dish-item"><div class="dish-img-wrap" style="position:relative"><img src="images/spaghetti-bolognese-meat-sauce-overhead--1.jpg" alt=""><div class="dish-cal-badge" style="top:50%;right:-30px;transform:translateY(-50%)">۵۰۰ کالری</div></div><div class="dish-info"><h3 class="dish-name">اسپاگتی</h3><div class="dish-subtitle">با سس گوشت</div><p class="dish-desc">اسپاگتی تازه با سس گوشت بولونز خانگی</p><div class="dish-catalog">مشاهده ←</div></div></div>
-    <div class="dish-item"><div class="dish-img-wrap"><img src="images/spaghetti-bolognese-meat-sauce-overhead--2.jpg" alt=""></div><div class="dish-info"><h3 class="dish-name">اسپاگتی</h3><div class="dish-subtitle">با روغن زیتون</div><p class="dish-desc">اسپاگتی با روغن زیتون بکر و سیر</p><div class="dish-catalog">مشاهده ←</div></div></div>
-    <div class="dish-item"><div class="dish-img-wrap"><img src="images/caesar-salad-overhead-photography-white--1.jpg" alt=""></div><div class="dish-info"><h3 class="dish-name">سالاد</h3><div class="dish-subtitle">دستور ویژه</div><p class="dish-desc">سالاد تازه با سس مخصوص</p><div class="dish-catalog">مشاهده ←</div></div></div>
-    <div class="dish-item"><div class="dish-img-wrap"><img src="images/grilled-steak-fine-dining-dark-moody-foo-1.jpg" alt=""></div><div class="dish-info"><h3 class="dish-name">استیک</h3><div class="dish-subtitle">با روغن زیتون</div><p class="dish-desc">استیک گریل شده با سبزیجات</p><div class="dish-catalog">مشاهده ←</div></div></div>
+<div class="app">
+  <div class="header"><h1>رستوران ایتالیایی</h1><p>غذاهای اصیل با طعم مدیترانه‌ای</p></div>
+  <div class="circles-container">
+    <div class="deco deco-1"></div>
+    <div class="deco deco-2"></div>
+    <div id="circles-list"></div>
   </div>
+  <div class="detail" id="detail"><div class="detail-hero"><img class="detail-hero-img" id="d-img" src=""><button class="detail-back" onclick="closeD()"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="detail-body" id="d-body"></div></div>
 </div>
+<script>
+const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',soy:'سویا'};
+const PRODUCTS=[
+{id:'spaghetti',name:'اسپاگتی',subtitle:'با روغن زیتون',desc:'پاستای کلاسیک با سس گوجه و روغن زیتون',price:195000,available:true,img:'images/spaghetti-bolognese-meat-sauce-overhead--1.jpg',ingredients:['اسپاگتی','گوجه','روغن زیتون','سیر'],allergens:['gluten'],cal:410},
+{id:'carbonara',name:'کربونارا',subtitle:'با بیکن و پارمزان',desc:'پاستا با بیکن، تخم‌مرغ و پنیر پارمزان',price:225000,available:true,img:'images/spaghetti-bolognese-meat-sauce-overhead--4.jpg',ingredients:['اسپاگتی','بیکن','تخم‌مرغ','پارمزان'],allergens:['gluten','egg','milk'],cal:480},
+{id:'pesto',name:'پستو',subtitle:'با ریحان تازه',desc:'پاستا با سس ریحان و بادام',price:205000,available:false,img:null,ingredients:['پاستا','ریحان','بادام','پنیر'],allergens:['gluten','nuts','milk'],cal:450},
+{id:'seafood',name:'پاستا دریایی',subtitle:'با میگو و ماهی',desc:'پاستا با میگو و ماهی تازه',price:275000,available:false,img:null,ingredients:['پاستا','میگو','ماهی','گوجه'],allergens:['gluten','shellfish','fish'],cal:370},
+{id:'caesar',name:'سالاد سزار',subtitle:'با پارمزان',desc:'کاهو رومی با نان تست و پارمزان',price:145000,available:true,img:'images/caesar-salad-overhead-photography-white--3.jpg',ingredients:['کاهو','نان','پارمزان','سس سزار'],allergens:['gluten','milk','egg'],cal:280},
+];
+document.getElementById('circles-list').innerHTML=PRODUCTS.map(p=>`<div class="circle-item">${p.img?`<img class="circle-photo" src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="circle-missing">عکس در انتظار تأمین</div>`}<div class="circle-info"><div class="circle-title">${p.name}</div><div class="circle-subtitle">${p.subtitle}</div><div class="circle-desc">${p.desc}</div><div class="circle-cal">${p.cal} کالری</div><div class="circle-link" onclick="openD('${p.id}')">مشاهده ←</div></div></div>`).join('');
+function openD(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;document.getElementById('d-img').src=p.img||'';document.getElementById('d-img').style.display=p.img?'block':'none';document.getElementById('d-body').innerHTML=`<h2 class="detail-title">${p.name}</h2><p class="detail-desc">${p.desc}</p><div class="detail-price">${formatPrice(p.price)}</div><div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:#8B8680;font-size:12px">—</span>'}</div></div><div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip gold">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:#8B8680;font-size:12px">ندارد</span>'}</div></div>`;if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';}
+function closeD(){document.getElementById('detail').classList.remove('open');document.body.style.overflow='';if(history&&history.replaceState)history.replaceState(null,'',location.pathname);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+</script>
 </body>
 </html>
