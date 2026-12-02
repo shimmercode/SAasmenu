@@ -1,0 +1,9 @@
+product_id,product_name,category,needed_shot_description,preferred_kind,style,priority
+chicken-burger,برگر مرغ,burgers,Grilled chicken burger with lettuce tomato and bun,photo,soft-daylight,HIGH
+fish-burger,برگر ماهی,burgers,Fish burger with crispy coating and lettuce,photo,soft-daylight,HIGH
+veggie-burger,برگر گیاهی,burgers,Vegetarian burger with patty and vegetables,photo,soft-daylight,HIGH
+lamb-burger,برگر بره,burgers,Lamb burger with fresh herbs and bun,photo,soft-daylight,HIGH
+bbq-burger,برگر باربیکیو,burgers,BBQ burger with sauce and caramelized onions,photo,soft-daylight,HIGH
+cola,نوشابه,drinks,Glass of cola with ice and bubbles,photo,soft-daylight,HIGH
+diet-cola,نوشابه رژیمی,drinks,Glass of diet cola with ice,photo,soft-daylight,HIGH
+sprite,اسپرایت,drinks,Glass of lemon-lime soda with ice and lemon,photo,soft-daylight,HIGH

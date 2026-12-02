@@ -1,0 +1,1466 @@
+{
+  "restaurant": {
+    "name_fa": "آتلیه کافی",
+    "name": "Atelier Coffee",
+    "phone": "۰۲۱-۱۲۳۴۵۶۷۸",
+    "hours": "هر روز ۸:۰۰ تا ۲۲:۰۰",
+    "address": "تهران، ولیعصر، پلاک ۱۲۳",
+    "social": {
+      "instagram": "@atelier_coffee"
+    },
+    "currency": "تومان"
+  },
+  "categories": [
+    {
+      "id": "hot-coffee",
+      "name": "قهوه گرم"
+    },
+    {
+      "id": "iced-coffee",
+      "name": "قهوه سرد"
+    },
+    {
+      "id": "tea-hot",
+      "name": "چای و نوشیدنی گرم"
+    },
+    {
+      "id": "smoothies",
+      "name": "اسموتی و شیک"
+    },
+    {
+      "id": "breakfast",
+      "name": "صبحانه و برانچ"
+    },
+    {
+      "id": "desserts",
+      "name": "کیک و دسر"
+    }
+  ],
+  "products": [
+    {
+      "id": "espresso",
+      "category_id": "hot-coffee",
+      "name": "اسپرسو",
+      "description": "شات غلیظ و متمرکز قهوه با کرمای طلایی",
+      "price": 95000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "دانه قهوه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/turkish-coffee-cup-saucer-traditional-1.webp"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "double-espresso",
+      "category_id": "hot-coffee",
+      "name": "دبل اسپرسو",
+      "description": "دو شات اسپرسو برای انرژی بیشتر",
+      "price": 125000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/turkish-coffee-cup-saucer-traditional-2.webp"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "americano",
+      "category_id": "hot-coffee",
+      "name": "آمریکانو",
+      "description": "اسپرسو با آب گرم، طعمی ملایم‌تر",
+      "price": 110000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "دانه قهوه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/turkish-coffee-cup-saucer-traditional-3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "latte",
+      "category_id": "hot-coffee",
+      "name": "لاته",
+      "description": "اسپرسو با شیر بخار و لایه نازک کف شیر",
+      "price": 150000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/specialty-coffee-latte-art-minimal-cafe--1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "cappuccino",
+      "category_id": "hot-coffee",
+      "name": "کاپوچینو",
+      "description": "اسپرسو، شیر بخار و کف شیر متعادل",
+      "price": 150000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/specialty-coffee-latte-art-minimal-cafe--2.png"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "flat-white",
+      "category_id": "hot-coffee",
+      "name": "فلت وایت",
+      "description": "دو شات اسپرسو با شیر میکروفوم",
+      "price": 155000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/specialty-coffee-latte-art-minimal-cafe--3.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "mocha",
+      "category_id": "hot-coffee",
+      "name": "موکا",
+      "description": "اسپرسو، شکلات و شیر",
+      "price": 170000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "شکلات"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/specialty-coffee-latte-art-minimal-cafe--4.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "caramel-macchiato",
+      "category_id": "hot-coffee",
+      "name": "کارامل ماکیاتو",
+      "description": "اسپرسو، شیر، وانیل و سس کارامل",
+      "price": 175000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "وانیل",
+        "کارامل"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/specialty-coffee-latte-art-minimal-cafe--5.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "vanilla-latte",
+      "category_id": "hot-coffee",
+      "name": "لاته وانیلی",
+      "description": "لاته با سیروپ وانیل",
+      "price": 165000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "وانیل"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "turkish-coffee",
+      "category_id": "hot-coffee",
+      "name": "قهوه ترک",
+      "description": "قهوه سنتی با هل",
+      "price": 120000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "آب",
+        "هل"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/turkish-coffee-cup-saucer-traditional-4.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "french-press",
+      "category_id": "hot-coffee",
+      "name": "فرنچ پرس",
+      "description": "قهوه دم‌کرده با فرنچ پرس",
+      "price": 140000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/turkish-coffee-cup-saucer-traditional-5.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "hot-chocolate",
+      "category_id": "hot-coffee",
+      "name": "هات چاکلت",
+      "description": "شکلات داغ غلیظ با خامه",
+      "price": 155000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "شکلات",
+        "شیر",
+        "خامه"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "iced-americano",
+      "category_id": "iced-coffee",
+      "name": "آیس آمریکانو",
+      "description": "آمریکانو خنک با یخ",
+      "price": 130000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "دانه قهوه",
+        "آب",
+        "یخ"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/iced-latte-coffee-cold-glass-layered-mil-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "iced-latte",
+      "category_id": "iced-coffee",
+      "name": "آیس لاته",
+      "description": "لاته سرد با شیر خنک و یخ",
+      "price": 160000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "یخ"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/iced-latte-coffee-cold-glass-layered-mil-2.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "iced-mocha",
+      "category_id": "iced-coffee",
+      "name": "آیس موکا",
+      "description": "موکای خنک با شکلات و یخ",
+      "price": 180000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "شکلات",
+        "یخ"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/iced-latte-coffee-cold-glass-layered-mil-3.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "iced-caramel-macchiato",
+      "category_id": "iced-coffee",
+      "name": "آیس کارامل ماکیاتو",
+      "description": "ماکیاتوی خنک با کارامل",
+      "price": 185000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "کارامل",
+        "یخ"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/iced-latte-coffee-cold-glass-layered-mil-4.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "cold-brew",
+      "category_id": "iced-coffee",
+      "name": "کلد برو",
+      "description": "قهوه دم‌کرده سرد، ۱۲ ساعت",
+      "price": 165000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/iced-latte-coffee-cold-glass-layered-mil-5.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "frappe",
+      "category_id": "iced-coffee",
+      "name": "فراپه قهوه",
+      "description": "قهوه یخ‌زده با کف خامه‌ای",
+      "price": 170000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "یخ",
+        "خامه"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "iced-vanilla-latte",
+      "category_id": "iced-coffee",
+      "name": "آیس لاته وانیلی",
+      "description": "لاته سرد با وانیل",
+      "price": 175000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "شیر",
+        "وانیل",
+        "یخ"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/iced-mocha-coffee-drink-whipped-cream-pl-2.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "espresso-tonic",
+      "category_id": "iced-coffee",
+      "name": "اسپرسو تونیک",
+      "description": "اسپرسو با آب تونیک و یخ",
+      "price": 175000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "آب تونیک",
+        "یخ"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/iced-mocha-coffee-drink-whipped-cream-pl-3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "affogato",
+      "category_id": "iced-coffee",
+      "name": "آفوگاتو",
+      "description": "بستنی وانیلی با یک شات اسپرسو داغ",
+      "price": 185000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "بستنی وانیل"
+      ],
+      "allergens": [
+        "milk",
+        "egg"
+      ],
+      "images": {
+        "photo": "images/iced-mocha-coffee-drink-whipped-cream-pl-5.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "nitro-cold-brew",
+      "category_id": "iced-coffee",
+      "name": "نیترو کلد برو",
+      "description": "کلد برو با نیتروژن، بافت نرم",
+      "price": 195000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "دانه قهوه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "black-tea",
+      "category_id": "tea-hot",
+      "name": "چای سیاه",
+      "description": "چای کلاسیک سیاه",
+      "price": 65000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "چای سیاه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/saffron-tea-persian-glass-cup-1.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "green-tea",
+      "category_id": "tea-hot",
+      "name": "چای سبز",
+      "description": "چای سبز ملایم با آنتی‌اکسیدان",
+      "price": 75000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "چای سبز",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/saffron-tea-persian-glass-cup-2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "masala-chai",
+      "category_id": "tea-hot",
+      "name": "چای ماسالا",
+      "description": "چای با ادویه‌های هندی، شیر و زنجبیل",
+      "price": 95000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "چای سیاه",
+        "شیر",
+        "زنجبیل",
+        "هل",
+        "دارچین"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/saffron-tea-persian-glass-cup-3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "chamomile",
+      "category_id": "tea-hot",
+      "name": "چای بابونه",
+      "description": "دمنوش بابونه آرام‌بخش",
+      "price": 70000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "بابونه",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/saffron-tea-persian-glass-cup-4.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "lemon-verbena",
+      "category_id": "tea-hot",
+      "name": "چای به‌لیمو",
+      "description": "دمنوش به‌لیموی تازه",
+      "price": 75000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "به‌لیمو",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/saffron-tea-persian-glass-cup-5.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "mint-tea",
+      "category_id": "tea-hot",
+      "name": "چای نعنا",
+      "description": "دمنوش نعنا خنک و معطر",
+      "price": 70000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "نعنا",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "matcha-latte",
+      "category_id": "tea-hot",
+      "name": "ماچا لاته",
+      "description": "پودر ماچا ژاپنی با شیر گرم",
+      "price": 145000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "ماچا",
+        "شیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "iced-matcha",
+      "category_id": "tea-hot",
+      "name": "آیس ماچا",
+      "description": "ماچا سرد با شیر و یخ",
+      "price": 150000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "ماچا",
+        "شیر",
+        "یخ"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "iced-lemon-tea",
+      "category_id": "tea-hot",
+      "name": "آیس لیمو",
+      "description": "چای سرد با لیمو و عسل",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "چای سیاه",
+        "لیمو",
+        "عسل",
+        "یخ"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "iced-peach-tea",
+      "category_id": "tea-hot",
+      "name": "آیس هلو",
+      "description": "چای سرد با طعم هلو",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "چای سیاه",
+        "هلو",
+        "یخ"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "strawberry-smoothie",
+      "category_id": "smoothies",
+      "name": "اسموتی توت‌فرنگی",
+      "description": "اسموتی توت‌فرنگی با موز و شیر",
+      "price": 145000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "توت‌فرنگی",
+        "موز",
+        "شیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/fresh-juice-smoothie-colorful-glass-phot-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "mango-smoothie",
+      "category_id": "smoothies",
+      "name": "اسموتی انبه",
+      "description": "اسموتی انبه گرمسیری",
+      "price": 150000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "انبه",
+        "موز",
+        "شیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/fresh-juice-smoothie-colorful-glass-phot-2.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "banana-pb",
+      "category_id": "smoothies",
+      "name": "اسموتی موز بادام‌زمینی",
+      "description": "موز و کره بادام‌زمینی",
+      "price": 145000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "موز",
+        "کره بادام‌زمینی",
+        "شیر"
+      ],
+      "allergens": [
+        "milk",
+        "peanut"
+      ],
+      "images": {
+        "photo": "images/fresh-juice-smoothie-colorful-glass-phot-3.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "berry-smoothie",
+      "category_id": "smoothies",
+      "name": "اسموتی بری میکس",
+      "description": "توت‌فرنگی، بلوبری، تمشک",
+      "price": 155000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "توت‌فرنگی",
+        "بلوبری",
+        "تمشک",
+        "شیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/fresh-juice-smoothie-colorful-glass-phot-4.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "chocolate-shake",
+      "category_id": "smoothies",
+      "name": "شیک شکلات",
+      "description": "شیک شکلات غلیظ با بستنی",
+      "price": 145000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "شکلات",
+        "بستنی وانیل",
+        "شیر"
+      ],
+      "allergens": [
+        "milk",
+        "egg"
+      ],
+      "images": {
+        "photo": "images/fresh-juice-smoothie-colorful-glass-phot-5.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "vanilla-shake",
+      "category_id": "smoothies",
+      "name": "شیک وانیل",
+      "description": "شیک وانیلی کلاسیک",
+      "price": 140000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "وانیل",
+        "بستنی وانیل",
+        "شیر"
+      ],
+      "allergens": [
+        "milk",
+        "egg"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "strawberry-shake",
+      "category_id": "smoothies",
+      "name": "شیک توت‌فرنگی",
+      "description": "شیک توت‌فرنگی تازه",
+      "price": 145000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "توت‌فرنگی",
+        "بستنی وانیل",
+        "شیر"
+      ],
+      "allergens": [
+        "milk",
+        "egg"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "orange-juice",
+      "category_id": "smoothies",
+      "name": "آب پرتقال تازه",
+      "description": "آب پرتقال تازه",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پرتقال"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "pomegranate-juice",
+      "category_id": "smoothies",
+      "name": "آب انار",
+      "description": "آب انار تازه",
+      "price": 110000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "انار"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "lemonade",
+      "category_id": "smoothies",
+      "name": "لیموناد تازه",
+      "description": "لیمو، نعنا، یخ",
+      "price": 85000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "لیمو",
+        "نعنا",
+        "آب",
+        "شکر"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "mojito",
+      "category_id": "smoothies",
+      "name": "موهیتو",
+      "description": "لیمو، نعنا، سودا",
+      "price": 115000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "لیمو",
+        "نعنا",
+        "سودا",
+        "شکر",
+        "یخ"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "english-breakfast",
+      "category_id": "breakfast",
+      "name": "صبحانه انگلیسی",
+      "description": "تخم‌مرغ، بیکن، سوسیس، لوبیا، گوجه، نان تست",
+      "price": 245000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "تخم‌مرغ",
+        "بیکن",
+        "سوسیس",
+        "لوبیا",
+        "گوجه",
+        "نان"
+      ],
+      "allergens": [
+        "egg",
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-egg-poached-sourdough-plat-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "tomato-omelette",
+      "category_id": "breakfast",
+      "name": "املت گوجه",
+      "description": "تخم‌مرغ با گوجه و جعفری",
+      "price": 125000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "تخم‌مرغ",
+        "گوجه",
+        "جعفری"
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-egg-poached-sourdough-plat-2.png"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "mushroom-omelette",
+      "category_id": "breakfast",
+      "name": "املت قارچ",
+      "description": "تخم‌مرغ با قارچ و پنیر",
+      "price": 145000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "تخم‌مرغ",
+        "قارچ",
+        "پنیر"
+      ],
+      "allergens": [
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-egg-poached-sourdough-plat-3.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "fried-eggs",
+      "category_id": "breakfast",
+      "name": "نیمرو",
+      "description": "دو تخم‌مرغ با نان تست",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "تخم‌مرغ",
+        "نان",
+        "کره"
+      ],
+      "allergens": [
+        "egg",
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-egg-poached-sourdough-plat-4.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "eggs-benedict",
+      "category_id": "breakfast",
+      "name": "تخم‌مرغ بندیکت",
+      "description": "تخم‌مرغ پوچد، ژامبون، سس هلندز",
+      "price": 195000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "تخم‌مرغ",
+        "ژامبون",
+        "سس هلندز",
+        "نان انگلیسی"
+      ],
+      "allergens": [
+        "egg",
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-egg-poached-sourdough-plat-5.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "pancakes",
+      "category_id": "breakfast",
+      "name": "پنکیک آمریکایی",
+      "description": "پنکیک نرم با شربت افرا",
+      "price": 145000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "آرد",
+        "شیر",
+        "تخم‌مرغ",
+        "کره",
+        "شربت افرا"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/pancake-stack-syrup-butter-breakfast-pla-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "waffles",
+      "category_id": "breakfast",
+      "name": "وافل بلژیکی",
+      "description": "وافل بلژیکی با توت و خامه",
+      "price": 155000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آرد",
+        "شیر",
+        "تخم‌مرغ",
+        "توت",
+        "خامه"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/pancake-stack-syrup-butter-breakfast-pla-2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "french-toast",
+      "category_id": "breakfast",
+      "name": "فرنچ تست",
+      "description": "نان فرانسوی با تخم‌مرغ و دارچین",
+      "price": 135000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "نان",
+        "تخم‌مرغ",
+        "شیر",
+        "دارچین"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/pancake-stack-syrup-butter-breakfast-pla-3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "butter-croissant",
+      "category_id": "breakfast",
+      "name": "کروسان کره‌ای",
+      "description": "کروسان تازه با کره فرانسوی",
+      "price": 85000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آرد",
+        "کره",
+        "مخمر"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/artisan-croissant-bakery-warm-rustic-foo-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "avocado-toast",
+      "category_id": "breakfast",
+      "name": "آووکادو تست",
+      "description": "نان خمیرترش با آووکادو و تخم‌مرغ",
+      "price": 175000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "نان",
+        "آووکادو",
+        "تخم‌مرغ",
+        "لیمو"
+      ],
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-brunch-minimal-food-photog-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "egg-sandwich",
+      "category_id": "breakfast",
+      "name": "ساندویچ تخم‌مرغ",
+      "description": "تخم‌مرغ، کاهو، گوجه در نان",
+      "price": 125000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "نان",
+        "تخم‌مرغ",
+        "کاهو",
+        "گوجه"
+      ],
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-brunch-minimal-food-photog-2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "cheese-mushroom-toast",
+      "category_id": "breakfast",
+      "name": "تست پنیر قارچ",
+      "description": "تست با پنیر و قارچ",
+      "price": 135000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "نان",
+        "پنیر",
+        "قارچ"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/avocado-toast-brunch-minimal-food-photog-3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "ny-cheesecake",
+      "category_id": "desserts",
+      "name": "چیزکیک نیویورکی",
+      "description": "چیزکیک کلاسیک با پایه بیسکوییت",
+      "price": 165000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "پنیر خامه‌ای",
+        "بیسکوییت",
+        "کره",
+        "تخم‌مرغ",
+        "شکر"
+      ],
+      "allergens": [
+        "milk",
+        "egg",
+        "gluten"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "tiramisu",
+      "category_id": "desserts",
+      "name": "تیرامیسو",
+      "description": "دسر ایتالیایی با قهوه و ماسکارپونه",
+      "price": 175000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "ماسکارپونه",
+        "قهوه",
+        "بیسکویت",
+        "پودر کاکائو",
+        "شکر"
+      ],
+      "allergens": [
+        "milk",
+        "egg",
+        "gluten"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "brownie",
+      "category_id": "desserts",
+      "name": "براونی شکلاتی",
+      "description": "براونی فاجی با شکلات خالص",
+      "price": 120000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "شکلات",
+        "آرد",
+        "تخم‌مرغ",
+        "کره",
+        "شکر"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/chocolate-brownie-fudgy-stack-plate-over-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "red-velvet",
+      "category_id": "desserts",
+      "name": "رد ولوت",
+      "description": "کیک قرمز با فراستینگ پنیری",
+      "price": 165000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آرد",
+        "کاکائو",
+        "پنیر خامه‌ای",
+        "تخم‌مرغ"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "carrot-cake",
+      "category_id": "desserts",
+      "name": "کیک هویج",
+      "description": "کیک هویج با گردو و فراستینگ",
+      "price": 155000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "هویج",
+        "گردو",
+        "آرد",
+        "تخم‌مرغ",
+        "دارچین"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "nuts"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "chocolate-cake",
+      "category_id": "desserts",
+      "name": "کیک شکلاتی",
+      "description": "کیک شکلاتی غنی با گاناش",
+      "price": 170000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "شکلات",
+        "آرد",
+        "تخم‌مرغ",
+        "کره"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/chocolate-brownie-fudgy-stack-plate-over-2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "fruit-tart",
+      "category_id": "desserts",
+      "name": "تارت میوه",
+      "description": "تارت با کاستارد و میوه تازه",
+      "price": 145000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آرد",
+        "کره",
+        "کاستارد",
+        "میوه تازه"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/chocolate-dessert-cake-fine-dining-plate-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "choc-chip-cookie",
+      "category_id": "desserts",
+      "name": "کوکی شکلاتی",
+      "description": "کوکی نرم با تکه‌های شکلات",
+      "price": 75000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آرد",
+        "شکلات",
+        "کره",
+        "تخم‌مرغ"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/chocolate-chip-cookies-stack-warm-baked-1.png"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "donut",
+      "category_id": "desserts",
+      "name": "دونات",
+      "description": "دونات سرخ‌شده با گلیز",
+      "price": 65000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آرد",
+        "شکر",
+        "تخم‌مرغ",
+        "روغن"
+      ],
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "cinnamon-roll",
+      "category_id": "desserts",
+      "name": "رول دارچین",
+      "description": "رول دارچین با گلیز پنیری",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آرد",
+        "دارچین",
+        "پنیر خامه‌ای",
+        "کره"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "panna-cotta",
+      "category_id": "desserts",
+      "name": "پاناکوتا",
+      "description": "دسر ایتالیایی خامه‌ای با سس بری",
+      "price": 135000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "خامه",
+        "شیر",
+        "ژلاتین",
+        "وانیل"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/chocolate-dessert-cake-fine-dining-plate-2.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "creme-brulee",
+      "category_id": "desserts",
+      "name": "کرم بروله",
+      "description": "کرم وانیلی با رویه کاراملی",
+      "price": 145000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "خامه",
+        "تخم‌مرغ",
+        "وانیل",
+        "شکر"
+      ],
+      "allergens": [
+        "milk",
+        "egg"
+      ],
+      "images": {
+        "photo": "images/chocolate-dessert-cake-fine-dining-plate-3.jpg"
+      },
+      "_image_verdict": "✅"
+    }
+  ]
+}

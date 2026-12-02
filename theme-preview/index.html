@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گالری پوسته‌های منوی دیجیتال</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-primary: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+      --font-display: 'Vazirmatn', system-ui, sans-serif;
+
+      --color-bg: #FAFAF9;
+      --color-surface: #FFFFFF;
+      --color-border: #E7E5E4;
+      --color-text: #1C1917;
+      --color-text-muted: #78716C;
+      --color-text-subtle: #A8A29E;
+      --color-primary: #292524;
+      --color-accent: #D97706;
+      --color-accent-light: #FEF3C7;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
+      --shadow-xl: 0 24px 48px rgba(0,0,0,0.1);
+
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.75rem;
+
+      --transition: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      direction: rtl;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HERO ===== */
+    .gallery-hero {
+      background: linear-gradient(135deg, #1C1917 0%, #292524 50%, #44403C 100%);
+      color: #FAFAF9;
+      padding: 4rem 2rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(217,119,6,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .gallery-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(217,119,6,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.375rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: #FEF3C7;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: #F59E0B;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 700px;
+    }
+
+    .hero-title-accent {
+      color: #F59E0B;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: rgba(250,250,249,0.7);
+      max-width: 550px;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .hero-stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      font-family: var(--font-display);
+      color: #F59E0B;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8125rem;
+      color: rgba(250,250,249,0.5);
+    }
+
+    /* ===== FILTERS ===== */
+    .filter-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .filter-label {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.4375rem 1rem;
+      border-radius: 2rem;
+      background: var(--color-surface);
+      border: 1.5px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-family: var(--font-primary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--color-text-subtle);
+      color: var(--color-text);
+    }
+
+    .filter-btn.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* ===== GRID ===== */
+    .gallery-body {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ===== THEME CARD ===== */
+    .theme-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: all var(--transition);
+      cursor: pointer;
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      border-color: transparent;
+    }
+
+    .theme-card:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* Card Preview */
+    .card-preview {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      position: relative;
+      background: #F5F5F4;
+    }
+
+    .card-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .theme-card:hover .card-preview img {
+      transform: scale(1.04);
+    }
+
+    .card-preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+
+    .theme-card:hover .card-preview-overlay {
+      opacity: 1;
+    }
+
+    .preview-action {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      padding: 0.375rem 0.875rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .card-status {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 2rem;
+      font-size: 0.625rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .card-status.complete {
+      background: rgba(16,185,129,0.9);
+      color: #fff;
+    }
+
+    .card-status.progress {
+      background: rgba(245,158,11,0.9);
+      color: #fff;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 1.25rem;
+    }
+
+    .card-category {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.375rem;
+      line-height: 1.3;
+    }
+
+    .card-brand {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-tag {
+      padding: 0.1875rem 0.625rem;
+      background: #F5F5F4;
+      border-radius: 2rem;
+      font-size: 0.6875rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .card-font {
+      font-size: 0.75rem;
+      color: var(--color-text-subtle);
+    }
+
+    .card-arrow {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: #F5F5F4;
+      display: grid;
+      place-items: center;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      transition: all var(--transition);
+    }
+
+    .theme-card:hover .card-arrow {
+      background: var(--color-primary);
+      color: #fff;
+      transform: translateX(-4px);
+    }
+
+    /* ===== FOOTER ===== */
+    .gallery-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-text);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .gallery-hero { padding: 2.5rem 1.25rem 2rem; }
+      .hero-title { font-size: 1.75rem; }
+      .hero-subtitle { font-size: 1rem; }
+      .hero-stats { gap: 1.5rem; }
+      .filter-bar { padding: 1rem 1.25rem; }
+      .gallery-body { padding: 0 1.25rem 2rem; }
+      .theme-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .gallery-footer { padding: 1.5rem 1.25rem; }
+    }
+
+    @media (max-width: 480px) {
+      .theme-grid { grid-template-columns: 1fr; }
+      .card-preview { aspect-ratio: 4/3; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .theme-card {
+      animation: fadeUp 0.5s ease both;
+    }
+    .theme-card:nth-child(1) { animation-delay: 0.05s; }
+    .theme-card:nth-child(2) { animation-delay: 0.1s; }
+    .theme-card:nth-child(3) { animation-delay: 0.15s; }
+    .theme-card:nth-child(4) { animation-delay: 0.2s; }
+    .theme-card:nth-child(5) { animation-delay: 0.25s; }
+    .theme-card:nth-child(6) { animation-delay: 0.3s; }
+    .theme-card:nth-child(7) { animation-delay: 0.35s; }
+    .theme-card:nth-child(8) { animation-delay: 0.4s; }
+    .theme-card:nth-child(9) { animation-delay: 0.45s; }
+    .theme-card:nth-child(10) { animation-delay: 0.5s; }
+    .theme-card:nth-child(11) { animation-delay: 0.55s; }
+    .theme-card:nth-child(12) { animation-delay: 0.6s; }
+    .theme-card:nth-child(13) { animation-delay: 0.65s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="gallery-hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>نسخه ۲.۰ — بازطراحی حرفه‌ای</span>
+      </div>
+      <h1 class="hero-title">
+        گالری <span class="hero-title-accent">پوسته‌های</span> منوی دیجیتال
+      </h1>
+      <p class="hero-subtitle">
+        ۱۳ قالب اختصاصی منوی دیجیتال با هویت بصری مستقل، طراحی‌شده برای رستوران‌ها و کافه‌های حرفه‌ای
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">۱۳</span>
+          <span class="hero-stat-label">پوسته طراحی‌شده</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">۱۶۳</span>
+          <span class="hero-stat-label">تصویر واقعی غذا</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">۱۰</span>
+          <span class="hero-stat-label">خانواده فونت فارسی</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">۱۰۰٪</span>
+          <span class="hero-stat-label">راست‌چین فارسی</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTERS -->
+  <div class="filter-bar">
+    <span class="filter-label">دسته‌بندی:</span>
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all">همه</button>
+      <button class="filter-btn" data-filter="cafe">کافه</button>
+      <button class="filter-btn" data-filter="restaurant">رستوران</button>
+      <button class="filter-btn" data-filter="luxury">لوکس</button>
+      <button class="filter-btn" data-filter="modern">مدرن</button>
+      <button class="filter-btn" data-filter="minimal">مینیمال</button>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <main class="gallery-body">
+    <div class="theme-grid" id="themeGrid"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="gallery-footer">
+    <div>© ۱۴۰۳ سیستم منوی دیجیتال — تمامی حقوق محفوظ است</div>
+    <div class="footer-links">
+      <a href="#">مستندات</a>
+      <a href="#">پشتیبانی</a>
+      <a href="#">درباره ما</a>
+    </div>
+  </footer>
+
+<script>
+const themes = [
+  {
+    id: 1,
+    name: 'Asian Card',
+    brand: 'ساکورا — آشپزخانه آسیایی مدرن',
+    category: 'restaurant',
+    tags: ['مدرن', 'آسیایی', 'تیره'],
+    font: 'Vazirmatn + Sahel',
+    desc: 'منوی رستوران آسیایی با هویت Navy و گرید دو ستونه',
+    status: 'complete'
+  },
+  {
+    id: 2,
+    name: 'Bakery Poster',
+    brand: 'تراتسی — شیرینی‌سرای دست‌ساز',
+    category: 'cafe',
+    tags: ['گرم', 'دست‌ساز', 'ادیتوریال'],
+    font: 'Parastoo + Vazirmatn',
+    desc: 'پوستر شیرینی‌سرا با تایپوگرافی Serif و کارت‌های افقی متناوب',
+    status: 'complete'
+  },
+  {
+    id: 3,
+    name: 'Zigzag',
+    brand: 'مسیر سبز — رستوران ارگانیک',
+    category: 'restaurant',
+    tags: ['ارگانیک', 'طبیعی', 'خلاقانه'],
+    font: 'Sahel + Vazirmatn',
+    desc: 'ترکیب زیگزاگ با تصاویر دایره‌ای و مسیر متصل‌کننده',
+    status: 'complete'
+  },
+  {
+    id: 4,
+    name: 'Coffee Warm',
+    brand: 'کافه هربانی — قهوه تخصصی',
+    category: 'cafe',
+    tags: ['گرم', 'قهوه', 'دعوت‌کننده'],
+    font: 'Shabnam + Estedad',
+    desc: 'اپلیکیشن کافه با رنگ‌های قهوه‌ای گرم و گرید محصول',
+    status: 'complete'
+  },
+  {
+    id: 5,
+    name: 'Dark Delivery',
+    brand: 'تحویل سریع — منوی تیره',
+    category: 'modern',
+    tags: ['تیره', 'مدرن', 'پرش Contrast'],
+    font: 'Kalameh + Vazirmatn',
+    desc: 'رابط تیره با عکس‌های غذایی دراماتیک و گرید دو ستونه',
+    status: 'complete'
+  },
+  {
+    id: 6,
+    name: 'Neumorphic',
+    brand: 'آشپزی خوب — رابط نرم',
+    category: 'minimal',
+    tags: ['نرم', 'لمسی', 'مینیمال'],
+    font: 'Estedad + Vazirmatn',
+    desc: 'رابط نرم neumorphic با سایه‌های ملایم و کارت‌های برجسته',
+    status: 'complete'
+  },
+  {
+    id: 7,
+    name: 'Bands',
+    brand: 'رنگین‌کمان غذا',
+    category: 'modern',
+    tags: ['رنگارنگ', 'هنری', 'پرانرژی'],
+    font: 'Lalezar + Sahel',
+    tags: ['رنگارنگ', 'هنری', 'پرانرژی'],
+    font: 'Lalezar + Sahel',
+    desc: 'نوارهای رنگی افقی با تصاویر تمام‌عرض و تناوب چپ و راست',
+    status: 'complete'
+  },
+  {
+    id: 8,
+    name: 'Green Beverage',
+    brand: 'نوشیدنی سبز — بار نوشیدنی',
+    category: 'cafe',
+    tags: ['تازه', 'سالم', 'گیاهی'],
+    font: 'Tanha + Vazirmatn',
+    desc: 'اپ نوشیدنی با سبز طبیعی، سایدبار عمودی و کارت‌های حبابی',
+    status: 'complete'
+  },
+  {
+    id: 9,
+    name: 'Dark Editorial',
+    brand: 'رستوران لوکس — منوی ادیتوریال',
+    category: 'luxury',
+    tags: ['لوکس', 'سینمایی', 'تیره'],
+    font: 'Parastoo + Vazirmatn',
+    desc: 'منوی ادیتوریال تیره با حلقه‌های طلایی و خطوط منحنی',
+    status: 'complete'
+  },
+  {
+    id: 10,
+    name: 'Korean Grid',
+    brand: 'ماتنادانگ — کافه کره‌ای',
+    category: 'cafe',
+    tags: ['کره‌ای', 'مینیمال', 'منظم'],
+    font: 'Gandom + Vazirmatn',
+    desc: 'گرید پنج ستونه با شماره‌گذاری و هویت کره‌ای',
+    status: 'complete'
+  },
+  {
+    id: 11,
+    name: 'Luxury Editorial',
+    brand: 'لومیر — رستوران اروپایی',
+    category: 'luxury',
+    tags: ['فوق لوکس', 'ادیتوریال', 'ظریف'],
+    font: 'Estedad + Parastoo',
+    desc: 'تایپوگرافی Script با چیدمان نامتقارن و حاشیه‌های ظریف',
+    status: 'complete'
+  },
+  {
+    id: 12,
+    name: 'Meal Grid',
+    brand: 'YumGo — غذای روز',
+    category: 'restaurant',
+    tags: ['سالم', 'منظم', 'مدرن'],
+    font: 'Sahel + Lalezar',
+    desc: 'گرید سه ستونه با هدر قرمز و دکمه‌های افزودن',
+    status: 'complete'
+  },
+  {
+    id: 13,
+    name: 'Wavy Split',
+    brand: 'کافه موج — دسر و قهوه',
+    category: 'cafe',
+    tags: ['هنری', 'موج‌دار', 'دو مفهومی'],
+    font: 'Shabnam + Estedad',
+    desc: 'تقسیم موج‌دار S-curve بین دسرها و منوی قهوه',
+    status: 'complete'
+  }
+];
+
+// Generate themed preview images using CSS gradients and patterns
+function getPreviewImage(theme) {
+  // Themes 1-10 have real preview images; 11-13 use gradient fallbacks until next turn
+  const fallbacks = {
+    11: 'linear-gradient(135deg, #FAFAF8 0%, #F0EDE5 100%)',
+    12: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F4 100%)',
+    13: 'linear-gradient(135deg, #4A3728 0%, #F5EDE0 100%)'
+  };
+  if (theme.id <= 10) return `url('previews/theme-${String(theme.id).padStart(2, '0')}.jpg') center/cover`;
+  return fallbacks[theme.id] || '#F5F5F4';
+}
+
+function getPreviewBg(theme) {
+  if (theme.id <= 10) return 'transparent';
+  const fallbacks = {
+    11: 'linear-gradient(135deg, #FAFAF8 0%, #F0EDE5 100%)',
+    12: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F4 100%)',
+    13: 'linear-gradient(135deg, #4A3728 0%, #F5EDE0 100%)'
+  };
+  return fallbacks[theme.id] || '#F5F5F4';
+}
+
+function getCategoryLabel(cat) {
+  const labels = {
+    cafe: 'کافه',
+    restaurant: 'رستوران',
+    luxury: 'لوکس',
+    modern: 'مدرن',
+    minimal: 'مینیمال'
+  };
+  return labels[cat] || cat;
+}
+
+function renderThemes(filter = 'all') {
+  const grid = document.getElementById('themeGrid');
+  const filtered = filter === 'all' ? themes : themes.filter(t => t.category === filter);
+
+  grid.innerHTML = filtered.map(theme => `
+    <a href="theme-${String(theme.id).padStart(2, '0')}.html" class="theme-card" data-category="${theme.category}">
+      <div class="card-preview" style="background: ${getPreviewBg(theme)}; ${theme.id <= 10 ? 'background-image:' + getPreviewImage(theme) : ''}">
+        <div class="card-number">${theme.id}</div>
+        <div class="card-status ${theme.status}">
+          ${theme.status === 'complete' ? 'آماده' : 'در حال تکمیل'}
+        </div>
+        <div class="card-preview-overlay">
+          <span class="preview-action">مشاهده پیش‌نمایش ←</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-category">${getCategoryLabel(theme.category)}</div>
+        <h3 class="card-title">${theme.name}</h3>
+        <div class="card-brand">${theme.brand}</div>
+        <div class="card-tags">
+          ${theme.tags.map(t => `<span class="card-tag">${t}</span>`).join('')}
+        </div>
+        <div class="card-footer">
+          <span class="card-font">فونت: ${theme.font}</span>
+          <span class="card-arrow">←</span>
+        </div>
+      </div>
+    </a>
+  `).join('');
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderThemes(this.dataset.filter);
+  });
+});
+
+// Initial render
+renderThemes();
+</script>
+
+</body>
+</html>

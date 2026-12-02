@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آشپزی خوب — دستور پخت</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--font-display:'Estedad',sans-serif;--font-body:'Vazirmatn',sans-serif;--bg:#F5F0E8;--text:#3D2B1F;--muted:#8B7355;--gold:#D4A574;--shadow-d:#D4CCC0;--shadow-l:#FFFFFF}
+body{font-family:var(--font-body);background:#E8E0D4;display:flex;justify-content:center;padding:1rem;direction:rtl}
+.phone{max-width:430px;width:100%;background:var(--bg);border-radius:2rem;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.1);min-height:900px}
+.header{padding:1.5rem 1.25rem 0.75rem}
+.header-title{font-size:2rem;font-weight:800;color:var(--text);line-height:1.2}
+.header-title .gold{color:var(--gold)}
+.search-bar{margin:0.5rem 1.25rem;background:var(--bg);border-radius:1rem;box-shadow:inset 3px 3px 6px var(--shadow-d),inset -3px -3px 6px var(--shadow-l);padding:0.75rem 0.875rem;display:flex;align-items:center;gap:0.625rem}
+.search-input{border:none;background:transparent;font-family:var(--font-body);font-size:0.875rem;color:var(--text);width:100%;outline:none}
+.featured{margin:0.75rem 1.25rem;background:var(--bg);border-radius:1.25rem;box-shadow:6px 6px 12px var(--shadow-d),-6px -6px 12px var(--shadow-l);overflow:hidden}
+.featured-img{width:100%;aspect-ratio:16/10;overflow:hidden}
+.featured-img img{width:100%;height:100%;object-fit:cover}
+.featured-info{padding:0.875rem 1rem}
+.featured-name{font-size:1.125rem;font-weight:700;color:var(--text);margin-bottom:0.25rem}
+.featured-meta{display:flex;gap:0.625rem;font-size:0.75rem;color:var(--muted)}
+.cat-row{display:flex;gap:0.625rem;padding:0.75rem 1.25rem;overflow-x:auto}
+.cat-circle{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:0.25rem;cursor:pointer}
+.cat-circle-icon{width:3.5rem;height:3.5rem;border-radius:0.875rem;background:var(--bg);box-shadow:4px 4px 8px var(--shadow-d),-4px -4px 8px var(--shadow-l);display:grid;place-items:center;font-size:1.25rem}
+.cat-circle.active .cat-circle-icon{background:var(--gold);box-shadow:inset 3px 3px 6px rgba(0,0,0,0.1)}
+.cat-circle-label{font-size:0.6875rem;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;padding:0.375rem 1.25rem}
+.section-title{font-size:1rem;font-weight:700;color:var(--text)}
+.recipe-list{padding:0 1.25rem 0.75rem}
+.recipe-item{display:flex;align-items:center;gap:0.75rem;padding:0.75rem;background:var(--bg);border-radius:1rem;box-shadow:4px 4px 8px var(--shadow-d),-4px -4px 8px var(--shadow-l);margin-bottom:0.625rem;cursor:pointer}
+.recipe-img{width:3.5rem;height:3.5rem;border-radius:0.625rem;overflow:hidden;flex-shrink:0}
+.recipe-img img{width:100%;height:100%;object-fit:cover}
+.recipe-info{flex:1}
+.recipe-name{font-size:0.875rem;font-weight:600;color:var(--text);margin-bottom:0.125rem}
+.recipe-meta{display:flex;gap:0.5rem;font-size:0.6875rem;color:var(--muted)}
+.recipe-heart{width:2.25rem;height:2.25rem;background:var(--bg);border-radius:50%;box-shadow:3px 3px 6px var(--shadow-d),-3px -3px 6px var(--shadow-l);display:grid;place-items:center;cursor:pointer}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--shadow-d);display:flex;justify-content:space-around;padding:0.375rem 0 0.75rem}
+.nav-item{display:flex;flex-direction:column;align-items:center;font-size:0.5625rem;color:var(--muted);cursor:pointer}
+.nav-item.active{color:var(--gold)}
+.nav-icon{font-size:1.125rem}
+.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← بازگشت</a>
+<div class="phone">
+  <div class="header"><h1 class="header-title">بیا آشپزی<br>کنیم <span class="gold">خوب.</span></h1></div>
+  <div class="search-bar"><span>🔍</span><input class="search-input" placeholder="جستجو..."><span>⚙</span></div>
+  <div class="featured"><div class="featured-img"><img src="images/pancake-stack-syrup-butter-breakfast-pla-2.jpg" alt=""></div><div class="featured-info"><div class="featured-name">پنکیک صبحانه fluffy</div><div class="featured-meta"><span>🕐 ۲۰ دقیقه</span><span>📊 آسان</span></div></div></div>
+  <div class="cat-row">
+    <div class="cat-circle active"><div class="cat-circle-icon">☕</div><div class="cat-circle-label">صبحانه</div></div>
+    <div class="cat-circle"><div class="cat-circle-icon">🍜</div><div class="cat-circle-label">ناهار</div></div>
+    <div class="cat-circle"><div class="cat-circle-icon">🍽️</div><div class="cat-circle-label">شام</div></div>
+    <div class="cat-circle"><div class="cat-circle-icon">🧁</div><div class="cat-circle-label">دسر</div></div>
+  </div>
+  <div class="section-head"><div class="section-title">دستورهای محبوب</div></div>
+  <div class="recipe-list" id="recipeList"></div>
+  <nav class="bottom-nav">
+    <div class="nav-item active"><span class="nav-icon">🏠</span><span>خانه</span></div>
+    <div class="nav-item"><span class="nav-icon">🔍</span><span>کاوش</span></div>
+    <div class="nav-item"><span class="nav-icon">♡</span><span>ذخیره</span></div>
+    <div class="nav-item"><span class="nav-icon">👤</span><span>پروفایل</span></div>
+  </nav>
+</div>
+<script>
+const recipes=[
+  {name:'پاستا سیر خامه‌ای',time:'۲۵ دقیقه',level:'متوسط',img:'images/spaghetti-bolognese-meat-sauce-overhead--1.jpg'},
+  {name:'سالاد آووکادو',time:'۱۵ دقیقه',level:'آسان',img:'images/caesar-salad-overhead-photography-white--1.jpg'},
+  {name:'استیک گریل',time:'۴۰ دقیقه',level:'پیشرفته',img:'images/grilled-steak-fine-dining-dark-moody-foo-1.jpg'},
+  {name:'پیتزا مارگاریتا',time:'۲۵ دقیقه',level:'متوسط',img:'images/beef-pizza-overhead-photography-melted-c-1.jpg'}
+];
+document.getElementById('recipeList').innerHTML=recipes.map(r=>`<div class="recipe-item"><div class="recipe-img"><img src="${r.img}" alt="" loading="lazy"></div><div class="recipe-info"><div class="recipe-name">${r.name}</div><div class="recipe-meta"><span>🕐 ${r.time}</span><span>📊 ${r.level}</span></div></div><div class="recipe-heart">♡</div></div>`).join('');
+document.querySelectorAll('.recipe-heart').forEach(h=>h.addEventListener('click',function(){this.classList.toggle('active');this.textContent=this.classList.contains('active')?'♥':'♡'}));
+document.querySelectorAll('.cat-circle').forEach(t=>t.addEventListener('click',function(){this.parentElement.querySelectorAll('.cat-circle').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+</script>
+</body>
+</html>

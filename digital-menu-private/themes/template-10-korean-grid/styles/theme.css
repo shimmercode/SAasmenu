@@ -1,0 +1,15 @@
+/* Theme: template-10-korean-grid
+ * Korean Café Menu Poster — Additional theme styles
+ * Core styles are inline in views/menu.php for MVP
+ * Add overrides and enhancements here
+ */
+
+/* Print styles */
+@media print {
+  body {
+    padding: 0;
+  }
+  .menu-poster {
+    max-width: 100%;
+  }
+}

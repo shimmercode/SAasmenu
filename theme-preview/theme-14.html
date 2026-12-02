@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کافه ستاره — منو</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--font:"Vazirmatn","Sahel",system-ui,sans-serif;--green:#006241;--green-dark:#004d31;--mint:#d4e8e2;--mint-light:#e8f3ef;--cream:#f5f1ea;--text:#1a1a1a;--muted:#8b8b8b;--white:#ffffff}
+body{font-family:var(--font);background:#e8f3ef;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:1.5rem;direction:rtl}
+.poster{max-width:900px;width:100%;background:var(--white);border-radius:1rem;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.08);position:relative}
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2rem;position:relative;z-index:2}
+.header-right{display:flex;align-items:center;gap:1rem}
+.logo{width:48px;height:48px;position:relative}
+.logo-circle{width:100%;height:100%;border-radius:50%;background:var(--green);display:grid;place-items:center;position:relative;overflow:hidden}
+.logo-inner{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 50%, #006241 0%, #004d31 100%);display:grid;place-items:center;position:relative}
+.logo-star{position:absolute;top:8px;right:8px;width:12px;height:12px;background:var(--green);clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)}
+.nav{display:flex;gap:1.5rem;font-size:0.75rem;letter-spacing:0.1em;color:var(--text);font-weight:500}
+.nav a{text-decoration:none;color:inherit;cursor:pointer}
+.nav a:hover{color:var(--green)}
+.header-left{display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:600;color:var(--text);letter-spacing:0.08em}
+.header-left-icon{width:20px;height:20px;background:var(--green);border-radius:50%;display:grid;place-items:center;color:var(--white);font-size:0.625rem}
+/* HERO AREA */
+.hero{position:relative;min-height:500px;overflow:hidden}
+.mint-circle{position:absolute;top:-80px;right:-60px;width:420px;height:420px;background:var(--mint);border-radius:50%;z-index:0}
+/* REWARDS */
+.rewards{position:absolute;top:1.5rem;right:2rem;z-index:3;display:flex;align-items:center;gap:0.5rem}
+.rewards-star{width:24px;height:24px;background:#c9a96e;clip-path:polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);display:grid;place-items:center}
+.rewards-star::after{content:'★';color:#fff;font-size:0.625rem;font-weight:700}
+.rewards-text{display:flex;flex-direction:column;line-height:1.2}
+.rewards-title{font-size:0.625rem;font-weight:700;letter-spacing:0.08em;color:var(--text)}
+.rewards-sub{font-size:0.5rem;color:var(--muted);letter-spacing:0.05em}
+/* HERO CONTENT */
+.hero-content{position:relative;z-index:2;padding:3rem 2rem 2rem;text-align:right}
+.hero-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:var(--green);line-height:1.2;margin-bottom:1rem;letter-spacing:-0.01em}
+.hero-desc{font-size:0.875rem;color:var(--muted);line-height:1.7;max-width:480px;margin:0 auto;text-align:center}
+/* PRODUCT CARDS */
+.products{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:1.25rem;padding:0 2rem 2.5rem;margin-top:-2rem}
+.product-card{flex:1;max-width:240px;background:var(--cream);border-radius:1.25rem;overflow:hidden;padding:1.25rem;text-align:center;position:relative;transition:transform 0.3s}
+.product-card:hover{transform:translateY(-4px)}
+.product-card.featured{background:var(--green);max-width:280px;padding:1.5rem;transform:scale(1.05)}
+.product-card.featured:hover{transform:scale(1.05) translateY(-4px)}
+.product-img-wrap{width:100%;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;position:relative;overflow:hidden;border-radius:0.75rem;background:#fff}
+.product-img-wrap img{width:85%;height:90%;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.15))}
+.product-card.featured .product-img-wrap{background:rgba(255,255,255,0.1)}
+.product-name{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.75rem;line-height:1.3}
+.product-card.featured .product-name{color:var(--white);font-size:1.125rem}
+.product-options{display:flex;flex-direction:column;gap:0.5rem;text-align:right}
+.product-option{display:flex;align-items:center;justify-content:space-between;padding:0.5rem 0.75rem;background:rgba(0,0,0,0.04);border-radius:0.5rem;font-size:0.75rem;color:var(--muted);cursor:pointer;transition:background 0.2s}
+.product-option:hover{background:rgba(0,0,0,0.08)}
+.product-card.featured .product-option{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.9)}
+.product-option-label{font-weight:500}
+.product-option-arrow{color:var(--green);font-size:0.625rem}
+.product-card.featured .product-option-arrow{color:var(--white)}
+.add-btn{margin-top:1rem;width:100%;padding:0.75rem;background:var(--green-dark);color:var(--white);border:none;border-radius:0.625rem;font-family:var(--font);font-size:0.8125rem;font-weight:700;letter-spacing:0.05em;cursor:pointer;transition:background 0.2s}
+.add-btn:hover{background:#003820}
+/* FOOTER */
+.footer{background:var(--mint-light);padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;color:var(--muted)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:var(--muted);text-decoration:none}
+.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.7);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
+@media(max-width:768px){
+  .products{flex-direction:column;align-items:center;gap:1rem;margin-top:0}
+  .product-card{max-width:300px}
+  .product-card.featured{max-width:320px}
+  .mint-circle{width:280px;height:280px;top:-60px;right:-100px}
+  .hero{min-height:auto}
+  .hero-content{padding:2rem 1.5rem 1.5rem}
+  .hero-title{font-size:1.75rem}
+}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← بازگشت به گالری</a>
+
+<div class="poster">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-right">
+      <div class="logo">
+        <div class="logo-circle">
+          <div class="logo-inner">
+            <svg viewBox="0 0 100 100" width="32" height="32">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="3"/>
+              <path d="M 30 45 Q 50 30 70 45 Q 60 55 50 50 Q 40 55 30 45 Z" fill="#fff"/>
+              <path d="M 35 55 Q 50 65 65 55" fill="none" stroke="#fff" stroke-width="2"/>
+              <circle cx="50" cy="38" r="3" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a>قهوه</a>
+        <a>چای</a>
+        <a>منو</a>
+      </nav>
+    </div>
+    <div class="header-left">
+      <div class="header-left-icon">🔒</div>
+      <span>سبد من</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="mint-circle"></div>
+
+    <!-- REWARDS -->
+    <div class="rewards">
+      <div class="rewards-star"></div>
+      <div class="rewards-text">
+        <div class="rewards-title">STARRER REWARDS</div>
+        <div class="rewards-sub">LETOLSKS 1000</div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">شادترین ساعت سال</h1>
+      <p class="hero-desc">با یکی از نوشیدنی‌های فصلی ما یا از میان نوشیدنی‌های دست‌ساز فصلی، خودتان را به یک تجربه خاص دعوت کنید. این نوشیدنی‌ها برای مدت محدودی در دسترس هستند و با عشق و دقت آماده می‌شوند.</p>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products">
+      <!-- LEFT CARD -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/iced-mocha-coffee-drink-whipped-cream-pl-2.jpg" alt="فراپاچینو موکای نعنا" loading="lazy">
+        </div>
+        <div class="product-name">فراپاچینو موکای نعنا نیمه‌شب</div>
+        <div class="product-options">
+          <div class="product-option"><span class="product-option-label">سایز</span><span class="product-option-arrow">‹</span></div>
+          <div class="product-option"><span class="product-option-label">شیر</span><span class="product-option-arrow">‹</span></div>
+          <div class="product-option"><span class="product-option-label">نوشیدنی</span><span class="product-option-arrow">‹</span></div>
+        </div>
+      </div>
+
+      <!-- CENTER CARD (FEATURED) -->
+      <div class="product-card featured">
+        <div class="product-img-wrap">
+          <img src="images/starbucks-frappuccino-mocha-whipped-crea-3.jpg" alt="فراپاچینو ویژه" loading="lazy">
+        </div>
+        <div class="product-name">فراپاچینو موکای نعنا نیمه‌شب</div>
+        <div class="product-options">
+          <div class="product-option"><span class="product-option-label">سایز</span><span class="product-option-arrow">‹</span></div>
+          <div class="product-option"><span class="product-option-label">شیر</span><span class="product-option-arrow">‹</span></div>
+          <div class="product-option"><span class="product-option-label">نوشیدنی</span><span class="product-option-arrow">‹</span></div>
+        </div>
+        <button class="add-btn">افزودن به سبد</button>
+      </div>
+
+      <!-- RIGHT CARD -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/iced-mocha-coffee-drink-whipped-cream-pl-3.jpg" alt="فراپاچینو" loading="lazy">
+        </div>
+        <div class="product-name">فراپاچینو موکای نعنا نیمه‌شب</div>
+        <div class="product-options">
+          <div class="product-option"><span class="product-option-label">سایز</span><span class="product-option-arrow">‹</span></div>
+          <div class="product-option"><span class="product-option-label">شیر</span><span class="product-option-arrow">‹</span></div>
+          <div class="product-option"><span class="product-option-label">نوشیدنی</span><span class="product-option-arrow">‹</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a>درباره ما</a>
+      <a>تماس</a>
+      <a>حریم خصوصی</a>
+    </div>
+    <div>© ۱۴۰۳ کافه ستاره</div>
+  </footer>
+</div>
+
+<script>
+// Interactive options
+document.querySelectorAll('.product-option').forEach(option => {
+  option.addEventListener('click', function() {
+    const label = this.querySelector('.product-option-label').textContent;
+    const options = {
+      'سایز': ['کوچک', 'متوسط', 'بزرگ'],
+      'شیر': ['شیر معمولی', 'شیر بادام', 'شیر جو دوسر', 'شیر سویا'],
+      'نوشیدنی': ['گرم', 'سرد', 'با یخ']
+    };
+    const list = options[label] || ['گزینه ۱', 'گزینه ۲', 'گزینه ۳'];
+    const current = this.querySelector('.product-option-label').nextElementSibling?.textContent || list[0];
+    const idx = list.indexOf(current);
+    const next = list[(idx + 1) % list.length];
+    
+    // Remove existing value span if any
+    const existing = this.querySelector('.option-value');
+    if (existing) existing.remove();
+    
+    // Add value
+    const valSpan = document.createElement('span');
+    valSpan.className = 'option-value';
+    valSpan.style.cssText = 'font-weight:600;color:var(--green);font-size:0.6875rem;';
+    valSpan.textContent = next;
+    this.insertBefore(valSpan, this.lastElementChild);
+  });
+});
+
+// Add to basket
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const original = this.textContent;
+    this.textContent = '✓ افزوده شد';
+    this.style.background = '#2d5f4e';
+    setTimeout(() => {
+      this.textContent = original;
+      this.style.background = '';
+    }, 1500);
+  });
+});
+</script>
+</body>
+</html>

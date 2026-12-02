@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Allergen icon sprite — 9 keys, shared across all templates -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="allergen-gluten" viewBox="0 0 24 24">
+    <path d="M12 2v20M7 4c2 2 2 4 0 6M17 4c-2 2-2 4 0 6M7 14c2 2 2 4 0 6M17 14c-2 2-2 4 0 6" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="allergen-milk" viewBox="0 0 24 24">
+    <path d="M8 2h8l-1 8a4 4 0 0 1-8 0L8 2z" stroke="currentColor" fill="none" stroke-width="2"/>
+    <path d="M7 12h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8z" stroke="currentColor" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="allergen-egg" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="13" rx="7" ry="9" stroke="currentColor" fill="none" stroke-width="2"/>
+    <path d="M9 10c1-1 3-1 4 0" stroke="currentColor" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="allergen-nuts" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="2"/>
+    <path d="M9 9c1 2 3 3 5 3M9 14c2-1 4-1 6 0" stroke="currentColor" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="allergen-peanut" viewBox="0 0 24 24">
+    <ellipse cx="9" cy="12" rx="5" ry="8" transform="rotate(-30 9 12)" stroke="currentColor" fill="none" stroke-width="2"/>
+    <ellipse cx="15" cy="12" rx="5" ry="8" transform="rotate(30 15 12)" stroke="currentColor" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="allergen-soy" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="5" stroke="currentColor" fill="none" stroke-width="2"/>
+    <circle cx="8" cy="15" r="4" stroke="currentColor" fill="none" stroke-width="2"/>
+    <circle cx="16" cy="15" r="4" stroke="currentColor" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="allergen-fish" viewBox="0 0 24 24">
+    <path d="M2 12c4-4 8-4 12 0 4 4 6 4 8 4-2 0-4 0-8-4" stroke="currentColor" fill="none" stroke-width="2"/>
+    <circle cx="17" cy="10" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="allergen-shellfish" viewBox="0 0 24 24">
+    <path d="M12 2c-4 4-4 10 0 14 4-4 4-10 0-14z" stroke="currentColor" fill="none" stroke-width="2"/>
+    <path d="M7 7c2 1 4 1 5 0M7 11c2 1 4 1 5 0M7 15c2 1 4 1 5 0" stroke="currentColor" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="allergen-sesame" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="12" rx="4" ry="8" stroke="currentColor" fill="none" stroke-width="2"/>
+    <ellipse cx="12" cy="12" rx="7" ry="10" stroke="currentColor" fill="none" stroke-width="2" stroke-dasharray="2 2"/>
+  </symbol>
+</svg>

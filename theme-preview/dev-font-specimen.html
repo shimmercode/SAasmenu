@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Font Specimen — Yekan Bakh</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#f5f0eb;color:#2a2a2a;padding:24px;line-height:1.8}
+.section{background:#fff;padding:24px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h1{font-size:28px;margin-bottom:16px;color:#1a1a1a}
+h2{font-size:20px;margin-bottom:12px;color:#333;border-bottom:2px solid #e0d5c8;padding-bottom:6px}
+p{font-size:16px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cell{background:#fafafa;padding:16px;border-radius:8px}
+.label{font-size:12px;color:#888;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.price{font-size:24px;font-weight:700;color:#c9763f}
+.price-farsi{font-size:24px;font-weight:700;color:#2a7d5f}
+.compare{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.compare div{background:#f0ebe5;padding:12px 16px;border-radius:6px}
+.mono{font-family:monospace;font-size:14px;color:#666;background:#f0f0f0;padding:12px;border-radius:6px;margin:12px 0}
+.note{background:#fff8e7;border-right:4px solid #f5a623;padding:12px;border-radius:6px;margin:12px 0;font-size:14px;color:#8a6d3b}
+</style>
+</head>
+<body>
+
+<div class="section">
+  <h1>Font Specimen — Yekan Bakh</h1>
+  <p class="note">
+    ⚠️ این صفحه برای تأیید بصری فونت است. مرورگر باید Yekan Bakh را با اعداد فارسی نمایش دهد.
+    <br>اگر اعداد به صورت 1234 (لاتین) دیده شوند، font rendering مشکل دارد.
+  </p>
+</div>
+
+<div class="section">
+  <h2>متن فارسی</h2>
+  <p>این یک متن نمونه به زبان فارسی است که باید با فونت یکان‌بخ نمایش داده شود.</p>
+  <p>کافه‌های تخصصی قهوه با فضای گرم و دلنشین، محیط مناسبی برای کار و ملاقات‌های دوستانه هستند.</p>
+  <p style="font-size:14px;color:#666">متن کوچک: این متن با اندازه کوچک‌تر نمایش داده می‌شود تا خوانایی بررسی شود.</p>
+</div>
+
+<div class="section">
+  <h2>اعداد فارسی vs لاتین</h2>
+  <div class="compare">
+    <div>
+      <div class="label">اعداد فارسی (۰-۹)</div>
+      <p style="font-size:32px">۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹</p>
+    </div>
+    <div>
+      <div class="label">اعداد لاتین (0-9)</div>
+      <p style="font-size:32px">0 1 2 3 4 5 6 7 8 9</p>
+    </div>
+  </div>
+  <p class="note">
+    اگر هر دو ردیف بالا یکسان به نظر می‌رسند، فونت اعداد فارسی ندارد.
+    Yekan Bakh باید اعداد فارسی را با شکل متفاوت (۰ ۱ ۲...) نمایش دهد.
+  </p>
+</div>
+
+<div class="section">
+  <h2>قیمت‌ها</h2>
+  <div class="grid">
+    <div class="cell">
+      <div class="label">قیمت لاتین</div>
+      <div class="price">1,250,000 تومان</div>
+    </div>
+    <div class="cell">
+      <div class="label">قیمت فارسی</div>
+      <div class="price-farsi">۱٬۲۵۰٬۰۰۰ تومان</div>
+    </div>
+    <div class="cell">
+      <div class="label">قیمت ترکیبی</div>
+      <div class="price">۱۲۵٬۰۰۰ تومان / $42</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>ترکیب فارسی + لاتین</h2>
+  <div class="grid">
+    <div class="cell">
+      <div class="label">نام محصول</div>
+      <p style="font-size:20px">Café Latte — لاته</p>
+    </div>
+    <div class="cell">
+      <div class="label">توضیحات</div>
+      <p>Espresso با شیر بخار داده‌شده و فوم نرم. 240ml</p>
+    </div>
+    <div class="cell">
+      <div class="label">آدرس اینستاگرام</div>
+      <p dir="ltr">@cafe_example — @example_cafe</p>
+    </div>
+    <div class="cell">
+      <div class="label">ساعت کاری</div>
+      <p>شنبه تا چهارشنبه: 8:00 — 22:00</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>وزن‌های موجود</h2>
+  <div class="grid">
+    <div class="cell">
+      <div class="label">YekanBakhFaNum (Regular 400)</div>
+      <p style="font-weight:400">متن نمونه با وزن 400 — Regular</p>
+    </div>
+    <div class="cell">
+      <div class="label">Vazirmatn Regular (400)</div>
+      <p style="font-family:'Vazirmatn';font-weight:400">متن نمونه با وزن 400 — Regular</p>
+    </div>
+    <div class="cell">
+      <div class="label">Vazirmatn Medium (500)</div>
+      <p style="font-family:'Vazirmatn';font-weight:500">متن نمونه با وزن 500 — Medium</p>
+    </div>
+    <div class="cell">
+      <div class="label">Vazirmatn SemiBold (600)</div>
+      <p style="font-family:'Vazirmatn';font-weight:600">متن نمونه با وزن 600 — SemiBold</p>
+    </div>
+    <div class="cell">
+      <div class="label">Vazirmatn Bold (700)</div>
+      <p style="font-family:'Vazirmatn';font-weight:700">متن نمونه با وزن 700 — Bold</p>
+    </div>
+    <div class="cell">
+      <div class="label">Vazirmatn Black (900)</div>
+      <p style="font-family:'Vazirmatn';font-weight:900">متن نمونه با وزن 900 — Black</p>
+    </div>
+  </div>
+  <p class="note">
+    ⚠️ YekanBakhFaNum فقط 1 وزن دارد (Regular). وزن‌های bold/fake نباید استفاده شوند.
+    اگر نیاز به bold دارید، از Vazirmatn Bold استفاده کنید.
+  </p>
+</div>
+
+<div class="section">
+  <h2>نمونه‌های منو</h2>
+  <div class="grid">
+    <div class="cell">
+      <div class="label">نام محصول</div>
+      <p style="font-size:22px;font-weight:700">کاپوچینو</p>
+      <p style="font-size:14px;color:#666">Espresso + شیر بخار + فوم</p>
+    </div>
+    <div class="cell">
+      <div class="label">قیمت</div>
+      <p style="font-size:24px;font-weight:700;color:#c9763f">۱۲۵٬۰۰۰ تومان</p>
+    </div>
+    <div class="cell">
+      <div class="label">دسته‌بندی</div>
+      <p style="font-size:18px">☕ قهوه گرم</p>
+    </div>
+    <div class="cell">
+      <div class="label">وضعیت</div>
+      <p style="color:#2a7d5f">✅ موجود</p>
+      <p style="color:#c0392b">❌ ناموجود</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>اعداد در جداول</h2>
+  <table style="width:100%;border-collapse:collapse">
+    <thead>
+      <tr style="background:#f0ebe5">
+        <th style="padding:12px;text-align:right">#</th>
+        <th style="padding:12px;text-align:right">نام</th>
+        <th style="padding:12px;text-align:right">قیمت (تومان)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #e0e0e0">
+        <td style="padding:12px">۱</td>
+        <td style="padding:12px">اسپرسو</td>
+        <td style="padding:12px;text-align:left">۹۵٬۰۰۰</td>
+      </tr>
+      <tr style="border-bottom:1px solid #e0e0e0">
+        <td style="padding:12px">۲</td>
+        <td style="padding:12px">لاته</td>
+        <td style="padding:12px;text-align:left">۱۲۵٬۰۰۰</td>
+      </tr>
+      <tr style="border-bottom:1px solid #e0e0e0">
+        <td style="padding:12px">۳</td>
+        <td style="padding:12px">کاپوچینو</td>
+        <td style="padding:12px;text-align:left">۱۳۵٬۰۰۰</td>
+      </tr>
+      <tr>
+        <td style="padding:12px">۴</td>
+        <td style="padding:12px">موکا</td>
+        <td style="padding:12px;text-align:left">۱۴۵٬۰۰۰</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section" style="background:#fff8e7">
+  <h2>یادداشت‌های فنی</h2>
+  <ul style="margin-right:20px;line-height:2">
+    <li>فایل <code>YekanBakhFaNum.woff</code> در واقع TTF format است (header: 00010000)</li>
+    <li>CSS با <code>format('truetype')</code> declare شده</li>
+    <li>فقط 1 وزن موجود است (Regular/400)</li>
+    <li>اعداد فارسی (FaNum) باید در نام محصول و قیمت نمایش داده شوند</li>
+    <li>اعداد لاتین در آدرس اینستاگرام و مقادیر فنی استفاده می‌شوند</li>
+    <li><code>font-display: swap</code> — fallback font نمایش داده می‌شود تا Yekan Bakh لود شود</li>
+  </ul>
+</div>
+
+</body>
+</html>

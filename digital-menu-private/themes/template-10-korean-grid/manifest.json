@@ -1,0 +1,32 @@
+{
+  "id": "template-10-korean-grid",
+  "name": "Korean Grid",
+  "name_fa": "شبکه کره‌ای",
+  "version": "1.0.0",
+  "description": "کافه کره‌ای — شبکه ۵ ستونی با شماره‌گذاری",
+  "description_en": "Korean Café Menu Poster — 5-column numbered grid",
+  "author": "Digital Menu SaaS",
+  "style": "مینیمال",
+  "style_en": "minimal",
+  "direction": "rtl",
+  "locale": "fa_IR",
+  "tags": ["cafe", "korean", "grid", "numbered", "poster"],
+  "preview_image": null,
+  "entry_point": "views/menu.php",
+  "assets": {
+    "css": "styles/theme.css",
+    "js": "scripts/theme.js"
+  },
+  "settings": {
+    "columns": {
+      "type": "number",
+      "default": 5,
+      "min": 2,
+      "max": 6
+    },
+    "show_numbers": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

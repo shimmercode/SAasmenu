@@ -1,0 +1,14 @@
+{
+  "slug": "t04-tan-cafe-app",
+  "number": 4,
+  "name_fa": "کافه‌ی کاراملی",
+  "name_en": "Tan Café App",
+  "reference": "R2",
+  "architecture": "hero-chips-list",
+  "mode": "روشن",
+  "photo_style": "نور روز ملایم",
+  "image_kinds": ["photo"],
+  "tags": ["روشن", "کافه", "اپلیکیشن‌گونه"],
+  "capabilities": ["featured", "gallery", "detail-sheet"],
+  "best_dataset": "atelier-coffee"
+}

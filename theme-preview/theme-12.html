@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YumGo — منوی غذا</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--font-display:'Sahel',sans-serif;--font-body:'Vazirmatn',sans-serif;--red:#E63946;--red-dark:#C1121F;--bg:#FFFFFF;--text:#1A1A1A;--muted:#6B7280}
+body{font-family:var(--font-body);background:#f0f0f0;display:flex;justify-content:center;padding:1rem;direction:rtl}
+.phone{max-width:400px;width:100%;background:var(--bg);border-radius:2rem;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.1);min-height:850px}
+.header{background:var(--red);color:#fff;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.header-title{font-size:1.25rem;font-weight:800;font-family:var(--font-display)}
+.header-icons{display:flex;gap:0.5rem}
+.header-icon{width:2rem;height:2rem;background:rgba(255,255,255,0.2);border-radius:50%;display:grid;place-items:center;font-size:0.875rem}
+.cat-scroll{display:flex;gap:0.5rem;padding:0.75rem 1rem;overflow-x:auto;background:#fff;border-bottom:1px solid #E5E7EB}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-tab{flex-shrink:0;padding:0.5rem 1rem;background:#F3F4F6;border-radius:2rem;font-size:0.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.2s}
+.cat-tab.active{background:var(--red);color:#fff}
+.section-title{font-size:1rem;font-weight:700;color:var(--text);padding:0.75rem 1rem}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;padding:0 1rem 1rem}
+.product-card{background:#fff;border-radius:1rem;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer;transition:transform 0.2s}
+.product-card:hover{transform:translateY(-2px)}
+.product-img{aspect-ratio:1;background:#F3F4F6;position:relative;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-add{position:absolute;bottom:0.5rem;right:0.5rem;width:2rem;height:2rem;background:var(--red);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.product-info{padding:0.5rem}
+.product-name{font-size:0.8125rem;font-weight:700;color:var(--text);margin-bottom:0.125rem}
+.product-price{font-size:0.875rem;font-weight:700;color:var(--red)}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E7EB;display:flex;justify-content:space-around;padding:0.5rem 0 0.75rem}
+.nav-item{display:flex;flex-direction:column;align-items:center;font-size:0.5rem;color:var(--muted);cursor:pointer}
+.nav-item.active{color:var(--red)}
+.nav-icon{font-size:1.25rem}
+.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← بازگشت</a>
+<div class="phone">
+  <div class="header">
+    <div class="header-title">YumGo</div>
+    <div class="header-icons"><div class="header-icon">🔍</div><div class="header-icon">🛒</div></div>
+  </div>
+  <div class="cat-scroll">
+    <div class="cat-tab active">همه</div>
+    <div class="cat-tab">پیتزا</div>
+    <div class="cat-tab">برگر</div>
+    <div class="cat-tab">پاستا</div>
+    <div class="cat-tab">نوشیدنی</div>
+  </div>
+  <div class="section-title">محبوب‌ترین‌ها 🔥</div>
+  <div class="product-grid" id="productGrid"></div>
+  <nav class="bottom-nav">
+    <div class="nav-item active"><span class="nav-icon">🏠</span><span>خانه</span></div>
+    <div class="nav-item"><span class="nav-icon">🔍</span><span>جستجو</span></div>
+    <div class="nav-item"><span class="nav-icon">🛒</span><span>سبد</span></div>
+    <div class="nav-item"><span class="nav-icon">👤</span><span>پروفایل</span></div>
+  </nav>
+</div>
+<script>
+const products=[
+  {name:'پیتزا پپرونی',price:'۱۶۵٬۰۰۰',img:'images/beef-pizza-overhead-photography-melted-c-2.jpg'},
+  {name:'چیزبرگر',price:'۱۴۵٬۰۰۰',img:'images/black-burger-dark-bun-sesame-overhead-2.jpg'},
+  {name:'پاستا آلفردو',price:'۱۵۵٬۰۰۰',img:'images/spaghetti-bolognese-meat-sauce-overhead--2.jpg'},
+  {name:'استیک',price:'۲۴۵٬۰۰۰',img:'images/grilled-steak-fine-dining-dark-moody-foo-1.jpg'},
+  {name:'سالاد سزار',price:'۸۵٬۰۰۰',img:'images/caesar-salad-overhead-photography-white--1.jpg'},
+  {name:'پنکیک',price:'۹۵٬۰۰۰',img:'images/pancake-stack-syrup-butter-breakfast-pla-2.jpg'}
+];
+document.getElementById('productGrid').innerHTML=products.map(p=>`<div class="product-card"><div class="product-img"><img src="${p.img}" alt="" loading="lazy"><div class="product-add">+</div></div><div class="product-info"><div class="product-name">${p.name}</div><div class="product-price">${p.price}</div></div></div>`).join('');
+document.querySelectorAll('.cat-tab').forEach(t=>t.addEventListener('click',function(){this.parentElement.querySelectorAll('.cat-tab').forEach(x=>x.classList.remove('active'));this.classList.add('active')}));
+</script>
+</body>
+</html>

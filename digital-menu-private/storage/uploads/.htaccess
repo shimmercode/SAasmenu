@@ -1,0 +1,10 @@
+# Allow serving image files but prevent PHP execution
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule \.(php|phtml|php5|php7|phar|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,L]
+</IfModule>
+
+# Set proper content types for images
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رستوران لوکس — منو</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--font-display:'Parastoo',Georgia,serif;--font-body:'Vazirmatn',sans-serif;--bg:#1A1E2E;--gold:#C9A96E;--gold-light:#E8D5A3;--text:#F0EDE5;--muted:#8B99A8}
+body{font-family:var(--font-body);background:#0f1118;display:flex;justify-content:center;padding:1rem;direction:rtl}
+.poster{max-width:700px;width:100%;background:var(--bg);position:relative;overflow:hidden;border-radius:0.5rem}
+.deco-circle{position:absolute;border-radius:50%;border:1px solid rgba(201,169,110,0.15);pointer-events:none}
+.deco-circle.c1{width:180px;height:180px;top:-40px;right:-70px}
+.deco-circle.c2{width:130px;height:130px;bottom:80px;left:-50px}
+.poster-header{text-align:center;padding:2rem 1.5rem 1.5rem;position:relative;z-index:1}
+.poster-label{font-size:0.625rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:0.625rem}
+.poster-title{font-size:clamp(2rem,7vw,3rem);font-weight:300;color:var(--text);letter-spacing:0.1em;font-family:var(--font-display)}
+.poster-line{width:40px;height:1px;background:var(--gold);margin:0.875rem auto}
+.dish-list{position:relative;z-index:1;padding:0 1.5rem 1.5rem}
+.dish-item{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem}
+.dish-item:nth-child(even){flex-direction:row-reverse}
+.dish-img-wrap{width:150px;height:150px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(201,169,110,0.2);box-shadow:0 0 30px rgba(201,169,110,0.08)}
+.dish-img-wrap img{width:100%;height:100%;object-fit:cover}
+.dish-cal-badge{position:absolute;background:var(--gold);color:var(--bg);padding:0.125rem 0.5rem;border-radius:0.0625rem;font-size:0.5625rem;font-weight:700}
+.dish-info{flex:1}
+.dish-name{font-size:1.5rem;font-weight:300;color:var(--text);margin-bottom:0.125rem;font-family:var(--font-display)}
+.dish-subtitle{font-size:0.8125rem;color:var(--muted);margin-bottom:0.375rem;font-style:italic}
+.dish-desc{font-size:0.6875rem;color:var(--muted);line-height:1.5;margin-bottom:0.375rem}
+.dish-catalog{font-size:0.625rem;color:var(--gold);cursor:pointer}
+.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
+@media(max-width:600px){.dish-item,.dish-item:nth-child(even){flex-direction:column;text-align:center}.dish-img-wrap{width:120px;height:120px}}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← بازگشت</a>
+<div class="poster">
+  <div class="deco-circle c1"></div><div class="deco-circle c2"></div>
+  <header class="poster-header"><div class="poster-label">منوی ویژه</div><h1 class="poster-title">غذاهای خاص</h1><div class="poster-line"></div></header>
+  <div class="dish-list">
+    <div class="dish-item"><div class="dish-img-wrap" style="position:relative"><img src="images/spaghetti-bolognese-meat-sauce-overhead--1.jpg" alt=""><div class="dish-cal-badge" style="top:50%;right:-30px;transform:translateY(-50%)">۵۰۰ کالری</div></div><div class="dish-info"><h3 class="dish-name">اسپاگتی</h3><div class="dish-subtitle">با سس گوشت</div><p class="dish-desc">اسپاگتی تازه با سس گوشت بولونز خانگی</p><div class="dish-catalog">مشاهده ←</div></div></div>
+    <div class="dish-item"><div class="dish-img-wrap"><img src="images/spaghetti-bolognese-meat-sauce-overhead--2.jpg" alt=""></div><div class="dish-info"><h3 class="dish-name">اسپاگتی</h3><div class="dish-subtitle">با روغن زیتون</div><p class="dish-desc">اسپاگتی با روغن زیتون بکر و سیر</p><div class="dish-catalog">مشاهده ←</div></div></div>
+    <div class="dish-item"><div class="dish-img-wrap"><img src="images/caesar-salad-overhead-photography-white--1.jpg" alt=""></div><div class="dish-info"><h3 class="dish-name">سالاد</h3><div class="dish-subtitle">دستور ویژه</div><p class="dish-desc">سالاد تازه با سس مخصوص</p><div class="dish-catalog">مشاهده ←</div></div></div>
+    <div class="dish-item"><div class="dish-img-wrap"><img src="images/grilled-steak-fine-dining-dark-moody-foo-1.jpg" alt=""></div><div class="dish-info"><h3 class="dish-name">استیک</h3><div class="dish-subtitle">با روغن زیتون</div><p class="dish-desc">استیک گریل شده با سبزیجات</p><div class="dish-catalog">مشاهده ←</div></div></div>
+  </div>
+</div>
+</body>
+</html>

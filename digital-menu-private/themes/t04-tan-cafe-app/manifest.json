@@ -1,0 +1,21 @@
+{
+  "id": "t04-tan-cafe-app",
+  "name": "Tan Cafe App",
+  "description": "Friendly warm café app with tan/terracotta palette, rounded chips and featured carousel",
+  "version": "1.0.0",
+  "status": "active",
+  "direction": "rtl",
+  "supports": {
+    "detailSheet": true,
+    "gallery": true,
+    "search": true,
+    "filter": true,
+    "venueInfo": true
+  },
+  "assets": {
+    "css": "styles/theme.css",
+    "js": "scripts/theme.js"
+  },
+  "configSchema": {},
+  "defaultConfig": {}
+}

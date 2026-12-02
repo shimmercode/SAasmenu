@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماتنادانگ — کافه کره‌ای</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--font-display:'Gandom',Georgia,serif;--font-body:'Vazirmatn',sans-serif;--bg:#F5EDE0;--text:#1A1410;--muted:#8B7355;--accent:#C4956A;--border:#E0D5C5}
+body{font-family:var(--font-body);background:#E8E0D4;display:flex;justify-content:center;padding:1rem;direction:rtl}
+.poster{max-width:800px;width:100%;background:var(--bg);border-radius:0.5rem;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.1)}
+.poster-header{text-align:center;padding:2rem 1.5rem 1.25rem;position:relative}
+.poster-kr{font-size:clamp(2.5rem,8vw,4rem);font-weight:900;color:var(--text);margin-bottom:0.125rem;letter-spacing:0.1em;font-family:var(--font-display)}
+.poster-en{font-size:0.8125rem;letter-spacing:0.25em;color:var(--muted);text-transform:uppercase}
+.poster-line{display:flex;align-items:center;justify-content:center;gap:0.625rem;margin-top:0.625rem}
+.poster-line::before,.poster-line::after{content:'';width:50px;height:1px;background:var(--text)}
+.menu-section{padding:1.25rem 1.5rem}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.875rem;padding-bottom:0.375rem;border-bottom:2px solid var(--text)}
+.section-title{font-size:1.5rem;font-weight:900;color:var(--text);letter-spacing:0.05em;font-family:var(--font-display)}
+.product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0.875rem}
+.product-item{text-align:center;cursor:pointer}
+.product-item:hover{transform:translateY(-2px)}
+.product-number{font-size:0.8125rem;font-weight:700;color:var(--accent);margin-bottom:0.125rem}
+.product-name{font-size:0.875rem;font-weight:700;color:var(--text);margin-bottom:0.125rem;line-height:1.2}
+.product-desc{font-size:0.625rem;color:var(--muted);line-height:1.3;margin-bottom:0.375rem;min-height:2rem}
+.product-img{width:100%;aspect-ratio:1;border-radius:0.375rem;overflow:hidden;background:#fff;margin-bottom:0.375rem}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-price{font-size:0.875rem;font-weight:700;color:var(--text)}
+.signature-box{margin:0.75rem 1.5rem 1.5rem;border:1px solid var(--border);border-radius:0.625rem;padding:1rem;text-align:center;background:rgba(255,255,255,0.5);font-size:0.625rem;color:var(--muted);letter-spacing:0.15em}
+.back-link{position:fixed;top:1rem;right:1rem;background:rgba(0,0,0,0.85);color:#fff;padding:0.5rem 1rem;border-radius:2rem;text-decoration:none;font-size:0.8125rem;z-index:200}
+@media(max-width:700px){.product-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← بازگشت</a>
+<div class="poster">
+  <header class="poster-header"><div class="poster-kr">ماتنادانگ</div><div class="poster-en">کافه و دسر</div><div class="poster-line"></div></header>
+  <section class="menu-section">
+    <div class="section-header"><div class="section-title">برانچ</div></div>
+    <div class="product-grid">
+      <div class="product-item"><div class="product-number">۰۱</div><div class="product-name">تست آووکادو</div><div class="product-desc">نان، آووکادو، تخم‌مرغ</div><div class="product-img"><img src="images/avocado-toast-egg-poached-sourdough-plat-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۸۵٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۲</div><div class="product-name">تست قارچ</div><div class="product-desc">تست با سس قارچ</div><div class="product-img"><img src="images/garlic-bread-fresh-baked-baguette-3.jpg" alt="" loading="lazy"></div><div class="product-price">۱۶۵٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۳</div><div class="product-name">ساندویچ مرغ</div><div class="product-desc">نان، مرغ، کلم</div><div class="product-img"><img src="images/chicken-steak-grilled-plate-vegetables-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۹۵٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۴</div><div class="product-name">کروسان</div><div class="product-desc">کروسان کره‌ای</div><div class="product-img"><img src="images/artisan-croissant-bakery-warm-rustic-foo-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۷۵٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۵</div><div class="product-name">برنج مرغ</div><div class="product-desc">برنج، مرغ، تخم‌مرغ</div><div class="product-img"><img src="images/persian-koobideh-kebab-with-rice-grilled-2.jpg" alt="" loading="lazy"></div><div class="product-price">۲۱۵٬۰۰۰</div></div>
+    </div>
+  </section>
+  <section class="menu-section">
+    <div class="section-header"><div class="section-title">دسر</div></div>
+    <div class="product-grid">
+      <div class="product-item"><div class="product-number">۰۱</div><div class="product-name">چیزکیک</div><div class="product-desc">چیزکیک خامه‌ای</div><div class="product-img"><img src="images/chocolate-brownie-fudgy-stack-plate-over-1.jpg" alt="" loading="lazy"></div><div class="product-price">۱۶۵٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۲</div><div class="product-name">تیرامیسو</div><div class="product-desc">کرم ماسکارپونه</div><div class="product-img"><img src="images/specialty-coffee-latte-art-minimal-cafe--3.jpg" alt="" loading="lazy"></div><div class="product-price">۱۷۰٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۳</div><div class="product-name">کیک لاوا</div><div class="product-desc">کیک شکلاتی گرم</div><div class="product-img"><img src="images/chocolate-chip-cookies-stack-warm-baked-2.jpg" alt="" loading="lazy"></div><div class="product-price">۱۸۰٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۴</div><div class="product-name">پنکیک</div><div class="product-desc">اسفنج نرم، خامه</div><div class="product-img"><img src="images/pancake-stack-syrup-butter-breakfast-pla-2.jpg" alt="" loading="lazy"></div><div class="product-price">۱۶۰٬۰۰۰</div></div>
+      <div class="product-item"><div class="product-number">۰۵</div><div class="product-name">پاناکوتا</div><div class="product-desc">پاناکوتا وانیل</div><div class="product-img"><img src="images/ferni-persian-rice-pudding-milk-dessert--2.jpg" alt="" loading="lazy"></div><div class="product-price">۱۴۵٬۰۰۰</div></div>
+    </div>
+  </section>
+  <div class="signature-box">🌿 پیشنهاد ویژه سرآشپز 🌿</div>
+</div>
+</body>
+</html>

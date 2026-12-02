@@ -1,0 +1,1567 @@
+{
+  "restaurant": {
+    "name_fa": "بلک‌استون برگر و گریل",
+    "name": "Blackstone Grill",
+    "phone": "۰۲۱-۹۸۷۶۵۴۳۲",
+    "hours": "هر روز ۱۲:۰۰ تا ۲۳:۰۰",
+    "address": "تهران، الهیه، خیابان فرشته، پلاک ۴۵",
+    "social": {
+      "instagram": "@blackstone_grill"
+    },
+    "currency": "تومان"
+  },
+  "categories": [
+    {
+      "id": "burgers",
+      "name": "برگرها"
+    },
+    {
+      "id": "steak",
+      "name": "استیک"
+    },
+    {
+      "id": "fried-chicken",
+      "name": "مرغ سوخاری"
+    },
+    {
+      "id": "pasta",
+      "name": "پاستا"
+    },
+    {
+      "id": "starters",
+      "name": "پیش‌غذا"
+    },
+    {
+      "id": "sauces",
+      "name": "سس‌ها"
+    },
+    {
+      "id": "drinks",
+      "name": "نوشیدنی"
+    }
+  ],
+  "products": [
+    {
+      "id": "classic-burger",
+      "category_id": "burgers",
+      "name": "برگر کلاسیک",
+      "description": "گوشت ۱۵۰ گرمی، کاهو، گوجه، پنیر چدار",
+      "price": 245000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "گوشت گوساله",
+        "نان",
+        "کاهو",
+        "گوجه",
+        "پنیر چدار"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/black-burger-dark-bun-sesame-overhead-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "double-burger",
+      "category_id": "burgers",
+      "name": "دبل برگر",
+      "description": "دو لایه گوشت ۱۵۰ گرمی با پنیر دوبل",
+      "price": 325000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "گوشت گوساله",
+        "نان",
+        "پنیر چدار",
+        "کاهو",
+        "گوجه"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/black-burger-dark-bun-sesame-overhead-2.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "bacon-burger",
+      "category_id": "burgers",
+      "name": "برگر بیکن",
+      "description": "برگر با بیکن کریسپی و سس باربیکیو",
+      "price": 285000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "گوشت گوساله",
+        "بیکن",
+        "نان",
+        "پنیر",
+        "سس باربیکیو"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/black-burger-dark-bun-sesame-overhead-3.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "mushroom-burger",
+      "category_id": "burgers",
+      "name": "برگر قارچ",
+      "description": "برگر با قارچ سرخ‌شده و پنیر سوئیسی",
+      "price": 275000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت گوساله",
+        "قارچ",
+        "پنیر سوئیسی",
+        "نان"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/black-burger-dark-bun-sesame-overhead-4.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "spicy-burger",
+      "category_id": "burgers",
+      "name": "برگر تند",
+      "description": "برگر با فلفل هالوپنو و سس تند",
+      "price": 265000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت گوساله",
+        "فلفل هالوپنو",
+        "نان",
+        "سس تند"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/black-burger-dark-bun-sesame-overhead-5.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "chicken-burger",
+      "category_id": "burgers",
+      "name": "برگر مرغ",
+      "description": "سینه مرغ گریل شده با کاهو و گوجه",
+      "price": 225000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "سینه مرغ",
+        "نان",
+        "کاهو",
+        "گوجه",
+        "سس"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "fish-burger",
+      "category_id": "burgers",
+      "name": "برگر ماهی",
+      "description": "فیله ماهی سوخاری با تارتار",
+      "price": 255000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "ماهی",
+        "نان",
+        "سس تارتار",
+        "کاهو"
+      ],
+      "allergens": [
+        "gluten",
+        "fish",
+        "egg"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "veggie-burger",
+      "category_id": "burgers",
+      "name": "برگر گیاهی",
+      "description": "پتی گیاهی با سبزیجات گریل",
+      "price": 235000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پتی گیاهی",
+        "نان",
+        "سبزیجات",
+        "سس"
+      ],
+      "allergens": [
+        "gluten",
+        "soy"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "lamb-burger",
+      "category_id": "burgers",
+      "name": "برگر بره",
+      "description": "گوشت بره با نعنا و پنیر فتا",
+      "price": 315000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "گوشت بره",
+        "نان",
+        "پنیر فتا",
+        "نعنا"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "bbq-burger",
+      "category_id": "burgers",
+      "name": "برگر باربیکیو",
+      "description": "برگر با پیاز کاراملی و سس باربیکیو",
+      "price": 275000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت گوساله",
+        "پیاز",
+        "سس باربیکیو",
+        "نان"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "avalanche-burger",
+      "category_id": "burgers",
+      "name": "برگر آوالانچ",
+      "description": "برگر ویژه با سس مخصوص بلک‌استون",
+      "price": 295000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "گوشت گوساله",
+        "سس مخصوص",
+        "پنیر",
+        "نان",
+        "کاهو"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "truffle-burger",
+      "category_id": "burgers",
+      "name": "برگر ترافل",
+      "description": "برگر پریمیوم با سس ترافل و آروگولا",
+      "price": 345000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت گوساله",
+        "سس ترافل",
+        "آروگولا",
+        "نان"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "ribeye",
+      "category_id": "steak",
+      "name": "ریب‌آی استیک",
+      "description": "استیک ریب‌آی ۳۰۰ گرمی، مدیوم ریر",
+      "price": 520000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "گوشت ریب‌آی",
+        "نمک دریا",
+        "فلفل سیاه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/grilled-steak-fine-dining-dark-moody-foo-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "tenderloin",
+      "category_id": "steak",
+      "name": "فیله مینیون",
+      "description": "فیله نرم ۲۵۰ گرمی",
+      "price": 580000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "فیله گوساله",
+        "نمک",
+        "فلفل"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/grilled-steak-fine-dining-dark-moody-foo-2.webp"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "sirloin",
+      "category_id": "steak",
+      "name": "سیرلوین",
+      "description": "استیک سیرلوین ۲۸۰ گرمی",
+      "price": 480000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت سیرلوین",
+        "ادویه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/grilled-steak-fine-dining-dark-moody-foo-3.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "t-bone",
+      "category_id": "steak",
+      "name": "تی‌بون",
+      "description": "استیک تی‌بون ۳۵۰ گرمی با استخوان",
+      "price": 560000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت تی‌بون",
+        "نمک",
+        "فلفل"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/grilled-steak-fine-dining-dark-moody-foo-4.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "strip-steak",
+      "category_id": "steak",
+      "name": "استریپ استیک",
+      "description": "نیویورک استریپ ۲۷۰ گرمی",
+      "price": 500000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت استریپ",
+        "ادویه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/grilled-steak-fine-dining-dark-moody-foo-5.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "wagyu",
+      "category_id": "steak",
+      "name": "واگیو",
+      "description": "استیک واگیو پریمیوم ۲۰۰ گرمی",
+      "price": 890000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "گوشت واگیو",
+        "نمک دریا"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "lamb-chop",
+      "category_id": "steak",
+      "name": "راسته بره",
+      "description": "راسته بره ۳۰۰ گرمی با رزماری",
+      "price": 620000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "راسته بره",
+        "رزماری",
+        "سیر"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "pepper-steak",
+      "category_id": "steak",
+      "name": "استیک فلفلی",
+      "description": "استیک با سس فلفل سبز",
+      "price": 510000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "فیله",
+        "فلفل سبز",
+        "خامه"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "garlic-butter-steak",
+      "category_id": "steak",
+      "name": "استیک کره سیر",
+      "description": "استیک با کره سیر و جعفری",
+      "price": 530000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "فیله",
+        "کره",
+        "سیر",
+        "جعفری"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "porterhouse",
+      "category_id": "steak",
+      "name": "پورترهاوس",
+      "description": "استیک بزرگ ۴۰۰ گرمی برای دو نفر",
+      "price": 750000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوشت پورترهاوس",
+        "ادویه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "classic-fried",
+      "category_id": "fried-chicken",
+      "name": "مرغ سوخاری کلاسیک",
+      "description": "۴ تکه مرغ با ادویه مخصوص",
+      "price": 195000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "مرغ",
+        "آرد",
+        "ادویه"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/chicken-steak-grilled-plate-vegetables-1.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "spicy-fried",
+      "category_id": "fried-chicken",
+      "name": "مرغ سوخاری تند",
+      "description": "۴ تکه مرغ با فلفل کاین",
+      "price": 205000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "مرغ",
+        "آرد",
+        "فلفل کاین"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/chicken-steak-grilled-plate-vegetables-2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "chicken-wings",
+      "category_id": "fried-chicken",
+      "name": "بال مرغ",
+      "description": "۸ تکه بال با سس بوفالو",
+      "price": 185000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "بال مرغ",
+        "سس بوفالو"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/joojeh-kebab-chicken-saffron-persian-gri-1.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "chicken-tenders",
+      "category_id": "fried-chicken",
+      "name": "تندر مرغ",
+      "description": "۶ تکه فیله مرغ سوخاری",
+      "price": 175000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "سینه مرغ",
+        "آرد",
+        "ادویه"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/joojeh-kebab-chicken-saffron-persian-gri-2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "korean-chicken",
+      "category_id": "fried-chicken",
+      "name": "مرغ کره‌ای",
+      "description": "مرغ سوخاری با سس شیرین تند",
+      "price": 215000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "مرغ",
+        "سس کره‌ای",
+        "کنجد"
+      ],
+      "allergens": [
+        "gluten",
+        "sesame",
+        "soy"
+      ],
+      "images": {
+        "photo": "images/joojeh-kebab-chicken-saffron-persian-gri-3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "honey-mustard-c",
+      "category_id": "fried-chicken",
+      "name": "عسلی خردلی",
+      "description": "مرغ سوخاری با سس عسل خردل",
+      "price": 205000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "مرغ",
+        "عسل",
+        "خردل"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/chicken-steak-grilled-plate-vegetables-3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "garlic-parm",
+      "category_id": "fried-chicken",
+      "name": "سیر پارمزان",
+      "description": "مرغ با سیر و پنیر پارمزان",
+      "price": 220000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "مرغ",
+        "سیر",
+        "پارمزان"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/chicken-steak-grilled-plate-vegetables-4.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "bbq-wings",
+      "category_id": "fried-chicken",
+      "name": "بال باربیکیو",
+      "description": "بال مرغ با سس باربیکیو",
+      "price": 190000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "بال مرغ",
+        "سس باربیکیو"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/joojeh-kebab-chicken-saffron-persian-gri-4.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "nashville-hot",
+      "category_id": "fried-chicken",
+      "name": "نشویل تند",
+      "description": "مرغ سوخاری سبک نشویل",
+      "price": 225000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "مرغ",
+        "فلفل",
+        "ادویه نشویل"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/joojeh-kebab-chicken-saffron-persian-gri-5.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "boneless",
+      "category_id": "fried-chicken",
+      "name": "بی‌استخوان",
+      "description": "تکه‌های مرغ بدون استخوان",
+      "price": 185000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "سینه مرغ",
+        "آرد",
+        "ادویه"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/chicken-steak-grilled-plate-vegetables-5.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "spaghetti-bolognese",
+      "category_id": "pasta",
+      "name": "اسپاگتی بولونز",
+      "description": "پاستا با سس گوشت",
+      "price": 195000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "اسپاگتی",
+        "گوشت چرخ‌کرده",
+        "گوجه",
+        "پیاز"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/spaghetti-bolognese-meat-sauce-overhead--1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "fettuccine-alfredo",
+      "category_id": "pasta",
+      "name": "فتوچینی آلفردو",
+      "description": "پاستا با سس خامه‌ای پارمزان",
+      "price": 210000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "فتوچینی",
+        "خامه",
+        "پارمزان",
+        "کره"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/spaghetti-bolognese-meat-sauce-overhead--2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "penne-arrabiata",
+      "category_id": "pasta",
+      "name": "پنه آرابیاتا",
+      "description": "پاستا با سس گوجه تند",
+      "price": 175000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پنه",
+        "گوجه",
+        "فلفل قرمز",
+        "سیر"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/spaghetti-bolognese-meat-sauce-overhead--3.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "carbonara",
+      "category_id": "pasta",
+      "name": "کربونارا",
+      "description": "پاستا با بیکن، تخم‌مرغ و پارمزان",
+      "price": 225000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "اسپاگتی",
+        "بیکن",
+        "تخم‌مرغ",
+        "پارمزان"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/spaghetti-bolognese-meat-sauce-overhead--4.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "lasagna",
+      "category_id": "pasta",
+      "name": "لازانیا",
+      "description": "لازانیای خانگی با سس بشامل",
+      "price": 245000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "ورقه لازانیا",
+        "گوشت",
+        "بشامل",
+        "پنیر"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg"
+      ],
+      "images": {
+        "photo": "images/spaghetti-bolognese-meat-sauce-overhead--5.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "mac-cheese",
+      "category_id": "pasta",
+      "name": "مک اند چیز",
+      "description": "ماکارونی با پنیر چدار",
+      "price": 185000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "ماکارونی",
+        "چدار",
+        "شیر",
+        "کره"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "pesto-pasta",
+      "category_id": "pasta",
+      "name": "پاستا پستو",
+      "description": "پاستا با سس ریحان و بادام",
+      "price": 195000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پاستا",
+        "ریحان",
+        "بادام",
+        "پنیر"
+      ],
+      "allergens": [
+        "gluten",
+        "nuts",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "seafood-pasta",
+      "category_id": "pasta",
+      "name": "پاستا دریایی",
+      "description": "پاستا با میگو و ماهی",
+      "price": 275000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پاستا",
+        "میگو",
+        "ماهی",
+        "گوجه"
+      ],
+      "allergens": [
+        "gluten",
+        "shellfish",
+        "fish"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "mushroom-pasta",
+      "category_id": "pasta",
+      "name": "پاستا قارچ",
+      "description": "پاستا با سس قارچ خامه‌ای",
+      "price": 200000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پاستا",
+        "قارچ",
+        "خامه",
+        "سیر"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "chicken-pasta",
+      "category_id": "pasta",
+      "name": "پاستا مرغ",
+      "description": "پاستا با سینه مرغ گریل",
+      "price": 215000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پاستا",
+        "مرغ",
+        "گوجه",
+        "ریحان"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "caesar-salad",
+      "category_id": "starters",
+      "name": "سالاد سزار",
+      "description": "کاهو رومی، نان تست، پارمزان، سس سزار",
+      "price": 145000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "کاهو",
+        "نان",
+        "پارمزان",
+        "سس سزار"
+      ],
+      "allergens": [
+        "gluten",
+        "milk",
+        "egg"
+      ],
+      "images": {
+        "photo": "images/caesar-salad-overhead-photography-white--1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "greek-salad",
+      "category_id": "starters",
+      "name": "سالاد یونانی",
+      "description": "گوجه، خیار، زیتون، پنیر فتا",
+      "price": 135000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوجه",
+        "خیار",
+        "زیتون",
+        "فتا"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/caesar-salad-overhead-photography-white--2.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "onion-rings",
+      "category_id": "starters",
+      "name": "حلقه پیاز",
+      "description": "حلقه‌های پیاز سوخاری",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "پیاز",
+        "آرد",
+        "ادویه"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "mozzarella-sticks",
+      "category_id": "starters",
+      "name": "چوب موزارلا",
+      "description": "پنیر موزارلا سوخاری",
+      "price": 115000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "موزارلا",
+        "آرد",
+        "سس"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "nachos",
+      "category_id": "starters",
+      "name": "ناچو",
+      "description": "چیپس ذرت با پنیر و سالسا",
+      "price": 125000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "چیپس",
+        "پنیر",
+        "گوجه",
+        "فلفل"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "soup-of-day",
+      "category_id": "starters",
+      "name": "سوپ روز",
+      "description": "سوپ تازه روز",
+      "price": 85000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "سبزیجات",
+        "آب",
+        "ادویه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/barley-soup-persian-warm-bowl-overhead-1.webp"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "garlic-bread-s",
+      "category_id": "starters",
+      "name": "نان سیر",
+      "description": "نان با کره سیر",
+      "price": 75000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "نان",
+        "کره",
+        "سیر"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "images": {
+        "photo": "images/garlic-bread-fresh-baked-baguette-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "bruschetta",
+      "category_id": "starters",
+      "name": "بروسکتا",
+      "description": "نان تست با گوجه و ریحان",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "نان",
+        "گوجه",
+        "ریحان",
+        "روغن زیتون"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "images": {
+        "photo": "images/bruschetta-tomato-basil-olive-oil-crosti-1.jpg"
+      },
+      "_image_verdict": "✅"
+    },
+    {
+      "id": "calamari",
+      "category_id": "starters",
+      "name": "کالاماری",
+      "description": "حلقه‌های ماهی مرکب سوخاری",
+      "price": 165000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "ماهی مرکب",
+        "آرد",
+        "ادویه"
+      ],
+      "allergens": [
+        "gluten",
+        "shellfish"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "shrimp-cocktail",
+      "category_id": "starters",
+      "name": "کوکتل میگو",
+      "description": "میگو با سس کوکتل",
+      "price": 185000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "میگو",
+        "سس کوکتل",
+        "لیمو"
+      ],
+      "allergens": [
+        "shellfish"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "buffalo-wings",
+      "category_id": "starters",
+      "name": "بال بوفالو",
+      "description": "بال مرغ با سس بوفالو",
+      "price": 155000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "بال مرغ",
+        "سس بوفالو"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "ketchup",
+      "category_id": "sauces",
+      "name": "سس کچاپ",
+      "description": "سس کچاپ کلاسیک",
+      "price": 15000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوجه",
+        "شکر",
+        "سرکه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "mayo",
+      "category_id": "sauces",
+      "name": "سس مایونز",
+      "description": "مایونز خانگی",
+      "price": 15000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "تخم‌مرغ",
+        "روغن",
+        "لیمو"
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "bbq-sauce",
+      "category_id": "sauces",
+      "name": "سس باربیکیو",
+      "description": "سس باربیکیو دودی",
+      "price": 20000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "گوجه",
+        "شکر",
+        "دود"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "ranch",
+      "category_id": "sauces",
+      "name": "سس رنچ",
+      "description": "سس رنچ خامه‌ای",
+      "price": 20000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "خامه",
+        "سبزی",
+        "سیر"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "honey-mustard-s",
+      "category_id": "sauces",
+      "name": "سس عسل خردل",
+      "description": "عسل با خردل دیژون",
+      "price": 20000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "عسل",
+        "خردل"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "hot-sauce",
+      "category_id": "sauces",
+      "name": "سس تند",
+      "description": "سس فلفل تند",
+      "price": 15000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "فلفل",
+        "سرکه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "garlic-aioli",
+      "category_id": "sauces",
+      "name": "سس سیر",
+      "description": "آیولی سیر",
+      "price": 25000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "سیر",
+        "تخم‌مرغ",
+        "روغن"
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "cheese-sauce",
+      "category_id": "sauces",
+      "name": "سس پنیر",
+      "description": "سس پنیر چدار",
+      "price": 25000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "چدار",
+        "شیر",
+        "کره"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "teriyaki",
+      "category_id": "sauces",
+      "name": "سس تریاکی",
+      "description": "سس تریاکی ژاپنی",
+      "price": 20000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "سویا",
+        "شکر",
+        "زنجبیل"
+      ],
+      "allergens": [
+        "soy"
+      ],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "sriracha",
+      "category_id": "sauces",
+      "name": "سیراچا",
+      "description": "سس تند تایلندی",
+      "price": 15000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "فلفل",
+        "سیر",
+        "سرکه"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "cola",
+      "category_id": "drinks",
+      "name": "نوشابه",
+      "description": "نوشابه کلاسیک",
+      "price": 35000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آب گازدار",
+        "شکر"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "diet-cola",
+      "category_id": "drinks",
+      "name": "نوشابه رژیمی",
+      "description": "نوشابه بدون قند",
+      "price": 35000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آب گازدار",
+        "شیرین‌کننده"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "sprite",
+      "category_id": "drinks",
+      "name": "اسپرایت",
+      "description": "نوشابه لیمویی",
+      "price": 35000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آب گازدار",
+        "لیمو"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "orange-soda",
+      "category_id": "drinks",
+      "name": "نوشابه پرتقالی",
+      "description": "نوشابه طعم پرتقال",
+      "price": 35000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آب گازدار",
+        "پرتقال"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "mineral-water",
+      "category_id": "drinks",
+      "name": "آب معدنی",
+      "description": "آب معدنی طبیعی",
+      "price": 25000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آب معدنی"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "sparkling-water",
+      "category_id": "drinks",
+      "name": "آب گازدار",
+      "description": "آب معدنی گازدار",
+      "price": 30000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "آب گازدار"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "fresh-oj",
+      "category_id": "drinks",
+      "name": "آب پرتقال تازه",
+      "description": "آب پرتقال طبیعی",
+      "price": 75000,
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "پرتقال"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/fresh-juice-smoothie-colorful-glass-phot-1.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "iced-tea-d",
+      "category_id": "drinks",
+      "name": "چای سرد",
+      "description": "چای سرد با لیمو",
+      "price": 55000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "چای",
+        "لیمو",
+        "یخ"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": "images/saffron-tea-persian-glass-cup-1.jpg"
+      },
+      "_image_verdict": "⚠️"
+    },
+    {
+      "id": "lemonade-d",
+      "category_id": "drinks",
+      "name": "لیموناد",
+      "description": "لیموناد تازه",
+      "price": 65000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "لیمو",
+        "شکر",
+        "آب"
+      ],
+      "allergens": [],
+      "images": {
+        "photo": null
+      },
+      "_image_verdict": "❌"
+    },
+    {
+      "id": "milkshake-bs",
+      "category_id": "drinks",
+      "name": "شیک",
+      "description": "شیک وانیلی یا شکلاتی",
+      "price": 95000,
+      "available": true,
+      "featured": false,
+      "ingredients": [
+        "شیر",
+        "بستنی"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "images": {
+        "photo": "images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg"
+      },
+      "_image_verdict": "⚠️"
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسیر سبز — رستوران ارگانیک</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-display: 'Sahel', 'Vazirmatn', sans-serif;
+  --font-body: 'Vazirmatn', system-ui, sans-serif;
+  --color-green: #1A3C2A;
+  --color-green-light: #2D5A40;
+  --color-green-dark: #0F2818;
+  --color-cream: #E8DCC0;
+  --color-cream-light: #F0E8D4;
+  --color-text: #F5F0E8;
+  --color-text-muted: rgba(245,240,232,0.7);
+  --shadow: 0 8px 24px rgba(0,0,0,0.3);
+  --radius: 50%;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: #0f2418;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  direction: rtl;
+  min-height: 100vh;
+}
+
+.poster {
+  max-width: 640px;
+  width: 100%;
+  background: var(--color-green);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(45,90,64,0.4) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(15,40,24,0.5) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.poster-header {
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.poster-chef {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.8;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.poster-title {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 900;
+  color: var(--color-cream);
+  letter-spacing: 0.05em;
+  font-family: var(--font-display);
+  text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.poster-sub {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-top: 0.375rem;
+}
+
+/* Category Nav */
+.category-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  position: relative;
+  z-index: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.category-nav::-webkit-scrollbar { display: none; }
+
+.category-tab {
+  flex-shrink: 0;
+  padding: 0.625rem 1.25rem;
+  border-radius: 2rem;
+  background: rgba(232,220,192,0.1);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+  backdrop-filter: blur(10px);
+}
+
+.category-tab:hover {
+  background: rgba(232,220,192,0.2);
+  color: var(--color-cream);
+}
+
+.category-tab.active {
+  background: var(--color-cream);
+  color: var(--color-green);
+  border-color: var(--color-cream);
+  box-shadow: 0 4px 12px rgba(232,220,192,0.3);
+}
+
+/* Product List */
+.product-list {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.product-row:hover {
+  transform: translateY(-4px);
+}
+
+.product-row:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.product-image {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid rgba(232,220,192,0.25);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 0 20px rgba(0,0,0,0.2);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.product-row:hover .product-image {
+  border-color: rgba(232,220,192,0.5);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 6px rgba(232,220,192,0.1);
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-row:hover .product-image img {
+  transform: scale(1.08);
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+}
+
+.product-badge {
+  display: inline-block;
+  background: var(--color-cream);
+  color: var(--color-green);
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.product-badge.unavailable {
+  background: #EF4444;
+  color: white;
+}
+
+.product-description {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(232,220,192,0.15);
+}
+
+.product-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-cream);
+  font-family: var(--font-display);
+}
+
+.product-price-currency {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-right: 0.25rem;
+}
+
+/* Footer */
+.poster-footer {
+  text-align: center;
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(232,220,192,0.15);
+}
+
+.footer-phone {
+  font-size: 1.125rem;
+  color: var(--color-cream);
+  font-weight: 600;
+}
+
+/* Back Link */
+.back-link {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 0.625rem 1.25rem;
+  border-radius: 2rem;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  z-index: 200;
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: rgba(0,0,0,0.95);
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.product-row {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.product-row:nth-child(1) { animation-delay: 0.1s; }
+.product-row:nth-child(2) { animation-delay: 0.2s; }
+.product-row:nth-child(3) { animation-delay: 0.3s; }
+.product-row:nth-child(4) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-row, .product-row:nth-child(even) {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+  }
+  .product-image {
+    width: 140px;
+    height: 140px;
+  }
+  .product-name { font-size: 1.375rem; }
+  .product-footer { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-link">← بازگشت</a>
+
+<div class="poster">
+  <header class="poster-header">
+    <div class="poster-chef">👨‍🍳</div>
+    <h1 class="poster-title">منوی ما</h1>
+    <p class="poster-sub">رستوران ارگانیک مسیر سبز · غذاهای سالم</p>
+  </header>
+
+  <nav class="category-nav" role="tablist">
+    <button class="category-tab active" data-category="pizza">پیتزا</button>
+    <button class="category-tab" data-category="burger">برگر</button>
+    <button class="category-tab" data-category="steak">استیک</button>
+    <button class="category-tab" data-category="pasta">پاستا</button>
+    <button class="category-tab" data-category="salad">سالاد</button>
+  </nav>
+
+  <div id="menu-content" class="product-list"></div>
+
+  <footer class="poster-footer">
+    <div class="footer-phone">📞 ۰۲۱-۱۲۳۴۵۶۷۸</div>
+  </footer>
+</div>
+
+<script>
+const menuData = {
+  pizza: {
+    products: [
+      { name: 'پیتزا گوشت', description: 'پیتزای گوشت با پنیر موزارلا، سس گوجه خانگی و ادویه‌های مخصوص', price: '۱۸۵٬۰۰۰', image: 'images/beef-pizza-overhead-photography-melted-c-1.jpg', available: true },
+      { name: 'پیتزا پپرونی', description: 'پیتزا با پپرونی تند و پنیر موزارلا', price: '۱۶۵٬۰۰۰', image: 'images/beef-pizza-overhead-photography-melted-c-2.jpg', available: true },
+      { name: 'پیتزا سبزیجات', description: 'پیتزا با قارچ، فلفل، ذرت و زیتون', price: '۱۴۵٬۰۰۰', image: 'images/beef-pizza-overhead-photography-melted-c-3.jpg', available: true },
+      { name: 'پیتزا مخصوص', description: 'پیتزا با مواد ویژه سرآشپز', price: '۲۰۵٬۰۰۰', image: 'images/beef-pizza-overhead-photography-melted-c-4.jpg', available: false }
+    ]
+  },
+  burger: {
+    products: [
+      { name: 'برگر مشکی', description: 'برگر با نان زغالی، گوشت Angus و سس مخصوص', price: '۱۶۵٬۰۰۰', image: 'images/black-burger-dark-bun-sesame-overhead-2.jpg', available: true },
+      { name: 'دبل برگر', description: 'دو لایه برگر با پنیر چدار و بیکن', price: '۱۹۵٬۰۰۰', image: 'images/black-burger-dark-bun-sesame-overhead-3.jpg', available: true },
+      { name: 'مرغ برگر', description: 'برگر مرغ گریل با کاهو و سس رنچ', price: '۱۳۵٬۰۰۰', image: 'images/black-burger-dark-bun-sesame-overhead-4.jpg', available: true }
+    ]
+  },
+  steak: {
+    products: [
+      { name: 'استیک مرغ', description: 'استیک مرغ گریل شده با سس قارچ و سبزیجات تازه', price: '۱۷۵٬۰۰۰', image: 'images/chicken-steak-grilled-plate-vegetables-1.jpg', available: true },
+      { name: 'استیک گوشت', description: 'استیک گوشت گوساله با سس فلفل', price: '۲۴۵٬۰۰۰', image: 'images/grilled-steak-fine-dining-dark-moody-foo-1.jpg', available: true },
+      { name: 'فیله مینیون', description: 'فیله گوساله با سس قارچ و سیب‌زمینی', price: '۲۸۵٬۰۰۰', image: 'images/grilled-steak-fine-dining-dark-moody-foo-2.jpg', available: false }
+    ]
+  },
+  pasta: {
+    products: [
+      { name: 'اسپاگتی بولونز', description: 'اسپاگتی با سس گوشت بولونز و پنیر پارمزان', price: '۱۴۵٬۰۰۰', image: 'images/spaghetti-bolognese-meat-sauce-overhead--1.jpg', available: true },
+      { name: 'فتوچینی آلفردو', description: 'فتوچینی با سس خامه‌ای و قارچ', price: '۱۵۵٬۰۰۰', image: 'images/spaghetti-bolognese-meat-sauce-overhead--2.jpg', available: true },
+      { name: 'پنه آرابیاتا', description: 'پنه با سس گوجه تند و سبزیجات', price: '۱۳۵٬۰۰۰', image: 'images/spaghetti-bolognese-meat-sauce-overhead--3.jpg', available: true }
+    ]
+  },
+  salad: {
+    products: [
+      { name: 'سالاد سزار', description: 'کاهو رومی، نان تست، پنیر پارمزان، سس سزار مخصوص', price: '۸۵٬۰۰۰', image: 'images/caesar-salad-overhead-photography-white--1.jpg', available: true },
+      { name: 'سالاد یونانی', description: 'گوجه، خیار، پنیر فتا، زیتون', price: '۷۵٬۰۰۰', image: 'images/caesar-salad-overhead-photography-white--2.jpg', available: true },
+      { name: 'سالاد کینوا', description: 'کینوا، آووکادو، گوجه گیلاسی', price: '۹۵٬۰۰۰', image: 'images/caesar-salad-overhead-photography-white--3.jpg', available: true }
+    ]
+  }
+};
+
+let currentCategory = 'pizza';
+
+function renderMenu(category) {
+  currentCategory = category;
+  const data = menuData[category];
+  
+  let html = '';
+  data.products.forEach((p, index) => {
+    html += `
+      <div class="product-row" onclick="showDetail('${p.name}','${p.description}','${p.price}')" style="animation-delay: ${index * 0.1}s">
+        <div class="product-image">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">${p.name}</h3>
+          ${p.available ? '<div class="product-badge">موجود</div>' : '<div class="product-badge unavailable">ناموجود</div>'}
+          <p class="product-description">${p.description}</p>
+          <div class="product-footer">
+            <div class="product-price">
+              ${p.price}
+              <span class="product-price-currency">تومان</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  
+  document.getElementById('menu-content').innerHTML = html;
+}
+
+function showDetail(name, description, price) {
+  alert(`${name}\n\n${description}\n\nقیمت: ${price} تومان`);
+}
+
+document.querySelectorAll('.category-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    renderMenu(this.dataset.category);
+  });
+});
+
+renderMenu('pizza');
+</script>
+
+</body>
+</html>
