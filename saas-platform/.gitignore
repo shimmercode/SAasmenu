@@ -1,0 +1,8 @@
+node_modules/
+public/build/
+storage/logs/
+storage/cache/
+.env
+*.log
+.DS_Store
+Thumbs.db
