@@ -2,12 +2,23 @@
   "id": "dark-luxury",
   "name": "Dark Luxury Editorial",
   "description": "Intimate, editorial fine-dining menu. Deep charcoal surfaces, serif display type, quiet prices, numbered dishes.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "active",
   "direction": "rtl",
   "previewImage": "assets/images/preview.jpg",
-  "suitableFor": ["steakhouse", "fine-dining", "premium-coffee", "contemporary-restaurant"],
-  "tags": ["dark", "editorial", "luxury", "serif", "minimal"],
+  "suitableFor": [
+    "steakhouse",
+    "fine-dining",
+    "premium-coffee",
+    "contemporary-restaurant"
+  ],
+  "tags": [
+    "dark",
+    "editorial",
+    "luxury",
+    "serif",
+    "minimal"
+  ],
   "supports": {
     "productImages": true,
     "productOptions": true,
@@ -20,13 +31,34 @@
     "js": "index.js"
   },
   "configSchema": {
-    "logoMode": { "type": "string", "enum": ["mark", "wordmark", "both", "hidden"] },
-    "showCover": { "type": "boolean" },
-    "showDescription": { "type": "boolean" },
-    "showFeatured": { "type": "boolean" },
-    "showProductImages": { "type": "boolean" },
-    "showPrices": { "type": "boolean" },
-    "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+    "logoMode": {
+      "type": "string",
+      "enum": [
+        "mark",
+        "wordmark",
+        "both",
+        "hidden"
+      ]
+    },
+    "showCover": {
+      "type": "boolean"
+    },
+    "showDescription": {
+      "type": "boolean"
+    },
+    "showFeatured": {
+      "type": "boolean"
+    },
+    "showProductImages": {
+      "type": "boolean"
+    },
+    "showPrices": {
+      "type": "boolean"
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
   },
   "defaultConfig": {
     "logoMode": "both",

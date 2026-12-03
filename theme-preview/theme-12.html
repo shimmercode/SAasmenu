@@ -3,86 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه</title>
+<title>آتلیه — منوی دیجیتال</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#F0EEEC;--cd:#fff;--tx:#2C2C2C;--tm:#999;--ac:#C41E2A;--ah:#A01822}
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#F0EEEC;--cd:#fff;--ac:#C41E2A;--text:#1A1A1A;--tm:#888;--hd:#1A1A1A}
+html{scroll-behavior:smooth}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;padding-bottom:20px}
 img{max-width:100%;display:block}
-.app{max-width:900px;margin:0 auto;padding:30px 20px 60px}
-.hdr{text-align:center;margin-bottom:24px}
-.hdr-l{font-size:28px;font-weight:900;margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
-.hnav{display:flex;justify-content:center;gap:24px;margin-bottom:30px;font-size:12px;color:var(--tm);flex-wrap:wrap}
-.hnav span{cursor:pointer}
-.hnav span.ac{color:var(--ac);font-weight:700}
-.cats{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
-.cp{padding:8px 20px;border-radius:999px;border:1.5px solid #ddd;background:var(--cd);font-family:inherit;font-size:12px;font-weight:700;color:var(--tm);cursor:pointer}
+
+/* Header */
+.hdr{background:var(--hd);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.hdr-logo{font-size:18px;font-weight:900;color:#fff;letter-spacing:1px}
+.hdr-nav{display:flex;gap:16px}
+.hdr-nav a{font-size:11px;color:rgba(255,255,255,.6);cursor:pointer;transition:color .2s}
+.hdr-nav a:hover,.hdr-nav a.ac{color:#fff}
+
+/* Banner */
+.banner{margin:16px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1a1a1a,#333);padding:24px 20px;text-align:center;position:relative}
+.banner h2{font-size:28px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:3px;margin-bottom:4px}
+.banner p{font-size:12px;color:rgba(255,255,255,.5)}
+
+/* Category Pills */
+.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:0 16px 16px;scrollbar-width:none}
+.cat-pills::-webkit-scrollbar{display:none}
+.cp{padding:8px 20px;border-radius:999px;border:1.5px solid #ddd;background:var(--cd);font-family:inherit;font-size:12px;font-weight:700;color:var(--tm);cursor:pointer;white-space:nowrap;transition:all .2s;flex:0 0 auto}
 .cp.ac{background:var(--ac);color:#fff;border-color:var(--ac)}
-.st{font-size:28px;font-weight:900;color:var(--ac);text-align:center;margin-bottom:24px;letter-spacing:2px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cd{background:var(--cd);border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;position:relative}
+
+/* Section Title */
+.sec-t{padding:8px 16px 12px;font-size:20px;font-weight:900;color:var(--ac);text-transform:uppercase;letter-spacing:1px}
+
+/* Product Grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 16px 16px}
+.cd{background:var(--cd);border-radius:16px;padding:16px;cursor:pointer;position:relative;transition:transform .2s,box-shadow .2s}
+.cd:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .cd:active{transform:scale(.97)}
 .ciw{width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 10px;background:#f0ebe4;position:relative}
 .ciw img{width:100%;height:100%;object-fit:cover}
-.ciw .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0ebe4;color:var(--ac);font-size:8px;font-weight:700;text-align:center;padding:4px}
-.cht{position:absolute;top:10px;left:10px;width:24px;height:24px;cursor:pointer;display:grid;place-items:center}
-.cht svg{width:16px;height:16px}
-.cht svg.lk{color:var(--ac);fill:var(--ac)}
-.cht svg:not(.lk){color:#ddd;fill:none}
-.cn{font-size:14px;font-weight:800;text-align:center;margin-bottom:2px}
-.ct{font-size:10px;color:var(--tm);text-align:center;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:4px}
+.ciw .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:8px;color:var(--tm);font-weight:700;text-align:center;padding:4px}
+.cn{font-size:12px;font-weight:800;text-align:center;margin-bottom:6px;line-height:1.4}
+.ct{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--tm);margin-bottom:6px}
 .ct svg{width:12px;height:12px}
-.cds{font-size:10px;color:var(--tm);text-align:center;margin-bottom:12px;height:30px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
+.cds{font-size:10px;color:var(--tm);text-align:center;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px;min-height:28px}
 .cbt{display:flex;justify-content:space-between;align-items:center}
-.cpr{font-size:14px;font-weight:800;color:var(--ac)}
-.cad{padding:6px 14px;border-radius:8px;background:var(--ac);color:#fff;border:none;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
-.cad:hover{background:var(--ah)}
-.detail{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
+.cpr{font-size:14px;font-weight:900;color:var(--text)}
+
+/* Category Section */
+.cat-section{padding:0 16px 16px;display:none}
+.cat-section.active{display:block}
+
+/* Detail Overlay */
+.detail{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
 .detail.open{transform:translateY(0)}
 .dh{height:220px;position:relative}
 .dh img{width:100%;height:100%;object-fit:cover}
 .dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0ebe4;color:var(--ac);font-size:11px;font-weight:700}
 .dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.dbk svg{width:20px;height:20px;color:var(--tx)}
-.dbo{padding:20px 16px 80px}
-.dt{font-size:22px;font-weight:800;margin-bottom:6px}
-.dd{font-size:13px;color:var(--tm);margin-bottom:14px;line-height:1.6}
-.dp{font-size:22px;font-weight:800;color:var(--ac);margin-bottom:18px}
-.ds{margin-bottom:16px}
-.ds h4{font-size:13px;font-weight:700;margin-bottom:8px}
-.ch{display:flex;flex-wrap:wrap;gap:6px}
+.dbk svg{width:20px;height:20px;color:var(--text)}
+.dbo{padding:20px 16px 100px}
+.dt{font-size:22px;font-weight:900;margin-bottom:6px}
+.dd{font-size:13px;color:var(--tm);line-height:1.8;margin-bottom:16px}
+.dp{font-size:24px;font-weight:900;color:var(--ac);margin-bottom:20px}
+.ds{margin-bottom:18px}
+.ds h4{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ds h4 svg{width:16px;height:16px;color:var(--ac)}
 .chi{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:var(--tm)}
-.chi.w{background:#FFF3E0;color:#E67E22}
-@media(max-width:768px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:8px}.app{padding:16px 10px 40px}.cd{padding:12px}.ciw{width:64px;height:64px}.cn{font-size:12px}}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.all{padding:6px 12px;border-radius:10px;background:#FFEBEE;color:#C62828;font-size:11px;font-weight:600}
+.unavail{padding:8px 16px;background:#FFEBEE;color:#C62828;border-radius:10px;font-size:12px;font-weight:700;text-align:center;margin-top:12px}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);display:none;place-items:center;cursor:zoom-out}
+.lightbox.open{display:grid}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px}
+
+/* Info Panel */
+.info-bar{padding:12px 16px;text-align:center;font-size:11px;color:var(--tm);border-top:1px solid #e0e0e0}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.cd{animation:scaleIn .3s ease both}
+.banner h2{animation:fadeUp .6s ease both}
+
+/* Responsive */
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){.grid{grid-template-columns:repeat(2,1fr)}.hdr-nav{display:none}.banner h2{font-size:22px}}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="hdr"><div class="hdr-l">آتلیه</div></div>
-  <div class="hnav"><span>خانه</span><span>خدمات</span><span>کمپین‌ها</span><span class="ac">منو</span><span>رزرو</span><span>ورود</span></div>
-  <div class="cats" id="cats"></div>
-  <div class="st" id="st">صبحانه</div>
-  <div class="grid" id="grid"></div>
-  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
+<div class="hdr">
+  <div class="hdr-logo">آتلـیـه</div>
+  <div class="hdr-nav">
+    <a class="ac" onclick="scrollTo({top:0,behavior:'smooth'})">خانه</a>
+    <a onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})">دسته‌بندی</a>
+    <a onclick="showInfo()">اطلاعات</a>
+  </div>
 </div>
+
+<div class="banner">
+  <h2>منو</h2>
+  <p>آتلیه — منوی دیجیتال</p>
+</div>
+
+<div class="cat-pills" id="cats"></div>
+
+<div id="all-section">
+  <div class="sec-t" id="sec-title">همه</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="cat-sections"></div>
+
+<div class="info-bar">آتلیه — منوی دیجیتال ◆ برای جزئیات روی هر محصول کلیک کنید</div>
+
+<div class="detail" id="dtl">
+  <div class="dh"><img id="di" src="" onclick="openLightbox()"><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="dbo" id="db"></div>
+</div>
+<div class="lightbox" id="lb" onclick="closeLightbox()"><img id="lb-img" src=""></div>
+
 <script src="data/products.js"></script>
 <script>
 const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-const CT=[{id:'breakfast',n:'صبحانه'},{id:'hot-coffee',n:'قهوه گرم'},{id:'iced-coffee',n:'قهوه سرد'},{id:'tea',n:'چای'},{id:'smoothies',n:'اسموتی'},{id:'desserts',n:'دسر'}];
-let cc='breakfast',lk=new Set();
-function rc(){document.getElementById('cats').innerHTML=CT.map(c=>`<button class="cp${c.id===cc?' ac':''}" onclick="sc('${c.id}')">${c.n}</button>`).join('');document.getElementById('st').textContent=CT.find(c=>c.id===cc)?.n||'';}
-function sc(c){cc=c;rc();rg();}
-function rg(){const it=PRODUCTS.filter(p=>p.category_id===cc&&p.available).slice(0,12);const ts=['۵','۱۰','۱۵','۲۰','۲۵','۳۰','۳۵'];
-document.getElementById('grid').innerHTML=it.map((p,i)=>`<div class="cd" onclick="od('${p.id}')"><div class="ciw">${p.photo?`<img src="${p.photo}" loading="lazy">`:`<div class="mi">عکس در انتظار تأمین</div>`}</div><div class="cht" onclick="event.stopPropagation();tl('${p.id}',this)"><svg class="${lk.has(p.id)?'lk':''}" viewBox="0 0 24 24" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="cn">${p.name}</div><div class="ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${ts[i%ts.length]} دقیقه</div><div class="cds">${p.description}</div><div class="cbt"><div class="cpr">${fpr(p.price)}</div><button class="cad" onclick="event.stopPropagation()">افزودن +</button></div></div>`).join('');}
-function tl(pid,el){if(lk.has(pid)){lk.delete(pid);el.querySelector('svg').classList.remove('lk');el.querySelector('svg').setAttribute('fill','none');}else{lk.add(pid);el.querySelector('svg').classList.add('lk');el.querySelector('svg').setAttribute('fill','currentColor');}}
-function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
-document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">ندارد</span>'}</div></div>`;
-document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
+const CATS=[
+  {id:'all',n:'همه'},
+  {id:'hot-coffee',n:'قهوه گرم'},
+  {id:'iced-coffee',n:'قهوه سرد'},
+  {id:'tea',n:'چای'},
+  {id:'smoothies',n:'اسموتی'},
+  {id:'breakfast',n:'صبحانه'},
+  {id:'desserts',n:'دسر'}
+];
+let cur='all';
+
+function fpr(p){if(typeof p!=='number'||isNaN(p))return'—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان'}
+
+function rc(){
+  document.getElementById('cats').innerHTML=CATS.map(c=>{
+    const act=cur===c.id?'ac':'';
+    return `<div class="cp ${act}" onclick="sc('${c.id}')">${c.n}</div>`;
+  }).join('');
+}
+
+function rg(){
+  let items=PRODUCTS;
+  if(cur!=='all')items=items.filter(p=>p.category_id===cur);
+  const catName=CATS.find(c=>c.id===cur)?.n||'همه';
+  document.getElementById('sec-title').textContent=catName;
+  const ts=['۱۵','۲۰','۲۵','۳۰'];
+  document.getElementById('grid').innerHTML=items.map((p,i)=>`<div class="cd" style="animation-delay:${i*0.04}s" onclick="od('${p.id}')">
+    <div class="ciw">${p.photo?`<img src="${p.photo}" loading="lazy">`:'<div class="mi">عکس در انتظار<br>تأمین</div>'}</div>
+    <div class="cn">${p.name}</div>
+    <div class="ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${ts[i%ts.length]} دقیقه</div>
+    <div class="cds">${p.description||''}</div>
+    <div class="cbt"><div class="cpr">${fpr(p.price)}</div></div>
+  </div>`).join('');
+}
+
+function sc(id){cur=id;rc();rg()}
+
+function od(pid){
+  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
+  const i=document.getElementById('di'),m=document.getElementById('dm');
+  if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}
+  else{i.style.display='none';m.style.display='flex';}
+  document.getElementById('db').innerHTML=`
+    <h2 class="dt">${p.name}</h2><p class="dd">${p.description||''}</p>
+    <div class="dp">${fpr(p.price)}</div>
+    ${!p.available?'<div class="unavail">در حال حاضر در دسترس نیست</div>':''}
+    <div class="ds"><h4><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ترکیبات</h4>
+    <div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">—</span>'}</div></div>
+    <div class="ds"><h4><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>آلرژن‌ها</h4>
+    <div class="ch">${(p.allergens||[]).map(a=>'<span class="all">'+(AF[a]||a)+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">ندارد</span>'}</div></div>`;
+  document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';
+}
 function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
-function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
+function openLightbox(){const s=document.getElementById('di').src;if(s){document.getElementById('lb-img').src=s;document.getElementById('lb').classList.add('open');}}
+function closeLightbox(){document.getElementById('lb').classList.remove('open');}
+function showInfo(){alert('آتلیه\nمنوی دیجیتال\n\nبرای مشاهده جزئیات هر محصول روی آن کلیک کنید.\nبرای بزرگ‌نمایی تصویر، در صفحه جزئیات روی عکس بزنید.')}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();cd();}});
 rc();rg();
 </script>
 </body>

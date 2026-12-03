@@ -1,21 +1,24 @@
-// Warm Craft — responsive composition.
+// Warm Craft V2 — responsive composition.
 
 @media (min-width: 768px) {
-  .theme-warm-craft .wc-intro {
+  .theme-warm-craft .wc-hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--dm-space-10);
     align-items: center;
   }
 
-  .theme-warm-craft .wc-intro__cover {
+  .theme-warm-craft .wc-hero__image {
+    max-block-size: 32rem;
+  }
+
+  .theme-warm-craft .wc-hero__title {
     margin-block-start: 0;
   }
 
-  .theme-warm-craft .wc-featured__item {
-    grid-template-columns: 1fr 1.1fr;
-    align-items: center;
-    gap: var(--dm-space-8);
+  .theme-warm-craft .wc-hero__stamp {
+    inset-inline-end: auto;
+    inset-inline-start: 44%;
   }
 
   .theme-warm-craft .wc-products {
@@ -49,7 +52,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .theme-warm-craft .wc-categories {
-    padding-block-start: var(--dm-space-8);
+  .theme-warm-craft .wc-product--wide {
+    grid-column: span 2;
   }
 }

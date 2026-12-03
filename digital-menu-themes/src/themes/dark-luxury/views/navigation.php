@@ -1,6 +1,6 @@
 <?php
 /**
- * Dark Luxury — sticky category navigation. Context: $menu.
+ * Dark Luxury V2 — quiet centered text navigation with numerals. Context: $menu.
  */
 $visibleCategories = array();
 foreach ($menu['categories'] as $category) {
@@ -20,7 +20,7 @@ if (empty($visibleCategories)) {
               class="dl-nav__link<?php echo $index === 0 ? ' is-active' : ''; ?>"
               data-category-link="<?php echo attr($category['id']); ?>"
               aria-current="<?php echo $index === 0 ? 'true' : 'false'; ?>">
-        <?php echo e($category['name']); ?>
+        <span class="dl-nav__num" aria-hidden="true"><?php echo e(to_persian_digits(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT))); ?></span><?php echo e($category['name']); ?>
       </button>
     </li>
     <?php endforeach; ?>

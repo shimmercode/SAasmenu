@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contemporary Minimal V2 — مطالعه ترکیب B (پوستر تایپوگرافیک)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fbfaf7; color: #141412; font-family: "Vazirmatn", system-ui, sans-serif; }
+  .poster { padding: 5rem 5vw 3rem; border-block-end: 3px solid #141412; }
+  .poster__kicker { font-size: 0.75rem; font-weight: 700; color: #1d4a38; }
+  .poster__title { font-size: clamp(3.5rem, 14vw, 8rem); font-weight: 700; line-height: 1.05; margin-block-start: 1rem; }
+  .poster__title em { font-style: normal; color: #1d4a38; }
+  .poster__meta { display: flex; gap: 2rem; margin-block-start: 2rem; color: #6f6c63; font-size: 0.875rem; flex-wrap: wrap; }
+  .strip { display: flex; gap: 0.75rem; overflow-x: auto; padding: 1.5rem 5vw; scroll-snap-type: x mandatory; }
+  .strip img { flex: 0 0 min(70vw, 340px); aspect-ratio: 4/3; object-fit: cover; scroll-snap-align: start; }
+  .cats { padding: 2rem 5vw 4rem; }
+  .cat { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.5rem; align-items: baseline; padding-block: 2rem; border-block-start: 1px solid rgb(20 20 18 / 0.12); }
+  .cat__num { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; color: #1d4a38; line-height: 1; }
+  .cat__title { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 700; }
+  .cat__items { grid-column: 2; display: flex; flex-direction: column; }
+  .item { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.9rem; border-block-start: 1px solid rgb(20 20 18 / 0.08); }
+  .item__name { font-weight: 700; }
+  .item__leader { flex: 1; border-block-end: 1px solid rgb(20 20 18 / 0.15); }
+  .item__price { font-weight: 700; white-space: nowrap; }
+  .note { padding: 1rem 5vw 3rem; color: #a3a097; font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+  <section class="poster">
+    <p class="poster__kicker">منوی دیجیتال — تهران</p>
+    <h1 class="poster__title">کافه <em>نور</em></h1>
+    <div class="poster__meta"><span>خیابان ولیعصر</span><span>هر روز ۸ تا ۲۳</span><span>قهوه تخصصی</span></div>
+  </section>
+  <section class="strip" aria-label="تصاویر">
+    <img src="/prototypes/shared/assets/latte.jpg" alt="">
+    <img src="/prototypes/shared/assets/avocado-toast.jpg" alt="">
+    <img src="/prototypes/shared/assets/croissant.jpg" alt="">
+    <img src="/prototypes/shared/assets/chocolate.jpg" alt="">
+  </section>
+  <section class="cats">
+    <article class="cat">
+      <span class="cat__num">۰۱</span><h2 class="cat__title">صبحانه و برانچ</h2>
+      <div class="cat__items">
+        <div class="item"><span class="item__name">تست آووکادو با تخم‌مرغ</span><span class="item__leader"></span><span class="item__price">۱۸۵٬۰۰۰ تومان</span></div>
+        <div class="item"><span class="item__name">کرواسان کره‌ای</span><span class="item__leader"></span><span class="item__price">۹۵٬۰۰۰ تومان</span></div>
+      </div>
+    </article>
+    <article class="cat">
+      <span class="cat__num">۰۲</span><h2 class="cat__title">قهوه و نوشیدنی</h2>
+      <div class="cat__items">
+        <div class="item"><span class="item__name">لته کلاسیک</span><span class="item__leader"></span><span class="item__price">۸۵٬۰۰۰ تومان</span></div>
+        <div class="item"><span class="item__name">کاپوچینو</span><span class="item__leader"></span><span class="item__price">۸۰٬۰۰۰ تومان</span></div>
+      </div>
+    </article>
+  </section>
+  <p class="note">مطالعه ترکیب B — هیرو پوستر تایپوگرافیک (بدون تصویر بالای خط تا)، نوار تصویری افقی. بدون جاوااسکریپت.</p>
+</body>
+</html>

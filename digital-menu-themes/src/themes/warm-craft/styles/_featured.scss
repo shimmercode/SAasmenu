@@ -1,9 +1,9 @@
-// Warm Craft — featured (tactile groupings, arch imagery).
+// Warm Craft V2 — featured polaroid frames with stamp badges.
 
 .theme-warm-craft .wc-featured {
   max-width: var(--theme-content-max);
   margin-inline: auto;
-  padding: var(--dm-space-8) var(--dm-inline-padding) var(--dm-space-4);
+  padding: var(--dm-space-8) 5vw var(--dm-space-4);
 }
 
 .theme-warm-craft .wc-featured__heading {
@@ -25,18 +25,21 @@
 }
 
 .theme-warm-craft .wc-featured__item {
-  display: grid;
-  gap: var(--dm-space-5);
-  padding: var(--dm-space-6);
+  position: relative;
+  background: var(--theme-bg-raised);
   border: 1px solid var(--theme-line);
   border-radius: var(--theme-radius-card);
-  background: var(--theme-bg-raised);
   box-shadow: var(--theme-shadow-card);
-  margin-block-end: var(--dm-space-6);
+  padding: var(--dm-space-4) var(--dm-space-4) var(--dm-space-6);
+  margin-block-end: var(--dm-space-8);
+  transform: rotate(-1deg);
+}
+
+.theme-warm-craft .wc-featured__item:nth-child(even) {
+  transform: rotate(1deg);
 }
 
 .theme-warm-craft .wc-featured__media {
-  border-radius: 999px 999px var(--theme-radius-image) var(--theme-radius-image);
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--theme-surface);
@@ -46,26 +49,24 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  transition: transform var(--dm-motion-slow) var(--dm-ease-standard);
 }
 
-.theme-warm-craft .wc-featured__item:hover .wc-featured__media img {
-  transform: scale(1.03);
-}
-
-.theme-warm-craft .wc-featured__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--dm-space-3);
-}
-
-.theme-warm-craft .wc-featured__kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dm-space-2);
-  color: var(--theme-accent);
-  font-size: var(--dm-text-micro);
+.theme-warm-craft .wc-featured__stamp {
+  position: absolute;
+  inset-block-start: var(--dm-space-2);
+  inset-inline-end: var(--dm-space-2);
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 50%;
+  background: var(--theme-accent);
+  color: #fffaf0;
+  font-size: 0.6875rem;
   font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  transform: rotate(-8deg);
 }
 
 .theme-warm-craft .wc-featured__name {
@@ -73,20 +74,20 @@
   font-size: var(--dm-text-h3);
   font-weight: 700;
   color: var(--theme-text);
+  margin-block-start: var(--dm-space-4);
 }
 
 .theme-warm-craft .wc-featured__description {
   color: var(--theme-muted);
   line-height: var(--dm-leading-relaxed);
-  max-inline-size: 56ch;
+  margin-block-start: var(--dm-space-2);
 }
 
 .theme-warm-craft .wc-featured__footer {
   display: flex;
   align-items: center;
   gap: var(--dm-space-3);
-  margin-block-start: auto;
-  padding-block-start: var(--dm-space-3);
+  margin-block-start: var(--dm-space-4);
 }
 
 .theme-warm-craft .wc-featured__price {

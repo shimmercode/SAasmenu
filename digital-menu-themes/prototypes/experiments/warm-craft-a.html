@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm Craft V2 — مطالعه ترکیب A (کلاژ لایه‌دار)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f6efe3; color: #33261a; font-family: "Vazirmatn", system-ui, sans-serif; }
+  .hero { position: relative; padding: 4rem 5vw 3rem; }
+  .hero__image { border-radius: 999px 999px 1rem 1rem; overflow: hidden; aspect-ratio: 4/5; max-height: 30rem; }
+  .hero__image img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__title { font-family: "Noto Naskh Arabic", serif; font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.25; margin-block-start: -3rem; position: relative; z-index: 2; padding-inline-start: 1rem; }
+  .stamp { position: absolute; inset-block-start: 3rem; inset-inline-end: 6vw; width: 5.5rem; height: 5.5rem; border-radius: 50%; border: 2px dashed #a84a24; color: #a84a24; display: grid; place-items: center; text-align: center; font-size: 0.75rem; font-weight: 700; transform: rotate(12deg); background: rgb(246 239 227 / 0.9); }
+  .hero__desc { color: #7d6f5c; line-height: 1.9; margin-block-start: 1rem; max-width: 46ch; }
+  .scallop { display: block; width: 100%; height: 1.25rem; margin-block: 2.5rem 0; }
+  .cat { padding: 2rem 5vw 1rem; }
+  .cat__heading { text-align: center; margin-block-end: 2rem; }
+  .cat__badge { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: rgb(168 74 36 / 0.12); color: #a84a24; font-family: "Noto Naskh Arabic", serif; font-weight: 700; margin-block-end: 0.75rem; }
+  .cat__title { font-family: "Noto Naskh Arabic", serif; font-size: clamp(1.75rem, 5vw, 2.5rem); }
+  .grid { display: grid; gap: 1.25rem; }
+  .card { position: relative; background: #fffaf0; border: 1px solid rgb(51 38 26 / 0.14); border-radius: 1rem; padding: 1rem; box-shadow: 0 10px 28px rgb(51 38 26 / 0.1); }
+  .card__image { border-radius: 999px 999px 0.75rem 0.75rem; overflow: hidden; aspect-ratio: 4/3; }
+  .card__image img { width: 100%; height: 100%; object-fit: cover; }
+  .card__price { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.5rem; width: 4rem; height: 4rem; border-radius: 50%; background: #a84a24; color: #fffaf0; display: grid; place-items: center; text-align: center; font-size: 0.6875rem; font-weight: 700; transform: rotate(-8deg); line-height: 1.4; }
+  .card__name { font-family: "Noto Naskh Arabic", serif; font-size: 1.125rem; margin-block-start: 0.75rem; }
+  .card__desc { color: #7d6f5c; font-size: 0.875rem; line-height: 1.8; margin-block-start: 0.25rem; }
+  .card--wide { grid-column: 1 / -1; }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } .card--wide { grid-column: span 2; } }
+  .note { padding: 1rem 5vw 3rem; color: #a8977f; font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <figure class="hero__image"><img src="/prototypes/shared/assets/croissant.jpg" alt="کرواسان"></figure>
+    <div class="stamp">پخت تازه<br>هر روز</div>
+    <h1 class="hero__title">کافه نور</h1>
+    <p class="hero__desc">کافه‌ای دنج در قلب تهران با قهوه تخصصی، برانچ تازه و شیرینی‌های دست‌ساز.</p>
+  </section>
+  <svg class="scallop" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q 25 0 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 T 450 20 T 500 20 T 550 20 T 600 20 T 650 20 T 700 20 T 750 20 T 800 20 T 850 20 T 900 20 T 950 20 T 1000 20 T 1050 20 T 1100 20 T 1150 20 T 1200 20" fill="none" stroke="#a84a24" stroke-width="2"/></svg>
+  <section class="cat">
+    <div class="cat__heading"><span class="cat__badge">۰۱</span><h2 class="cat__title">صبحانه و برانچ</h2></div>
+    <div class="grid">
+      <article class="card card--wide"><figure class="card__image"><img src="/prototypes/shared/assets/avocado-toast.jpg" alt=""></figure><span class="card__price">۱۸۵ هزار<br>تومان</span><h3 class="card__name">تست آووکادو با تخم‌مرغ</h3><p class="card__desc">نان تست خمیرترش، آووکادوی تازه، تخم‌مرغ عسلی و دانه‌های کنجد</p></article>
+      <article class="card"><figure class="card__image"><img src="/prototypes/shared/assets/croissant-layers.jpg" alt=""></figure><span class="card__price">۱۱۵ هزار<br>تومان</span><h3 class="card__name">کرواسان بادامی</h3><p class="card__desc">کرواسان با کرم بادام و پرک بادام بوداده</p></article>
+      <article class="card"><figure class="card__image"><img src="/prototypes/shared/assets/avocado-plate.jpg" alt=""></figure><span class="card__price">۱۶۵ هزار<br>تومان</span><h3 class="card__name">سالاد کینوا و آووکادو</h3><p class="card__desc">کینوا، آووکادو، گوجه گیلاسی و سس لیمو ترش</p></article>
+    </div>
+  </section>
+  <p class="note">مطالعه ترکیب A — کلاژ لایه‌دار + جداکننده صدفی + گرید با دهانه متغیر + مهر قیمت روی تصویر. بدون جاوااسکریپت.</p>
+</body>
+</html>

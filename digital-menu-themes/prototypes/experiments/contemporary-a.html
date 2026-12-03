@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contemporary Minimal V2 — مطالعه ترکیب A (گرید سوئیسی)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fbfaf7; color: #141412; font-family: "Vazirmatn", system-ui, sans-serif; }
+  .hero { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; padding: 4rem 5vw 2rem; align-items: start; }
+  .hero__text { grid-column: 1 / -1; }
+  .hero__kicker { font-size: 0.75rem; font-weight: 700; color: #1d4a38; }
+  .hero__title { font-size: clamp(2.75rem, 9vw, 5rem); font-weight: 700; line-height: 1.15; margin-block-start: 0.75rem; }
+  .hero__desc { color: #6f6c63; line-height: 1.9; margin-block-start: 1rem; max-width: 44ch; }
+  .hero__image { grid-column: 1 / -1; }
+  .hero__image img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .layout { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: 2rem 5vw 4rem; }
+  .index { display: flex; flex-direction: column; }
+  .index__item { display: flex; align-items: baseline; gap: 1rem; padding-block: 1rem; border-block-start: 1px solid rgb(20 20 18 / 0.12); font-size: 1.0625rem; font-weight: 700; }
+  .index__num { color: #1d4a38; font-weight: 700; }
+  .index__item.is-active { color: #1d4a38; }
+  .cat__title { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 700; line-height: 1.2; }
+  .cat__rule { height: 3px; background: #141412; margin-block: 1rem 1.5rem; }
+  .cat__image img { width: 100%; aspect-ratio: 16/7; object-fit: cover; margin-block-end: 1.5rem; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1.5rem; align-items: baseline; padding-block: 1.1rem; border-block-start: 1px solid rgb(20 20 18 / 0.12); }
+  .row__name { font-weight: 700; font-size: 1.0625rem; }
+  .row__desc { grid-column: 1; color: #6f6c63; font-size: 0.875rem; line-height: 1.8; }
+  .row__price { font-weight: 700; font-size: 1.0625rem; white-space: nowrap; }
+  @media (min-width: 900px) {
+    .hero__text { grid-column: 1 / 9; }
+    .hero__image { grid-column: 8 / 13; margin-block-start: 6rem; }
+    .layout { grid-template-columns: 220px 1fr; }
+    .index { position: sticky; top: 2rem; align-self: start; }
+  }
+  .note { padding: 1rem 5vw 3rem; color: #a3a097; font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero__text">
+      <p class="hero__kicker">منوی دیجیتال</p>
+      <h1 class="hero__title">کافه نور</h1>
+      <p class="hero__desc">کافه‌ای دنج در قلب تهران با قهوه تخصصی، برانچ تازه و شیرینی‌های دست‌ساز.</p>
+    </div>
+    <figure class="hero__image"><img src="/prototypes/shared/assets/latte.jpg" alt="لته"></figure>
+  </section>
+  <div class="layout">
+    <nav class="index" aria-label="دسته‌بندی‌ها">
+      <span class="index__item"><span class="index__num">۰۱</span>صبحانه و برانچ</span>
+      <span class="index__item is-active"><span class="index__num">۰۲</span>قهوه و نوشیدنی</span>
+      <span class="index__item"><span class="index__num">۰۳</span>غذای اصلی و دسر</span>
+    </nav>
+    <section>
+      <h2 class="cat__title">قهوه و نوشیدنی</h2>
+      <div class="cat__rule"></div>
+      <figure class="cat__image"><img src="/prototypes/shared/assets/latte-top.jpg" alt=""></figure>
+      <article class="row"><h3 class="row__name">لته کلاسیک</h3><span class="row__price">۸۵٬۰۰۰ تومان</span><p class="row__desc">اسپرسوی دو شات با شیر بخار‌دیده و طرح لته‌آرت</p></article>
+      <article class="row"><h3 class="row__name">کاپوچینو</h3><span class="row__price">۸۰٬۰۰۰ تومان</span></article>
+      <article class="row"><h3 class="row__name">اسموتی توت‌فرنگی</h3><span class="row__price">۱۱۰٬۰۰۰ تومان</span><p class="row__desc">توت‌فرنگی تازه، موز و ماست یونانی</p></article>
+    </section>
+  </div>
+  <p class="note">مطالعه ترکیب A — گرید ۱۲ ستونه نامتقارن + ناوبری فهرست عمودی شماره‌دار. بدون جاوااسکریپت.</p>
+</body>
+</html>

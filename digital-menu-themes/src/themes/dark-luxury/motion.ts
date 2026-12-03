@@ -2,8 +2,8 @@ import gsap from "gsap";
 import { prefersReducedMotion } from "../../core/accessibility/reduced-motion.js";
 
 /**
- * Dark Luxury motion: one orchestrated GSAP intro (brand line, title, cover
- * clip-reveal), then IntersectionObserver reveals for categories.
+ * Dark Luxury V2 motion: GSAP hero entrance (rule draw, title rise, image
+ * settle) + IntersectionObserver clip reveals on category bands.
  * No loops, no ScrollTrigger, no layout-property animation.
  */
 export function initDarkLuxuryMotion(): void {
@@ -16,28 +16,19 @@ export function initDarkLuxuryMotion(): void {
     return;
   }
 
-  const title = root.querySelector(".dl-intro__title");
-  const rule = root.querySelector(".dl-intro__rule");
-  const cover = root.querySelector(".dl-intro__cover");
-  const meta = root.querySelector(".dl-intro__meta");
+  const title = root.querySelector(".dl-hero__title");
+  const rule = root.querySelector(".dl-hero__rule");
+  const heroImg = root.querySelector(".dl-hero__image img");
+  const meta = root.querySelector(".dl-hero__meta");
 
   const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-  if (rule) timeline.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.7 }, 0.1);
-  if (title) timeline.fromTo(title, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8 }, 0.25);
-  if (cover) {
-    timeline.fromTo(
-      cover,
-      { clipPath: "inset(0 0 100% 0)" },
-      { clipPath: "inset(0 0 0% 0)", duration: 1.0, ease: "power4.out" },
-      0.35
-    );
-    const coverImg = cover.querySelector("img");
-    if (coverImg) timeline.fromTo(coverImg, { scale: 1.12 }, { scale: 1, duration: 1.2, ease: "power3.out" }, 0.35);
-  }
-  if (meta) timeline.fromTo(meta, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }, 0.7);
+  if (heroImg) timeline.fromTo(heroImg, { scale: 1.12 }, { scale: 1, duration: 1.4, ease: "power3.out" }, 0);
+  if (rule) timeline.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.7 }, 0.2);
+  if (title) timeline.fromTo(title, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9 }, 0.35);
+  if (meta) timeline.fromTo(meta, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 0.8);
   timeline.add(() => root.classList.add("is-intro-done"));
 
-  // Category reveals (unobserve after reveal; never animate every product).
+  // Band clip reveals + dish reveals (unobserve after reveal).
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {

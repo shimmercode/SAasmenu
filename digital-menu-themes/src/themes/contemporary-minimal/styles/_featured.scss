@@ -1,32 +1,34 @@
-// Contemporary Minimal — featured (asymmetric editorial blocks).
+// Contemporary Minimal V2 — featured as grid-aligned editorial blocks.
 
 .theme-contemporary-minimal .cm-featured {
   max-width: var(--theme-content-max);
   margin-inline: auto;
-  padding: var(--dm-space-8) var(--dm-inline-padding) var(--dm-space-4);
+  padding: var(--dm-space-8) 5vw var(--dm-space-4);
 }
 
 .theme-contemporary-minimal .cm-featured__heading-title {
-  font-size: var(--dm-text-h2);
+  font-size: clamp(2rem, 6vw, 3.25rem);
   font-weight: 700;
   color: var(--theme-text);
+  line-height: 1.2;
 }
 
-.theme-contemporary-minimal .cm-featured__heading-note {
-  margin-block-start: var(--dm-space-2);
-  color: var(--theme-muted);
-  font-size: var(--dm-text-small);
+.theme-contemporary-minimal .cm-featured__rule {
+  block-size: 3px;
+  background: var(--theme-text);
+  margin-block: var(--dm-space-4) var(--dm-space-8);
 }
 
 .theme-contemporary-minimal .cm-featured__item {
   display: grid;
-  gap: var(--dm-space-5);
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--dm-space-4);
   padding-block: var(--dm-space-8);
   border-block-start: 1px solid var(--theme-line);
 }
 
 .theme-contemporary-minimal .cm-featured__media {
-  border-radius: var(--theme-radius-image);
+  grid-column: 1 / -1;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   background: var(--theme-surface);
@@ -36,14 +38,19 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  transition: transform var(--dm-motion-slow) var(--dm-ease-standard);
+  filter: grayscale(0.35);
+  transition:
+    transform var(--dm-motion-slow) var(--dm-ease-standard),
+    filter var(--dm-motion-slow) var(--dm-ease-standard);
 }
 
 .theme-contemporary-minimal .cm-featured__item:hover .cm-featured__media img {
   transform: scale(1.03);
+  filter: grayscale(0);
 }
 
 .theme-contemporary-minimal .cm-featured__body {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   gap: var(--dm-space-3);

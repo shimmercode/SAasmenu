@@ -1,14 +1,21 @@
-// Warm Craft — tactile product groupings (organic frames, warm labels).
+// Warm Craft V2 — varied-span grid with price stamps overlapping imagery.
 
 .theme-warm-craft .wc-categories {
   max-width: var(--theme-content-max);
   margin-inline: auto;
-  padding: var(--dm-space-4) var(--dm-inline-padding) var(--dm-space-16);
+  padding: var(--dm-space-4) 5vw var(--dm-space-16);
+}
+
+.theme-warm-craft .wc-scallop {
+  display: block;
+  inline-size: 100%;
+  block-size: 1.25rem;
+  margin-block: var(--dm-space-10) 0;
 }
 
 .theme-warm-craft .wc-category {
-  padding-block-start: var(--dm-space-12);
-  scroll-margin-block-start: 7.5rem;
+  scroll-margin-block-start: 4rem;
+  padding-block-start: var(--dm-space-8);
 }
 
 .theme-warm-craft .wc-category__heading {
@@ -19,8 +26,8 @@
 .theme-warm-craft .wc-category__index {
   display: inline-grid;
   place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  inline-size: 3rem;
+  block-size: 3rem;
   margin-block-end: var(--dm-space-3);
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
   background: var(--theme-accent-soft);
@@ -50,9 +57,10 @@
 }
 
 .theme-warm-craft .wc-product {
+  position: relative;
   display: grid;
   gap: var(--dm-space-4);
-  padding: var(--dm-space-5);
+  padding: var(--dm-space-4);
   border: 1px solid var(--theme-line);
   border-radius: var(--theme-radius-card);
   background: var(--theme-bg-raised);
@@ -70,6 +78,24 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+}
+
+.theme-warm-craft .wc-product__stamp {
+  position: absolute;
+  inset-block-start: var(--dm-space-2);
+  inset-inline-end: var(--dm-space-2);
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 50%;
+  background: var(--theme-accent);
+  color: #fffaf0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  transform: rotate(-8deg);
 }
 
 .theme-warm-craft .wc-product__body {
@@ -133,7 +159,7 @@
 .theme-warm-craft .wc-product__open {
   min-block-size: var(--dm-touch-target);
   padding-inline: var(--dm-space-4);
-  border: 1px solid var(--theme-line-strong);
+  border: 1px dashed var(--theme-line-strong);
   border-radius: var(--theme-radius-button);
   background: var(--theme-bg-raised);
   color: var(--theme-text);
@@ -161,7 +187,7 @@
 }
 
 .theme-warm-craft .wc-product__add:hover {
-  background: #9c4622;
+  background: #8f3d1d;
 }
 
 .theme-warm-craft .wc-product--unavailable {

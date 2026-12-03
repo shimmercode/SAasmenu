@@ -1,6 +1,6 @@
 <?php
 /**
- * Contemporary Minimal — menu page (full HTML document).
+ * Contemporary Minimal V2 — menu page (full HTML document).
  * Context: $menu, $theme, $config, $assets, $themeDir.
  */
 $restaurant = $menu['restaurant'];
@@ -8,7 +8,7 @@ $settings = $menu['settings'];
 $direction = $restaurant['direction'];
 $lang = str_replace('_', '-', $restaurant['locale']);
 $showFeatured = !empty($config['showFeatured']) && !empty($menu['featuredProducts']);
-$accentColor = isset($config['accentColor']) ? (string) $config['accentColor'] : '#2e5e4e';
+$accentColor = isset($config['accentColor']) ? (string) $config['accentColor'] : '#1d4a38';
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo e($lang); ?>" dir="<?php echo e($direction); ?>"
@@ -29,13 +29,14 @@ $accentColor = isset($config['accentColor']) ? (string) $config['accentColor'] :
     <?php include $themeDir . '/views/header.php'; ?>
 
     <main class="menu-main">
-      <?php include $themeDir . '/views/navigation.php'; ?>
+      <div class="cm-layout">
+        <?php include $themeDir . '/views/navigation.php'; ?>
+        <?php include $themeDir . '/views/categories.php'; ?>
+      </div>
 
       <?php if ($showFeatured): ?>
         <?php include $themeDir . '/views/featured.php'; ?>
       <?php endif; ?>
-
-      <?php include $themeDir . '/views/categories.php'; ?>
     </main>
 
     <?php include $themeDir . '/views/footer.php'; ?>

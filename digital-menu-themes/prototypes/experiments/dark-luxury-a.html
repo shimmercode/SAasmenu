@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Luxury V2 — مطالعه ترکیب A (هیرو تمام‌عرض + باند تصویری)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0e0c0a; color: #e8e0d0; font-family: "Vazirmatn", system-ui, sans-serif; }
+  .hero { position: relative; height: 72vh; min-height: 420px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0e0c0a 4%, transparent 55%); }
+  .hero__text { position: absolute; inset-inline-start: 5vw; inset-block-end: 8vh; z-index: 2; }
+  .hero__rule { width: 4rem; height: 1px; background: #c9a86a; margin-block-end: 1.25rem; }
+  .hero__title { font-family: "Noto Naskh Arabic", serif; font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.2; font-weight: 700; }
+  .hero__meta { margin-block-start: 1rem; color: #a29885; font-size: 0.875rem; }
+  .rail { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 3rem 5vw; }
+  .rail__card { flex: 0 0 min(78vw, 300px); scroll-snap-align: start; }
+  .rail__card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .rail__name { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; margin-block-start: 0.75rem; }
+  .rail__price { color: #c9a86a; font-family: "Noto Naskh Arabic", serif; }
+  .band { position: relative; height: 38vh; min-height: 240px; overflow: hidden; margin-block-start: 2rem; }
+  .band img { width: 100%; height: 100%; object-fit: cover; }
+  .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(14 12 10 / 0.85), transparent 60%); }
+  .band__text { position: absolute; inset-inline-start: 5vw; inset-block-end: 1.5rem; z-index: 2; display: flex; align-items: baseline; gap: 1rem; }
+  .band__num { font-family: "Noto Naskh Arabic", serif; font-size: 2.5rem; color: #c9a86a; }
+  .band__title { font-family: "Noto Naskh Arabic", serif; font-size: clamp(1.75rem, 5vw, 2.75rem); }
+  .dishes { padding: 2rem 5vw 4rem; }
+  .dish { display: flex; align-items: baseline; gap: 1rem; padding-block: 1.25rem; border-block-start: 1px solid rgb(232 224 208 / 0.14); }
+  .dish__num { font-family: "Noto Naskh Arabic", serif; color: #6f6a5e; font-size: 0.875rem; }
+  .dish__name { font-size: 1.0625rem; font-weight: 500; }
+  .dish__desc { flex-basis: 100%; color: #a29885; font-size: 0.875rem; line-height: 1.8; }
+  .dish__leader { flex: 1; border-block-end: 1px dotted rgb(201 168 106 / 0.4); min-inline-size: 1.5rem; }
+  .dish__price { font-family: "Noto Naskh Arabic", serif; font-size: 1.125rem; white-space: nowrap; }
+  .note { padding: 1rem 5vw 3rem; color: #6f6a5e; font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <img src="/prototypes/shared/assets/steak.jpg" alt="استیک">
+    <div class="hero__text">
+      <div class="hero__rule"></div>
+      <h1 class="hero__title">کافه نور</h1>
+      <p class="hero__meta">تهران، خیابان ولیعصر — هر روز ۸ تا ۲۳</p>
+    </div>
+  </header>
+
+  <section class="rail" aria-label="پیشنهاد سرآشپز">
+    <article class="rail__card"><img src="/prototypes/shared/assets/avocado-toast.jpg" alt=""><h3 class="rail__name">تست آووکادو با تخم‌مرغ</h3><span class="rail__price">۱۸۵٬۰۰۰ تومان</span></article>
+    <article class="rail__card"><img src="/prototypes/shared/assets/croissant.jpg" alt=""><h3 class="rail__name">کرواسان کره‌ای</h3><span class="rail__price">۹۵٬۰۰۰ تومان</span></article>
+    <article class="rail__card"><img src="/prototypes/shared/assets/latte.jpg" alt=""><h3 class="rail__name">لته کلاسیک</h3><span class="rail__price">۸۵٬۰۰۰ تومان</span></article>
+    <article class="rail__card"><img src="/prototypes/shared/assets/chocolate.jpg" alt=""><h3 class="rail__name">کیک شکلات بلژیکی</h3><span class="rail__price">۱۳۵٬۰۰۰ تومان</span></article>
+  </section>
+
+  <section class="band">
+    <img src="/prototypes/shared/assets/latte-top.jpg" alt="">
+    <div class="band__text"><span class="band__num">۰۲</span><h2 class="band__title">قهوه و نوشیدنی</h2></div>
+  </section>
+  <section class="dishes">
+    <article class="dish"><span class="dish__num">۰۱</span><h3 class="dish__name">لته کلاسیک</h3><p class="dish__desc">اسپرسوی دو شات با شیر بخار‌دیده و طرح لته‌آرت</p><span class="dish__leader"></span><span class="dish__price">۸۵٬۰۰۰ تومان</span></article>
+    <article class="dish"><span class="dish__num">۰۲</span><h3 class="dish__name">کاپوچینو</h3><span class="dish__leader"></span><span class="dish__price">۸۰٬۰۰۰ تومان</span></article>
+    <article class="dish"><span class="dish__num">۰۳</span><h3 class="dish__name">اسموتی توت‌فرنگی</h3><p class="dish__desc">توت‌فرنگی تازه، موز و ماست یونانی</p><span class="dish__leader"></span><span class="dish__price">۱۱۰٬۰۰۰ تومان</span></article>
+  </section>
+  <p class="note">مطالعه ترکیب A — هیرو تمام‌عرض + باند تصویری + ریل افقی. بدون جاوااسکریپت (مطالعه ثابت).</p>
+</body>
+</html>

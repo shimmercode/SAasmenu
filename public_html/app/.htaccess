@@ -1,0 +1,19 @@
+# Apache Rewrite Rules for Dashboard
+# All dashboard requests resolve through app/index.php
+
+RewriteEngine On
+RewriteBase /app/
+
+# Security: prevent direct access to private files
+RewriteRule ^(.*)\.(sql|log|env|ini|yml|yaml)$ - [F,L]
+
+# Serve existing files (CSS, JS, images, uploads) directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Serve existing directories directly
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route everything else through index.php
+RewriteRule ^ index.php [L,QSA]

@@ -2,12 +2,25 @@
   "id": "warm-craft",
   "name": "Warm Craft",
   "description": "Warm, tactile artisan bakery and café menu. Paper tones, organic arch imagery, handcrafted groupings.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "active",
   "direction": "rtl",
   "previewImage": "assets/images/preview.jpg",
-  "suitableFor": ["bakery", "patisserie", "cafe", "dessert-cafe", "juice-bar", "brunch"],
-  "tags": ["warm", "organic", "tactile", "paper", "handcrafted"],
+  "suitableFor": [
+    "bakery",
+    "patisserie",
+    "cafe",
+    "dessert-cafe",
+    "juice-bar",
+    "brunch"
+  ],
+  "tags": [
+    "warm",
+    "organic",
+    "tactile",
+    "paper",
+    "handcrafted"
+  ],
   "supports": {
     "productImages": true,
     "productOptions": true,
@@ -20,13 +33,34 @@
     "js": "index.js"
   },
   "configSchema": {
-    "logoMode": { "type": "string", "enum": ["mark", "wordmark", "both", "hidden"] },
-    "showCover": { "type": "boolean" },
-    "showDescription": { "type": "boolean" },
-    "showFeatured": { "type": "boolean" },
-    "showProductImages": { "type": "boolean" },
-    "showPrices": { "type": "boolean" },
-    "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+    "logoMode": {
+      "type": "string",
+      "enum": [
+        "mark",
+        "wordmark",
+        "both",
+        "hidden"
+      ]
+    },
+    "showCover": {
+      "type": "boolean"
+    },
+    "showDescription": {
+      "type": "boolean"
+    },
+    "showFeatured": {
+      "type": "boolean"
+    },
+    "showProductImages": {
+      "type": "boolean"
+    },
+    "showPrices": {
+      "type": "boolean"
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
   },
   "defaultConfig": {
     "logoMode": "both",

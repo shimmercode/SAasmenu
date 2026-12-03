@@ -1,20 +1,21 @@
-// Dark Luxury — sticky category navigation (quiet, underlined active state).
+// Dark Luxury V2 — quiet centered text navigation (numerals + names).
 
 .theme-dark-luxury .dl-nav {
   position: sticky;
-  inset-block-start: 3.5rem;
+  inset-block-start: 0;
   z-index: var(--dm-z-sticky);
-  background: rgb(18 16 14 / 0.94);
+  background: rgb(14 12 10 / 0.94);
   backdrop-filter: blur(10px);
   border-block-end: 1px solid var(--theme-line);
 }
 
 .theme-dark-luxury .dl-nav__list {
   display: flex;
-  gap: var(--dm-space-2);
+  justify-content: flex-start;
+  gap: var(--dm-space-6);
   max-width: var(--theme-content-max);
   margin-inline: auto;
-  padding: var(--dm-space-2) var(--dm-inline-padding);
+  padding: var(--dm-space-3) 5vw;
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
@@ -28,11 +29,12 @@
   position: relative;
   flex: 0 0 auto;
   min-block-size: var(--dm-touch-target);
-  padding: var(--dm-space-2) var(--dm-space-3);
+  padding: var(--dm-space-2) 0;
   border: 0;
   background: transparent;
   color: var(--theme-muted);
-  font-size: var(--dm-text-small);
+  font-family: var(--theme-display-font);
+  font-size: 1rem;
   scroll-snap-align: start;
   transition: color var(--dm-motion-fast) var(--dm-ease-standard);
 }
@@ -40,7 +42,7 @@
 .theme-dark-luxury .dl-nav__link::after {
   content: "";
   position: absolute;
-  inset-inline: var(--dm-space-3);
+  inset-inline: 0;
   inset-block-end: 0.25rem;
   block-size: 1px;
   background: var(--theme-accent);
@@ -59,4 +61,10 @@
 
 .theme-dark-luxury .dl-nav__link.is-active::after {
   transform: scaleX(1);
+}
+
+.theme-dark-luxury .dl-nav__num {
+  color: var(--theme-accent);
+  font-size: 0.75rem;
+  margin-inline-end: 0.5rem;
 }

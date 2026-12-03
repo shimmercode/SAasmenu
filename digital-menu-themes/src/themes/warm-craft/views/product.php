@@ -1,11 +1,12 @@
 <?php
 /**
- * Warm Craft — single tactile product grouping.
+ * Warm Craft V2 — single tactile product with price stamp.
  * Context: $product, $productIndex, $currency, $showPrices, $orderingEnabled.
  */
 $available = !empty($product['isAvailable']);
+$wide = $productIndex === 0;
 ?>
-<article class="wc-product<?php echo $available ? '' : ' wc-product--unavailable'; ?>">
+<article class="wc-product<?php echo $wide ? ' wc-product--wide' : ''; ?><?php echo $available ? '' : ' wc-product--unavailable'; ?>">
   <?php if (!empty($product['image'])): ?>
   <figure class="wc-product__media">
     <img src="<?php echo e($product['image']['src']); ?>"
@@ -14,6 +15,9 @@ $available = !empty($product['isAvailable']);
          height="<?php echo e(isset($product['image']['height']) ? $product['image']['height'] : 450); ?>"
          loading="lazy">
   </figure>
+  <?php endif; ?>
+  <?php if ($showPrices): ?>
+  <span class="wc-product__stamp" aria-hidden="true"><?php echo e(format_price($product['price'], $currency)); ?></span>
   <?php endif; ?>
   <div class="wc-product__body">
     <h3 class="wc-product__name"><?php echo e($product['name']); ?></h3>

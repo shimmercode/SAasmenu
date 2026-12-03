@@ -1,7 +1,7 @@
 <?php
 /**
- * Dark Luxury — single editorial dish row.
- * Context: $product, $productIndex, $currency, $showPrices, $orderingEnabled, $themeDir.
+ * Dark Luxury V2 — single typographic dish row.
+ * Context: $product, $productIndex, $currency, $showPrices, $orderingEnabled.
  */
 $available = !empty($product['isAvailable']);
 ?>

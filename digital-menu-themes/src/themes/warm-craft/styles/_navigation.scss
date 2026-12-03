@@ -1,10 +1,10 @@
-// Warm Craft — category navigation (warm pills with scalloped active state).
+// Warm Craft V2 — warm pills with stamp-style active state.
 
 .theme-warm-craft .wc-nav {
   position: sticky;
-  inset-block-start: 3.5rem;
+  inset-block-start: 0;
   z-index: var(--dm-z-sticky);
-  background: rgb(247 241 229 / 0.94);
+  background: rgb(246 239 227 / 0.94);
   backdrop-filter: blur(10px);
   border-block-end: 1px solid var(--theme-line);
 }
@@ -14,7 +14,7 @@
   gap: var(--dm-space-2);
   max-width: var(--theme-content-max);
   margin-inline: auto;
-  padding: var(--dm-space-3) var(--dm-inline-padding);
+  padding: var(--dm-space-3) 5vw;
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
@@ -28,7 +28,7 @@
   flex: 0 0 auto;
   min-block-size: var(--dm-touch-target);
   padding: var(--dm-space-2) var(--dm-space-4);
-  border: 1px solid var(--theme-line-strong);
+  border: 1px dashed var(--theme-line-strong);
   border-radius: var(--theme-radius-button);
   background: var(--theme-bg-raised);
   color: var(--theme-muted);
@@ -48,5 +48,6 @@
 .theme-warm-craft .wc-nav__link.is-active {
   background: var(--theme-accent);
   border-color: var(--theme-accent);
+  border-style: solid;
   color: #fffaf0;
 }

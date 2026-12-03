@@ -1,0 +1,16 @@
+# Apache Rewrite Rules for Public Menu
+# All menu requests resolve through menu/index.php
+
+RewriteEngine On
+RewriteBase /menu/
+
+# Serve existing files (CSS, JS, images) directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Serve existing directories directly
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route everything else through index.php with slug parameter
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ index.php?slug=$1 [L,QSA]

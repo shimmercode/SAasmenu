@@ -1,15 +1,18 @@
 <?php
 /**
- * Warm Craft — categories + tactile product groupings. Context: $menu, $themeDir.
+ * Warm Craft V2 — scalloped dividers + varied-span grid with price stamps.
+ * Context: $menu, $themeDir.
  */
 $currency = $menu['restaurant']['currency'];
 $showPrices = !empty($menu['settings']['showPrices']);
 $showUnavailable = !empty($menu['settings']['showUnavailableProducts']);
 $orderingEnabled = !empty($menu['settings']['orderingEnabled']);
+$scallop = '<svg class="wc-scallop" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q 25 0 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 T 450 20 T 500 20 T 550 20 T 600 20 T 650 20 T 700 20 T 750 20 T 800 20 T 850 20 T 900 20 T 950 20 T 1000 20 T 1050 20 T 1100 20 T 1150 20 T 1200 20" fill="none" stroke="#a84a24" stroke-width="2"/></svg>';
 ?>
 <div class="wc-categories">
   <?php foreach ($menu['categories'] as $categoryIndex => $category): ?>
     <?php if (empty($category['isVisible'])) { continue; } ?>
+    <?php echo $scallop; ?>
     <section class="wc-category" data-category-id="<?php echo attr($category['id']); ?>" aria-label="<?php echo attr($category['name']); ?>" data-reveal>
       <div class="wc-category__heading">
         <span class="wc-category__index" aria-hidden="true"><?php echo e(to_persian_digits(str_pad((string) ($categoryIndex + 1), 2, '0', STR_PAD_LEFT))); ?></span>

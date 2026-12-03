@@ -1,29 +1,16 @@
-// Dark Luxury — responsive composition (intentional desktop adaptation).
+// Dark Luxury V2 — responsive composition.
 
 @media (min-width: 768px) {
-  .theme-dark-luxury .dl-featured__item {
-    grid-template-columns: 1.1fr 1fr;
-    align-items: center;
-    gap: var(--dm-space-10);
+  .theme-dark-luxury .dl-hero__text {
+    padding-inline-start: 8vw;
   }
 
-  .theme-dark-luxury .dl-featured__item--reverse .dl-featured__media {
-    order: 2;
+  .theme-dark-luxury .dl-featured__card {
+    flex-basis: 16rem;
   }
 
-  .theme-dark-luxury .dl-featured__item--reverse .dl-featured__body {
-    order: 1;
-  }
-
-  .theme-dark-luxury .dl-intro {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: var(--dm-space-10);
-    align-items: end;
-  }
-
-  .theme-dark-luxury .dl-intro__cover {
-    margin-block-start: 0;
+  .theme-dark-luxury .dl-category__band {
+    block-size: 44vh;
   }
 
   .theme-dark-luxury .dl-cart {
@@ -49,10 +36,6 @@
 }
 
 @media (min-width: 1024px) {
-  .theme-dark-luxury .dl-categories {
-    padding-block-start: var(--dm-space-8);
-  }
-
   .theme-dark-luxury .dl-dish {
     grid-template-columns: auto 1fr auto auto;
   }

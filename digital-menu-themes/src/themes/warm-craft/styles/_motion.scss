@@ -1,4 +1,4 @@
-// Warm Craft — soft motion (gentle rises, image settles).
+// Warm Craft V2 — soft motion + stamp pop on add-to-cart.
 
 .theme-warm-craft [data-reveal] {
   opacity: 0;
@@ -23,9 +23,32 @@
   transform: scale(1.03);
 }
 
+.theme-warm-craft .wc-product__add.is-added,
+.theme-warm-craft .wc-featured__item .wc-product__add.is-added {
+  animation: wc-stamp-pop var(--dm-motion-normal) var(--dm-ease-emphasized);
+}
+
+@keyframes wc-stamp-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.08) rotate(-2deg);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .theme-warm-craft [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  .theme-warm-craft .wc-product__add.is-added {
+    animation: none;
   }
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Warm Craft — category navigation. Context: $menu.
+ * Warm Craft V2 — warm pills with stamp-style active state. Context: $menu.
  */
 $visibleCategories = array();
 foreach ($menu['categories'] as $category) {

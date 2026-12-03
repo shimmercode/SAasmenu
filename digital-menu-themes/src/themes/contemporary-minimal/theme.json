@@ -2,12 +2,24 @@
   "id": "contemporary-minimal",
   "name": "Contemporary Minimal",
   "description": "Calm, editorial specialty-coffee and brunch menu. Warm white surfaces, confident sans typography, asymmetric imagery.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "active",
   "direction": "rtl",
   "previewImage": "assets/images/preview.jpg",
-  "suitableFor": ["specialty-coffee", "brunch", "cafe", "bakery-cafe", "juice-bar"],
-  "tags": ["light", "minimal", "editorial", "sans", "airy"],
+  "suitableFor": [
+    "specialty-coffee",
+    "brunch",
+    "cafe",
+    "bakery-cafe",
+    "juice-bar"
+  ],
+  "tags": [
+    "light",
+    "minimal",
+    "editorial",
+    "sans",
+    "airy"
+  ],
   "supports": {
     "productImages": true,
     "productOptions": true,
@@ -20,14 +32,42 @@
     "js": "index.js"
   },
   "configSchema": {
-    "logoMode": { "type": "string", "enum": ["mark", "wordmark", "both", "hidden"] },
-    "showCover": { "type": "boolean" },
-    "showDescription": { "type": "boolean" },
-    "showFeatured": { "type": "boolean" },
-    "showProductImages": { "type": "boolean" },
-    "showPrices": { "type": "boolean" },
-    "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-    "fontChoice": { "type": "string", "enum": ["default", "serif", "sans"] }
+    "logoMode": {
+      "type": "string",
+      "enum": [
+        "mark",
+        "wordmark",
+        "both",
+        "hidden"
+      ]
+    },
+    "showCover": {
+      "type": "boolean"
+    },
+    "showDescription": {
+      "type": "boolean"
+    },
+    "showFeatured": {
+      "type": "boolean"
+    },
+    "showProductImages": {
+      "type": "boolean"
+    },
+    "showPrices": {
+      "type": "boolean"
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "fontChoice": {
+      "type": "string",
+      "enum": [
+        "default",
+        "serif",
+        "sans"
+      ]
+    }
   },
   "defaultConfig": {
     "logoMode": "both",

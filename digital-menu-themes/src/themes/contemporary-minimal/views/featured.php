@@ -1,6 +1,6 @@
 <?php
 /**
- * Contemporary Minimal — featured (asymmetric editorial blocks). Context: $menu.
+ * Contemporary Minimal V2 — featured as grid-aligned editorial blocks. Context: $menu.
  */
 $featured = isset($menu['featuredProducts']) ? $menu['featuredProducts'] : array();
 if (empty($featured)) {
@@ -12,7 +12,7 @@ $orderingEnabled = !empty($menu['settings']['orderingEnabled']);
 ?>
 <section class="cm-featured" aria-label="پیشنهادها">
   <h2 class="cm-featured__heading-title">پیشنهادهای امروز</h2>
-  <p class="cm-featured__heading-note">انتخاب‌های تازه و محبوب این فصل</p>
+  <div class="cm-featured__rule" aria-hidden="true"></div>
   <?php foreach ($featured as $index => $product): ?>
   <article class="cm-featured__item" data-reveal>
     <?php if (!empty($product['image'])): ?>

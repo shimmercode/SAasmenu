@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm Craft V2 — مطالعه ترکیب B (گستره ژورنال)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #f6efe3; color: #33261a; font-family: "Vazirmatn", system-ui, sans-serif; }
+  .masthead { text-align: center; padding: 3rem 5vw 2rem; border-block-end: 2px dashed rgb(51 38 26 / 0.3); }
+  .masthead__kicker { color: #a84a24; font-size: 0.75rem; font-weight: 700; }
+  .masthead__title { font-family: "Noto Naskh Arabic", serif; font-size: clamp(2.75rem, 9vw, 4.5rem); line-height: 1.2; margin-block-start: 0.5rem; }
+  .spread { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: 3rem 5vw; }
+  .polaroid { background: #fffaf0; padding: 0.75rem 0.75rem 2.5rem; box-shadow: 0 12px 32px rgb(51 38 26 / 0.14); transform: rotate(-2deg); }
+  .polaroid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+  .polaroid figcaption { text-align: center; font-family: "Noto Naskh Arabic", serif; margin-block-start: 0.75rem; }
+  .quote { font-family: "Noto Naskh Arabic", serif; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.5; }
+  .quote::before { content: "«"; color: #a84a24; }
+  .quote::after { content: "»"; color: #a84a24; }
+  .item { padding-block: 1.25rem; border-block-start: 1px dashed rgb(51 38 26 / 0.3); }
+  .item__head { display: flex; align-items: baseline; gap: 1rem; }
+  .item__name { font-family: "Noto Naskh Arabic", serif; font-size: 1.25rem; }
+  .item__leader { flex: 1; border-block-end: 1px dotted rgb(51 38 26 / 0.4); }
+  .item__price { font-family: "Noto Naskh Arabic", serif; color: #a84a24; font-weight: 700; white-space: nowrap; }
+  .item__desc { color: #7d6f5c; font-size: 0.875rem; line-height: 1.8; margin-block-start: 0.25rem; }
+  @media (min-width: 900px) {
+    .spread { grid-template-columns: 1fr 1.2fr; align-items: start; }
+    .polaroid { position: sticky; top: 2rem; }
+  }
+  .note { padding: 1rem 5vw 3rem; color: #a8977f; font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <p class="masthead__kicker">منوی دیجیتال — تهران</p>
+    <h1 class="masthead__title">کافه نور</h1>
+  </header>
+  <section class="spread">
+    <figure class="polaroid">
+      <img src="/prototypes/shared/assets/croissant.jpg" alt="کرواسان">
+      <figcaption>کرواسان کره‌ای — پخت صبحگاهی</figcaption>
+    </figure>
+    <div>
+      <p class="quote">هر روز از ساعت هشت صبح، تنور ما روشن است و بوی نان تازه در خیابان می‌پیچد.</p>
+      <article class="item"><div class="item__head"><h3 class="item__name">کرواسان کره‌ای</h3><span class="item__leader"></span><span class="item__price">۹۵٬۰۰۰ تومان</span></div><p class="item__desc">کرواسان لایه‌لایه با کره فرانسوی، پخت تازه هر صبح</p></article>
+      <article class="item"><div class="item__head"><h3 class="item__name">کرواسان بادامی</h3><span class="item__leader"></span><span class="item__price">۱۱۵٬۰۰۰ تومان</span></div><p class="item__desc">کرواسان با کرم بادام و پرک بادام بوداده</p></article>
+      <article class="item"><div class="item__head"><h3 class="item__name">لته کلاسیک</h3><span class="item__leader"></span><span class="item__price">۸۵٬۰۰۰ تومان</span></div><p class="item__desc">اسپرسوی دو شات با شیر بخار‌دیده و طرح لته‌آرت</p></article>
+    </div>
+  </section>
+  <p class="note">مطالعه ترکیب B — گستره ژورنال (پولاروید چسبان + نقل‌قول + فهرست خط‌چین). بدون جاوااسکریپت.</p>
+</body>
+</html>

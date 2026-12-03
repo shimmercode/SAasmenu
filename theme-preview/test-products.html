@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Products</title>
+</head>
+<body>
+  <h1>Products Test</h1>
+  <div id="output"></div>
+  
+  <script src="data/products.js"></script>
+  <script>
+    const output = document.getElementById('output');
+    output.innerHTML = '<p>Products count: ' + PRODUCTS.length + '</p>';
+    output.innerHTML += '<p>Categories count: ' + CATEGORIES.length + '</p>';
+    output.innerHTML += '<p>First product: ' + PRODUCTS[0].name + '</p>';
+    
+    console.log('Products loaded:', PRODUCTS.length);
+    console.log('Categories loaded:', CATEGORIES.length);
+  </script>
+</body>
+</html>
