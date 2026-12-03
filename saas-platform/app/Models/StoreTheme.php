@@ -16,6 +16,6 @@ class StoreTheme extends Model {
     public static function forTenant(int $tenantId): ?self {
         $sql = "SELECT * FROM store_themes WHERE tenant_id = :tenant_id AND is_active = TRUE LIMIT 1";
         $result = static::db()->fetch($sql, ['tenant_id' => $tenantId]);
-        return $result ? new static((array) $result) : null;
+        return $result ? static::hydrate((array) $result) : null;
     }
 }

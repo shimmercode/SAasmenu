@@ -1,0 +1,26 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies & build artifacts
+node_modules/
+saas-platform/node_modules/
+saas-platform/public/build/
+
+# Logs, locks & runtime uploads
+*.log
+saas-platform/storage/logs/*
+!saas-platform/storage/logs/.gitkeep
+saas-platform/storage/cache/*
+saas-platform/storage/install.lock
+saas-platform/public/uploads/*
+
+# Archives, backups & local OS junk
+dist/
+*.zip
+*.tar.gz
+*.rar
+*.bak
+.DS_Store
+Thumbs.db

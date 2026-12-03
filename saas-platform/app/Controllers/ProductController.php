@@ -24,13 +24,35 @@ class ProductController {
         ]);
     }
     
+    private function sanitizeJsonPayload(array $data): array {
+        foreach (['ingredients', 'allergens'] as $field) {
+            if (array_key_exists($field, $data) && is_array($data[$field])) {
+                $data[$field] = json_encode(array_values($data[$field]), JSON_UNESCAPED_UNICODE);
+            }
+        }
+        if (array_key_exists('nutrition_info', $data)) {
+            $nut = $data['nutrition_info'];
+            if ($nut === null || $nut === '' || $nut === []) {
+                $data['nutrition_info'] = null;
+            } elseif (is_array($nut)) {
+                $data['nutrition_info'] = json_encode($nut, JSON_UNESCAPED_UNICODE);
+            } elseif (is_string($nut)) {
+                $decoded = json_decode($nut, true);
+                $data['nutrition_info'] = is_array($decoded) ? json_encode($decoded, JSON_UNESCAPED_UNICODE) : null;
+            } else {
+                $data['nutrition_info'] = null;
+            }
+        }
+        return $data;
+    }
+
     public function store(Request $request): Response {
         $tenantId = AuthService::tenantId();
         if (!$tenantId) {
             return Response::unauthorized('Authentication required');
         }
         
-        $data = $request->all();
+        $data = $this->sanitizeJsonPayload($request->all());
         $data['tenant_id'] = $tenantId;
         
         $product = Product::create($data);
@@ -39,8 +61,9 @@ class ProductController {
     }
     
     public function show(int $id): Response {
+        $tenantId = AuthService::tenantId();
         $product = Product::find($id);
-        if (!$product) {
+        if (!$product || (int)$product->tenant_id !== (int)$tenantId) {
             return Response::notFound('Product not found');
         }
         
@@ -51,11 +74,11 @@ class ProductController {
         $tenantId = AuthService::tenantId();
         $product = Product::find($id);
         
-        if (!$product || $product->tenant_id !== $tenantId) {
+        if (!$product || (int)$product->tenant_id !== (int)$tenantId) {
             return Response::notFound('Product not found');
         }
         
-        $data = $request->all();
+        $data = $this->sanitizeJsonPayload($request->all());
         unset($data['tenant_id']);
         
         $product->fill($data);

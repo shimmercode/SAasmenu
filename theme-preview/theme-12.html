@@ -1,190 +1,1121 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه — منوی دیجیتال</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#F0EEEC;--cd:#fff;--ac:#C41E2A;--text:#1A1A1A;--tm:#888;--hd:#1A1A1A}
-html{scroll-behavior:smooth}
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;padding-bottom:20px}
-img{max-width:100%;display:block}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گریل‌خانه مدرن بلو — تغذیه ورزشی و منوی دیجیتال</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    @layer reset, tokens, base, layout, components, motion;
 
-/* Header */
-.hdr{background:var(--hd);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
-.hdr-logo{font-size:18px;font-weight:900;color:#fff;letter-spacing:1px}
-.hdr-nav{display:flex;gap:16px}
-.hdr-nav a{font-size:11px;color:rgba(255,255,255,.6);cursor:pointer;transition:color .2s}
-.hdr-nav a:hover,.hdr-nav a.ac{color:#fff}
+    @layer tokens {
+      :root {
+        --mb-font: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+        --mb-bg: #F5F8FA;
+        --mb-surface: #FFFFFF;
+        --mb-surface-soft: #ECF3F7;
+        --mb-navy: #0D3B54;
+        --mb-navy-deep: #072434;
+        --mb-emerald: #159A6E;
+        --mb-ink: #0E2330;
+        --mb-ink-soft: #526775;
+        --mb-border: #DCE6EE;
+        --mb-shadow: 0 18px 40px -16px rgba(13, 59, 84, 0.16);
+        --mb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
 
-/* Banner */
-.banner{margin:16px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#1a1a1a,#333);padding:24px 20px;text-align:center;position:relative}
-.banner h2{font-size:28px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:3px;margin-bottom:4px}
-.banner p{font-size:12px;color:rgba(255,255,255,.5)}
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      img { display: block; max-width: 100%; }
+      button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+    }
 
-/* Category Pills */
-.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:0 16px 16px;scrollbar-width:none}
-.cat-pills::-webkit-scrollbar{display:none}
-.cp{padding:8px 20px;border-radius:999px;border:1.5px solid #ddd;background:var(--cd);font-family:inherit;font-size:12px;font-weight:700;color:var(--tm);cursor:pointer;white-space:nowrap;transition:all .2s;flex:0 0 auto}
-.cp.ac{background:var(--ac);color:#fff;border-color:var(--ac)}
+    @layer base {
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: var(--mb-font);
+        font-synthesis: none;
+        direction: rtl;
+        background:
+          radial-gradient(circle at 90% 5%, rgba(21, 154, 110, 0.08), transparent 36%),
+          radial-gradient(circle at 12% 28%, rgba(13, 59, 84, 0.06), transparent 40%),
+          var(--mb-bg);
+        color: var(--mb-ink);
+        min-height: 100vh;
+        line-height: 1.72;
+        overflow-x: hidden;
+      }
+    }
 
-/* Section Title */
-.sec-t{padding:8px 16px 12px;font-size:20px;font-weight:900;color:var(--ac);text-transform:uppercase;letter-spacing:1px}
+    @layer layout {
+      .mb-shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(16px, 3vw, 30px);
+      }
 
-/* Product Grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 16px 16px}
-.cd{background:var(--cd);border-radius:16px;padding:16px;cursor:pointer;position:relative;transition:transform .2s,box-shadow .2s}
-.cd:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.cd:active{transform:scale(.97)}
-.ciw{width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 10px;background:#f0ebe4;position:relative}
-.ciw img{width:100%;height:100%;object-fit:cover}
-.ciw .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:8px;color:var(--tm);font-weight:700;text-align:center;padding:4px}
-.cn{font-size:12px;font-weight:800;text-align:center;margin-bottom:6px;line-height:1.4}
-.ct{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--tm);margin-bottom:6px}
-.ct svg{width:12px;height:12px}
-.cds{font-size:10px;color:var(--tm);text-align:center;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px;min-height:28px}
-.cbt{display:flex;justify-content:space-between;align-items:center}
-.cpr{font-size:14px;font-weight:900;color:var(--text)}
+      /* Petrol Blue & Fresh Greens Split Hero */
+      .mb-hero {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: clamp(20px, 4vw, 44px);
+        align-items: center;
+        background: linear-gradient(135deg, var(--mb-navy-deep) 0%, var(--mb-navy) 65%, #124C6B 100%);
+        color: #F4F9FC;
+        border-radius: 28px;
+        padding: clamp(22px, 4vw, 42px);
+        box-shadow: var(--mb-shadow);
+        margin-bottom: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+      .mb-hero::after {
+        content: "";
+        position: absolute;
+        left: -80px;
+        top: -80px;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(21, 154, 110, 0.28), transparent 70%);
+        pointer-events: none;
+      }
+      .mb-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: rgba(21, 154, 110, 0.2);
+        border: 1px solid rgba(109, 179, 63, 0.44);
+        color: #9CF2CA;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .mb-hero-title {
+        font-size: clamp(1.85rem, 3.8vw, 2.9rem);
+        font-weight: 900;
+        line-height: 1.22;
+        color: #FFFFFF;
+        margin-bottom: 10px;
+      }
+      .mb-hero-sub {
+        font-size: clamp(0.92rem, 1.45vw, 1.03rem);
+        color: #CBE0EC;
+        max-width: 550px;
+        margin-bottom: 18px;
+      }
+      .mb-pillars {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 500px;
+        margin-bottom: 16px;
+      }
+      .mb-pillar {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .mb-pillar strong {
+        display: block;
+        font-size: 0.96rem;
+        color: #8CF0C2;
+      }
+      .mb-pillar span {
+        font-size: 0.72rem;
+        color: #D2E4EE;
+      }
+      .mb-meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 0.79rem;
+        color: #BDD5E2;
+      }
 
-/* Category Section */
-.cat-section{padding:0 16px 16px;display:none}
-.cat-section.active{display:block}
+      .mb-hero-visual {
+        position: relative;
+        z-index: 2;
+      }
+      .mb-hero-frame {
+        border-radius: 22px;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.3);
+        background: #0F3549;
+      }
+      .mb-hero-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
 
-/* Detail Overlay */
-.detail{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
-.detail.open{transform:translateY(0)}
-.dh{height:220px;position:relative}
-.dh img{width:100%;height:100%;object-fit:cover}
-.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0ebe4;color:var(--ac);font-size:11px;font-weight:700}
-.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.dbk svg{width:20px;height:20px;color:var(--text)}
-.dbo{padding:20px 16px 100px}
-.dt{font-size:22px;font-weight:900;margin-bottom:6px}
-.dd{font-size:13px;color:var(--tm);line-height:1.8;margin-bottom:16px}
-.dp{font-size:24px;font-weight:900;color:var(--ac);margin-bottom:20px}
-.ds{margin-bottom:18px}
-.ds h4{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.ds h4 svg{width:16px;height:16px;color:var(--ac)}
-.chi{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:var(--tm)}
-.ch{display:flex;flex-wrap:wrap;gap:6px}
-.all{padding:6px 12px;border-radius:10px;background:#FFEBEE;color:#C62828;font-size:11px;font-weight:600}
-.unavail{padding:8px 16px;background:#FFEBEE;color:#C62828;border-radius:10px;font-size:12px;font-weight:700;text-align:center;margin-top:12px}
+      /* Transparency Notice Banner */
+      .mb-disclaimer {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        background: #EAF6F1;
+        border: 1px solid #BFE5D4;
+        color: #0D4B38;
+        font-size: 0.8rem;
+        line-height: 1.65;
+        margin-bottom: 20px;
+      }
+      .mb-disclaimer svg { flex-shrink: 0; margin-top: 2px; }
 
-/* Lightbox */
-.lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);display:none;place-items:center;cursor:zoom-out}
-.lightbox.open{display:grid}
-.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px}
+      /* Sticky Nav */
+      .mb-nav-wrap {
+        position: sticky;
+        top: 10px;
+        z-index: 30;
+        margin-bottom: 28px;
+      }
+      .mb-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 12px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid var(--mb-border);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 26px rgba(13, 59, 84, 0.08);
+        scrollbar-width: none;
+      }
+      .mb-nav::-webkit-scrollbar { display: none; }
+      .mb-nav-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--mb-ink-soft);
+        white-space: nowrap;
+        transition: all 0.25s var(--mb-ease);
+      }
+      .mb-nav-btn:hover {
+        background: var(--mb-surface-soft);
+        color: var(--mb-navy);
+      }
+      .mb-nav-btn.is-active {
+        background: var(--mb-navy);
+        color: #FFFFFF;
+      }
+      .mb-nav-count {
+        font-size: 0.72rem;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: rgba(13, 59, 84, 0.08);
+      }
+      .mb-nav-btn.is-active .mb-nav-count {
+        background: rgba(255, 255, 255, 0.2);
+      }
 
-/* Info Panel */
-.info-bar{padding:12px 16px;text-align:center;font-size:11px;color:var(--tm);border-top:1px solid #e0e0e0}
+      /* Section Header */
+      .mb-section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--mb-border);
+      }
+      .mb-section-title-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mb-accent-dot {
+        width: 10px;
+        height: 26px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--mb-navy), var(--mb-emerald));
+      }
+      .mb-section-title {
+        font-size: clamp(1.16rem, 2vw, 1.48rem);
+        font-weight: 800;
+        color: var(--mb-navy-deep);
+      }
+      .mb-section-sub {
+        font-size: 0.8rem;
+        color: var(--mb-ink-soft);
+      }
 
-/* Animations */
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes scaleIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-.cd{animation:scaleIn .3s ease both}
-.banner h2{animation:fadeUp .6s ease both}
+      /* Featured Fitness Plates */
+      .mb-featured-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .mb-feat-card {
+        background: var(--mb-surface);
+        border: 1px solid var(--mb-border);
+        border-radius: 22px;
+        overflow: hidden;
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 24px -14px rgba(13, 59, 84, 0.14);
+        transition: transform 0.32s var(--mb-ease), box-shadow 0.32s var(--mb-ease);
+      }
+      .mb-feat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 36px -16px rgba(13, 59, 84, 0.22);
+      }
+      .mb-feat-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        background: var(--mb-surface-soft);
+        overflow: hidden;
+      }
+      .mb-feat-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s var(--mb-ease);
+      }
+      .mb-feat-card:hover .mb-feat-media img { transform: scale(1.05); }
+      .mb-kcal-pill {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(7, 36, 52, 0.88);
+        color: #8CF0C2;
+        font-size: 0.74rem;
+        font-weight: 700;
+        backdrop-filter: blur(6px);
+      }
+      .mb-feat-body {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .mb-goal-tag {
+        display: inline-block;
+        width: fit-content;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: #E8F6F0;
+        color: #117A57;
+        margin-bottom: 6px;
+      }
+      .mb-feat-name {
+        font-size: 1.02rem;
+        font-weight: 800;
+        color: var(--mb-navy-deep);
+        margin-bottom: 5px;
+      }
+      .mb-feat-desc {
+        font-size: 0.8rem;
+        color: var(--mb-ink-soft);
+        line-height: 1.65;
+        margin-bottom: 12px;
+        flex: 1;
+      }
 
-/* Responsive */
-@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:768px){.grid{grid-template-columns:repeat(2,1fr)}.hdr-nav{display:none}.banner h2{font-size:22px}}
-</style>
+      /* Conditional Macro Strip */
+      .mb-macro-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        padding: 8px;
+        border-radius: 12px;
+        background: var(--mb-bg);
+        border: 1px solid var(--mb-border);
+        margin-bottom: 12px;
+      }
+      .mb-macro-cell {
+        text-align: center;
+      }
+      .mb-macro-cell strong {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: var(--mb-navy);
+        line-height: 1.25;
+      }
+      .mb-macro-cell span {
+        display: block;
+        font-size: 0.65rem;
+        color: var(--mb-ink-soft);
+      }
+
+      .mb-card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid var(--mb-border);
+      }
+      .mb-price {
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: var(--mb-navy);
+      }
+      .mb-price small {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--mb-ink-soft);
+        margin-right: 4px;
+      }
+
+      /* Category Sections & Cards */
+      .mb-cat-section {
+        margin-bottom: 38px;
+        scroll-margin-top: 86px;
+      }
+      .mb-items-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .mb-item-card {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 14px;
+        padding: 12px;
+        border-radius: 20px;
+        background: var(--mb-surface);
+        border: 1px solid var(--mb-border);
+        text-align: right;
+        transition: transform 0.28s var(--mb-ease), border-color 0.28s var(--mb-ease), box-shadow 0.28s var(--mb-ease);
+      }
+      .mb-item-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(21, 154, 110, 0.45);
+        box-shadow: 0 12px 26px -14px rgba(13, 59, 84, 0.18);
+      }
+      .mb-item-card.is-unavailable { opacity: 0.56; }
+      .mb-item-thumb {
+        width: 120px;
+        height: 114px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--mb-surface-soft);
+        position: relative;
+        flex-shrink: 0;
+      }
+      .mb-item-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s var(--mb-ease);
+      }
+      .mb-item-card:hover .mb-item-thumb img { transform: scale(1.06); }
+      .mb-item-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+      .mb-item-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 3px;
+      }
+      .mb-item-name {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--mb-navy-deep);
+        line-height: 1.4;
+      }
+      .mb-item-desc {
+        font-size: 0.77rem;
+        color: var(--mb-ink-soft);
+        line-height: 1.58;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 7px;
+      }
+      .mb-mini-macros {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 8px;
+      }
+      .mb-mini-pill {
+        font-size: 0.67rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 8px;
+        background: var(--mb-surface-soft);
+        color: var(--mb-navy);
+      }
+      .mb-mini-pill.is-pro {
+        background: #E7F6F0;
+        color: #117A57;
+      }
+      .mb-item-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mb-badge-out {
+        font-size: 0.69rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #FEE2E2;
+        color: #991B1B;
+      }
+
+      .mb-footer {
+        margin-top: 40px;
+        padding: 22px 26px;
+        border-radius: 22px;
+        background: var(--mb-navy-deep);
+        color: #D2E4EE;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.81rem;
+      }
+      .mb-footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .mb-footer strong { color: #FFFFFF; }
+      .mb-footer-note {
+        font-size: 0.75rem;
+        color: #9FC0D1;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 10px;
+      }
+      .mb-empty {
+        padding: 36px;
+        text-align: center;
+        border-radius: 18px;
+        background: var(--mb-surface);
+        border: 1px dashed var(--mb-border);
+        color: var(--mb-ink-soft);
+      }
+    }
+
+    @layer components {
+      .mb-modal-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(7, 36, 52, 0.62);
+        backdrop-filter: blur(7px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .mb-modal-bg.is-open { display: flex; }
+      .mb-modal {
+        width: 100%;
+        max-width: 540px;
+        background: var(--mb-surface);
+        border: 1px solid var(--mb-border);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 30px 68px rgba(7, 36, 52, 0.34);
+        position: relative;
+        animation: mbPop 0.28s var(--mb-ease);
+      }
+      @keyframes mbPop {
+        from { opacity: 0; transform: scale(0.95) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      .mb-modal-x {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 4;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--mb-border);
+        color: var(--mb-navy-deep);
+        font-size: 1.25rem;
+        display: grid;
+        place-items: center;
+      }
+      .mb-modal-media {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: var(--mb-surface-soft);
+        overflow: hidden;
+      }
+      .mb-modal-media img { width: 100%; height: 100%; object-fit: cover; }
+      .mb-modal-body { padding: 20px 22px 24px; }
+      .mb-modal-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+      .mb-modal-title { font-size: 1.18rem; font-weight: 800; color: var(--mb-navy-deep); }
+      .mb-modal-desc {
+        font-size: 0.86rem;
+        color: var(--mb-ink-soft);
+        line-height: 1.72;
+        margin-bottom: 12px;
+      }
+      .mb-modal-serving {
+        font-size: 0.76rem;
+        color: var(--mb-navy);
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .mb-modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+      .mb-tag {
+        font-size: 0.73rem;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--mb-surface-soft);
+        color: var(--mb-navy-deep);
+      }
+      .mb-tag.is-al { background: #FEF3C7; color: #92400E; }
+      .mb-modal-note {
+        font-size: 0.75rem;
+        color: var(--mb-ink-soft);
+        padding-top: 10px;
+        border-top: 1px solid var(--mb-border);
+      }
+
+      @media (max-width: 960px) {
+        .mb-hero { grid-template-columns: 1fr; }
+        .mb-featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 720px) {
+        .mb-featured-grid { grid-template-columns: 1fr; }
+        .mb-items-grid { grid-template-columns: 1fr; }
+        .mb-item-card { grid-template-columns: 100px minmax(0, 1fr); }
+        .mb-item-thumb { width: 100px; height: 98px; }
+        .mb-pillars { grid-template-columns: repeat(3, 1fr); }
+      }
+    }
+
+    @layer motion {
+      .mb-reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.42s var(--mb-ease), transform 0.42s var(--mb-ease);
+      }
+      .mb-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .mb-reveal, .mb-feat-card, .mb-item-card, .mb-feat-media img, .mb-item-thumb img, .mb-modal {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="hdr">
-  <div class="hdr-logo">آتلـیـه</div>
-  <div class="hdr-nav">
-    <a class="ac" onclick="scrollTo({top:0,behavior:'smooth'})">خانه</a>
-    <a onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})">دسته‌بندی</a>
-    <a onclick="showInfo()">اطلاعات</a>
+  <div class="mb-shell">
+    <header class="mb-hero">
+      <div>
+        <div class="mb-hero-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v18M5 10l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>آشپزخانه تغذیه ورزشی، گریل پاک و بار پروتئین</span>
+        </div>
+        <h1 class="mb-hero-title" id="mbBrandName">گریل‌خانه مدرن بلو</h1>
+        <p class="mb-hero-sub" id="mbBrandTagline">وعده‌های دقیق پروتئینی، گریل بدون روغن اضافی و کاسه‌های تازه برای ورزشکاران و سبک زندگی فعال</p>
+
+        <div class="mb-pillars">
+          <div class="mb-pillar">
+            <strong id="mbDishCount">۴۰ وعده</strong>
+            <span>بشقاب و نوشیدنی تازه</span>
+          </div>
+          <div class="mb-pillar">
+            <strong>گریل خشک</strong>
+            <span>پخت با کمترین روغن</span>
+          </div>
+          <div class="mb-pillar">
+            <strong>ماکروی شفاف</strong>
+            <span>بر پایه سرو استاندارد</span>
+          </div>
+        </div>
+
+        <div class="mb-meta-line" id="mbMetaLine"></div>
+      </div>
+
+      <div class="mb-hero-visual">
+        <div class="mb-hero-frame">
+          <img src="images/hero-modern-blue-bowls.webp" alt="کاسه‌های پروتئین مرغ، آووکادو و سبزیجات تازه گریل‌خانه مدرن بلو" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </header>
+
+    <div class="mb-disclaimer" id="mbDisclaimer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 8v4m0 4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span><strong>شفافیت تغذیه‌ای:</strong> اعداد کالری و ماکروهای نمایش‌داده‌شده در این پیش‌نمایش، برآورد نمونه آزمایشی بر پایه وزن سرو استاندارد (با فرمول انرژی آتواتر) هستند و برای استفاده تجاری نیازمند تطبیق با دستورپخت دقیق و تأیید متخصص تغذیه می‌باشند. برای محصولاتی که اطلاعات تغذیه ثبت نشده باشد، این بخش به‌صورت خودکار پنهان می‌ماند.</span>
+    </div>
+
+    <div class="mb-nav-wrap">
+      <nav class="mb-nav" id="mbNav" aria-label="دسته‌بندی‌های گریل‌خانه مدرن بلو"></nav>
+    </div>
+
+    <section id="mbFeaturedSection" aria-labelledby="mbFeaturedHeading">
+      <div class="mb-section-head">
+        <div class="mb-section-title-box">
+          <span class="mb-accent-dot" aria-hidden="true"></span>
+          <div>
+            <h2 class="mb-section-title" id="mbFeaturedHeading">بشقاب‌های شاخص تغذیه ورزشی</h2>
+            <p class="mb-section-sub">ترکیب متعادل پروتئین پاک، کربوهیدرات پیچیده و چربی‌های مفید</p>
+          </div>
+        </div>
+      </div>
+      <div class="mb-featured-grid" id="mbFeaturedGrid"></div>
+    </section>
+
+    <main id="mbMenuRoot" aria-live="polite"></main>
+
+    <footer class="mb-footer" id="mbFooter"></footer>
   </div>
-</div>
 
-<div class="banner">
-  <h2>منو</h2>
-  <p>آتلیه — منوی دیجیتال</p>
-</div>
+  <div class="mb-modal-bg" id="mbModal" role="dialog" aria-modal="true" aria-labelledby="mbModalTitle">
+    <div class="mb-modal">
+      <button type="button" class="mb-modal-x" id="mbModalClose" aria-label="بستن">×</button>
+      <div class="mb-modal-media" id="mbModalMedia"></div>
+      <div class="mb-modal-body">
+        <div class="mb-modal-top">
+          <h2 class="mb-modal-title" id="mbModalTitle"></h2>
+          <div class="mb-price" id="mbModalPrice"></div>
+        </div>
+        <p class="mb-modal-desc" id="mbModalDesc"></p>
+        <div id="mbModalNutrition"></div>
+        <div class="mb-modal-tags" id="mbModalTags"></div>
+        <div class="mb-modal-note" id="mbModalNote"></div>
+      </div>
+    </div>
+  </div>
 
-<div class="cat-pills" id="cats"></div>
+  <script>
+    (function () {
+      'use strict';
 
-<div id="all-section">
-  <div class="sec-t" id="sec-title">همه</div>
-  <div class="grid" id="grid"></div>
-</div>
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function faNum(n) { return Number(n || 0).toLocaleString('fa-IR'); }
 
-<div id="cat-sections"></div>
+      function noImgSvg(title) {
+        return '<svg viewBox="0 0 160 120" width="100%" height="100%" role="img" aria-label="' + esc(title || 'بدون تصویر') + '" style="background:#ECF3F7;">' +
+          '<rect x="12" y="12" width="136" height="96" rx="12" fill="none" stroke="#159A6E" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+          '<text x="80" y="64" text-anchor="middle" font-size="11" fill="#526775">بدون تصویر</text></svg>';
+      }
 
-<div class="info-bar">آتلیه — منوی دیجیتال ◆ برای جزئیات روی هر محصول کلیک کنید</div>
+      // Validates & extracts nutrition object only when real numeric data is present
+      function parseNutrition(item) {
+        var n = item && (item.nutrition || item.nutrition_info);
+        if (!n) return null;
+        if (typeof n === 'string') {
+          try { n = JSON.parse(n); } catch (e) { return null; }
+        }
+        if (typeof n !== 'object' || Array.isArray(n)) return null;
+        var kcal = Number(n.calories !== undefined ? n.calories : n.kcal);
+        var pro = Number(n.protein_g !== undefined ? n.protein_g : n.protein);
+        var carb = Number(n.carbs_g !== undefined ? n.carbs_g : n.carbs);
+        var fat = Number(n.fat_g !== undefined ? n.fat_g : n.fat);
+        if (!isFinite(kcal) && !isFinite(pro) && !isFinite(carb) && !isFinite(fat)) return null;
+        return {
+          calories: isFinite(kcal) ? Math.round(kcal) : null,
+          protein: isFinite(pro) ? Math.round(pro) : null,
+          carbs: isFinite(carb) ? Math.round(carb) : null,
+          fat: isFinite(fat) ? Math.round(fat) : null,
+          serving: n.serving || n.serving_label || '',
+          goal: n.goal || ''
+        };
+      }
 
-<div class="detail" id="dtl">
-  <div class="dh"><img id="di" src="" onclick="openLightbox()"><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-  <div class="dbo" id="db"></div>
-</div>
-<div class="lightbox" id="lb" onclick="closeLightbox()"><img id="lb-img" src=""></div>
+      function renderMacroGrid(nut) {
+        if (!nut) return '';
+        return '<div class="mb-macro-row">' +
+          '<div class="mb-macro-cell"><strong>' + (nut.calories !== null ? faNum(nut.calories) : '—') + '</strong><span>کیلوکالری</span></div>' +
+          '<div class="mb-macro-cell"><strong style="color:#159A6E">' + (nut.protein !== null ? faNum(nut.protein) + ' گرم' : '—') + '</strong><span>پروتئین</span></div>' +
+          '<div class="mb-macro-cell"><strong>' + (nut.carbs !== null ? faNum(nut.carbs) + ' گرم' : '—') + '</strong><span>کربوهیدرات</span></div>' +
+          '<div class="mb-macro-cell"><strong>' + (nut.fat !== null ? faNum(nut.fat) + ' گرم' : '—') + '</strong><span>چربی</span></div>' +
+        '</div>';
+      }
 
-<script src="data/products.js"></script>
-<script>
-const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-const CATS=[
-  {id:'all',n:'همه'},
-  {id:'hot-coffee',n:'قهوه گرم'},
-  {id:'iced-coffee',n:'قهوه سرد'},
-  {id:'tea',n:'چای'},
-  {id:'smoothies',n:'اسموتی'},
-  {id:'breakfast',n:'صبحانه'},
-  {id:'desserts',n:'دسر'}
-];
-let cur='all';
+      function renderMiniMacros(nut) {
+        if (!nut) return '';
+        var parts = [];
+        if (nut.calories !== null) parts.push('<span class="mb-mini-pill">' + faNum(nut.calories) + ' kcal</span>');
+        if (nut.protein !== null) parts.push('<span class="mb-mini-pill is-pro">پروتئین ' + faNum(nut.protein) + 'g</span>');
+        if (nut.carbs !== null) parts.push('<span class="mb-mini-pill">کربو ' + faNum(nut.carbs) + 'g</span>');
+        if (nut.fat !== null) parts.push('<span class="mb-mini-pill">چربی ' + faNum(nut.fat) + 'g</span>');
+        return parts.length ? '<div class="mb-mini-macros">' + parts.join('') + '</div>' : '';
+      }
 
-function fpr(p){if(typeof p!=='number'||isNaN(p))return'—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان'}
+      var defaultData = {
+        restaurant: {
+          name: 'گریل‌خانه مدرن بلو — تغذیه ورزشی',
+          tagline: 'وعده‌های دقیق پروتئینی، گریل بدون روغن اضافی و کاسه‌های تازه با محاسبه شفاف ماکروها',
+          hours: 'هر روز ۰۷:۳۰ تا ۲۳:۰۰',
+          phone: '۰۲۱-۲۲۰۴۷۷۸۸',
+          address: 'تهران، سعادت‌آباد، بلوار فرهنگ، پلاک ۳۳',
+          currency: 'تومان'
+        },
+        categories: [
+          { id: 'protein-bowls', name: 'کاسه‌های پروتئین کامل', description: 'ترکیب غلات کامل، پروتئین گریل و سبزیجات تازه' },
+          { id: 'clean-grills', name: 'گریل‌های پاک ورزشکاری', description: 'پخت‌شده روی گریل بدون کره یا روغن اضافی' },
+          { id: 'fit-breakfast', name: 'صبحانه فیتنس و انرژی', description: 'شروع روز با پروتئین و فیبر متعادل' },
+          { id: 'wraps-snacks', name: 'رپ و اسنک‌های میان‌وعده', description: 'نان غلات کامل و میان‌وعده‌های طبیعی بدون شکر افزوده' },
+          { id: 'recovery', name: 'وعده‌های پیش و پس از تمرین', description: 'پشتیبانی از بازسازی عضله و انرژی پایدار' },
+          { id: 'balanced-salads', name: 'سالادهای متعادل و کم‌چرب', description: 'سبزیجات فصل با سس‌های سبک زیتون و ماست' },
+          { id: 'smoothies', name: 'اسموتی و نوشیدنی‌های طبیعی', description: 'بدون شکر تصفیه‌شده و افزودنی مصنوعی' },
+          { id: 'preworkout-coffee', name: 'قهوه پیش‌تمرین و دمنوش', description: 'اسپرسوهای خالص و نوشیدنی‌های بدون قند' }
+        ],
+        products: [
+          // 1. Protein Bowls (6) - Atwater verified: 4*P + 4*C + 9*F ~= kcal
+          { id: 'mb-01', category_id: 'protein-bowls', name: 'کاسه کینوا، مرغ گریل و آووکادو', description: 'کینوای سه‌رنگ پخته‌شده، ۱۵۰ گرم سینه مرغ گریل لیمویی، آووکادو تازه، گوجه گیلاسی و هویج رنده‌شده', price: 395000, is_featured: true, is_available: true, image: 'images/chicken-quinoa-protein-bowl.webp', ingredients: ['سینه مرغ گریل', 'کینوا', 'آووکادو', 'گوجه گیلاسی'], allergens: [], nutrition: { calories: 512, protein_g: 42, carbs_g: 41, fat_g: 20, serving: '۳۸۰ گرم (برآورد دمو)', goal: 'پروتئین بالا' } },
+          { id: 'mb-02', category_id: 'protein-bowls', name: 'کاسه پوکه سالمون، انبه و آووکادو', description: '۱۲۰ گرم سالمون تازه، برنج قهوه‌ای، آووکادو، انبه، خیار و کنجد سیاه با سس سویای کم‌نمک', price: 625000, is_featured: true, is_available: true, image: 'images/salmon-poke-avocado-bowl.webp', ingredients: ['سالمون تازه', 'برنج قهوه‌ای', 'آووکادو', 'انبه'], allergens: ['ماهی', 'کنجد', 'سویا'], nutrition: { calories: 536, protein_g: 34, carbs_g: 46, fat_g: 24, serving: '۳۶۰ گرم (برآورد دمو)', goal: 'امگا ۳ بالا' } },
+          { id: 'mb-03', category_id: 'protein-bowls', name: 'کاسه مرغ تریاکی و برنج قهوه‌ای', description: '۱۴۰ گرم فیله مرغ گریل با گلیز سبک تریاکی، برنج قهوه‌ای بخارپز و پیازچه تازه', price: 385000, is_available: true, image: 'images/teriyaki-chicken-bowl.webp', ingredients: ['سینه مرغ', 'برنج قهوه‌ای', 'پیازچه', 'کنجد'], allergens: ['سویا', 'کنجد'], nutrition: { calories: 485, protein_g: 38, carbs_g: 54, fat_g: 13, serving: '۳۷۰ گرم (برآورد دمو)', goal: 'وعده پس از تمرین' } },
+          { id: 'mb-04', category_id: 'protein-bowls', name: 'کاسه فلافل تنوری و حمص گیاهی', description: 'فلافل پخته‌شده در فر بدون سرخ‌کردن، حمص نخود، خیار، گوجه و جعفری تازه', price: 295000, is_available: true, image: 'images/falafel-tahini-pita.webp', ingredients: ['فلافل تنوری', 'حمص', 'جعفری', 'نان پیتا سبوس‌دار'], allergens: ['کنجد', 'گلوتن'], nutrition: { calories: 458, protein_g: 18, carbs_g: 56, fat_g: 18, serving: '۳۵۰ گرم (برآورد دمو)', goal: 'گیاهی' } },
+          { id: 'mb-05', category_id: 'protein-bowls', name: 'کاسه سزار گریل لایت با سس ماست', description: '۱۴۰ گرم مرغ گریل بدون روغن، کاهوی رسمی ترد و سس ماست یونانی-لیمو به جای سس سنگین', price: 355000, is_available: true, image: 'images/caesar-salad-overhead-photography-white--1.webp', ingredients: ['سینه مرغ', 'کاهو رسمی', 'ماست یونانی', 'پارمسان'], allergens: ['لبنیات', 'گلوتن'], nutrition: { calories: 385, protein_g: 36, carbs_g: 22, fat_g: 17, serving: '۳۳۰ گرم (برآورد دمو)', goal: 'متعادل' } },
+          { id: 'mb-06', category_id: 'protein-bowls', name: 'کاسه استیک فیله و سبزیجات گریل', description: '۱۵۰ گرم استیک راسته بدون چربی مرینیت‌شده با رزماری، مارچوبه و کینوا', price: 790000, is_available: true, image: 'images/grilled-steak-fine-dining-dark-moody-foo-2.webp', ingredients: ['راسته گوساله', 'کینوا', 'سبزیجات گریل'], allergens: [], nutrition: { calories: 544, protein_g: 44, carbs_g: 38, fat_g: 24, serving: '۳۸۰ گرم (برآورد دمو)', goal: 'پروتئین بالا' } },
 
-function rc(){
-  document.getElementById('cats').innerHTML=CATS.map(c=>{
-    const act=cur===c.id?'ac':'';
-    return `<div class="cp ${act}" onclick="sc('${c.id}')">${c.n}</div>`;
-  }).join('');
-}
+          // 2. Clean Grills (6)
+          { id: 'mb-07', category_id: 'clean-grills', name: 'فیله سالمون گریل با مارچوبه تازه', description: '۲۲۰ گرم سالمون نروژی گریل‌شده بدون کره اضافی همراه با مارچوبه بخارپز و لیموی تازه', price: 860000, is_featured: true, is_available: true, image: 'images/grilled-salmon-asparagus.webp', ingredients: ['فیله سالمون', 'مارچوبه', 'لیموترش'], allergens: ['ماهی'], nutrition: { calories: 427, protein_g: 36, carbs_g: 10, fat_g: 27, serving: '۳۰۰ گرم (برآورد دمو)', goal: 'کم‌کربوهیدرات' } },
+          { id: 'mb-08', category_id: 'clean-grills', name: 'استیک سینه مرغ گریل و سبزیجات فصل', description: '۲۰۰ گرم سینه مرغ مرینیت‌شده با آب‌لیمو و آویشن در کنار کدو، هویج و فلفل گریل', price: 375000, is_available: true, image: 'images/chicken-steak-grilled-plate-vegetables-1.webp', ingredients: ['سینه مرغ خالص', 'کدو سبز', 'فلفل دلمه‌ای'], allergens: [], nutrition: { calories: 330, protein_g: 46, carbs_g: 14, fat_g: 10, serving: '۳۰۰ گرم (برآورد دمو)', goal: 'پروتئین بالا' } },
+          { id: 'mb-09', category_id: 'clean-grills', name: 'مدالیون فیله گوساله کم‌چرب', description: '۱۸۰ گرم فیله خالص گوساله گریل‌شده با فلفل سیاه درشت و سبزیجات تنوری', price: 890000, is_available: true, image: 'images/grilled-steak-fine-dining-dark-moody-foo-3.webp', ingredients: ['فیله گوساله پاک', 'سبزیجات بخارپز'], allergens: [], nutrition: { calories: 409, protein_g: 43, carbs_g: 12, fat_g: 21, serving: '۲۸۰ گرم (برآورد دمو)', goal: 'کم‌کربوهیدرات' } },
+          { id: 'mb-10', category_id: 'clean-grills', name: 'میگو گریل با لیمو و جعفری', description: '۱۸۰ گرم میگوی پاک‌شده گریل‌شده با آب لیموی تازه، سیر و جعفری خردشده', price: 720000, is_available: true, image: 'images/garlic-butter-shrimp-dark.webp', ingredients: ['میگو', 'لیمو تازه', 'جعفری'], allergens: ['سخت‌پوستان'], nutrition: { calories: 271, protein_g: 34, carbs_g: 9, fat_g: 11, serving: '۲۶۰ گرم (برآورد دمو)', goal: 'کم‌کالری' } },
+          { id: 'mb-11', category_id: 'clean-grills', name: 'جوجه‌کباب زعفرانی بدون کره (بشقاب رژیمی)', description: '۲۲۰ گرم فیله مرغ زعفرانی گریل‌شده به همراه گوجه کبابی و سبزی خوردن تازه', price: 390000, is_available: true, image: 'images/joojeh-kebab-chicken-saffron-persian-gri-1.webp', ingredients: ['فیله مرغ', 'زعفران', 'گوجه کبابی'], allergens: [], nutrition: { calories: 342, protein_g: 48, carbs_g: 10, fat_g: 12, serving: '۳۱۰ گرم (برآورد دمو)', goal: 'پروتئین بالا' } },
+          { id: 'mb-12', category_id: 'clean-grills', name: 'هشت‌پای گریل مدیترانه‌ای و روغن زیتون', description: '۲۰۰ گرم هشت‌پای گریل با لیمو، جعفری و یک قاشق روغن زیتون فرابکر', price: 870000, is_available: false, image: 'images/grilled-octopus-plate.webp', ingredients: ['هشت‌پا', 'روغن زیتون', 'لیمو'], allergens: ['نرم‌تنان'], nutrition: { calories: 310, protein_g: 38, carbs_g: 8, fat_g: 14, serving: '۲۵۰ گرم (برآورد دمو)', goal: 'کم‌کربوهیدرات' } },
 
-function rg(){
-  let items=PRODUCTS;
-  if(cur!=='all')items=items.filter(p=>p.category_id===cur);
-  const catName=CATS.find(c=>c.id===cur)?.n||'همه';
-  document.getElementById('sec-title').textContent=catName;
-  const ts=['۱۵','۲۰','۲۵','۳۰'];
-  document.getElementById('grid').innerHTML=items.map((p,i)=>`<div class="cd" style="animation-delay:${i*0.04}s" onclick="od('${p.id}')">
-    <div class="ciw">${p.photo?`<img src="${p.photo}" loading="lazy">`:'<div class="mi">عکس در انتظار<br>تأمین</div>'}</div>
-    <div class="cn">${p.name}</div>
-    <div class="ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${ts[i%ts.length]} دقیقه</div>
-    <div class="cds">${p.description||''}</div>
-    <div class="cbt"><div class="cpr">${fpr(p.price)}</div></div>
-  </div>`).join('');
-}
+          // 3. Fitness Breakfast (5)
+          { id: 'mb-13', category_id: 'fit-breakfast', name: 'تست آووکادو و تخم‌مرغ پوچ‌شده روی نان جو', description: 'یک اسلایس نان چاودار و جو سبوس‌دار، نصف آووکادو و دو عدد تخم‌مرغ پوچ‌شده', price: 275000, is_available: true, image: 'images/avocado-toast-egg-poached-sourdough-plat-1.webp', ingredients: ['نان جو سبوس‌دار', 'آووکادو', 'تخم‌مرغ'], allergens: ['گلوتن', 'تخم‌مرغ'], nutrition: { calories: 356, protein_g: 16, carbs_g: 28, fat_g: 20, serving: '۲۴۰ گرم (برآورد دمو)', goal: 'صبحانه متعادل' } },
+          { id: 'mb-14', category_id: 'fit-breakfast', name: 'کاسه ماست یونانی، چیا و توت‌های تازه', description: 'ماست یونانی کم‌چرب، دانه چیا خیس‌خورده، توت‌فرنگی، بلوبری و بادام برشته', price: 245000, is_available: true, image: 'images/chia-berry-yogurt-bowl.webp', ingredients: ['ماست یونانی', 'دانه چیا', 'توت', 'بادام'], allergens: ['لبنیات', 'مغزها'], nutrition: { calories: 312, protein_g: 22, carbs_g: 29, fat_g: 12, serving: '۲۵۰ گرم (برآورد دمو)', goal: 'پروتئین و فیبر' } },
+          { id: 'mb-15', category_id: 'fit-breakfast', name: 'پنکیک جو دوسر و عسل طبیعی', description: 'پنکیک تهیه‌شده از جو دوسر آسیاب‌شده و سفیده تخم‌مرغ با میوه‌های تازه', price: 265000, is_available: true, image: 'images/pancake-stack-syrup-butter-breakfast-pla-2.webp', ingredients: ['جو دوسر', 'سفیده تخم‌مرغ', 'عسل طبیعی'], allergens: ['تخم‌مرغ'], nutrition: { calories: 344, protein_g: 20, carbs_g: 48, fat_g: 8, serving: '۲۳۰ گرم (برآورد دمو)', goal: 'انرژی صبحگاهی' } },
+          { id: 'mb-16', category_id: 'fit-breakfast', name: 'تست آووکادو، کنجد و آب‌لیمو (گیاهی)', description: 'نان خمیرترش سبوس‌دار با آووکادوی تازه، تخم کتان و دانه کنجد', price: 245000, is_available: true, image: 'images/avocado-toast-brunch-minimal-food-photog-1.webp', ingredients: ['نان خمیرترش', 'آووکادو', 'کنجد و کتان'], allergens: ['گلوتن', 'کنجد'], nutrition: { calories: 298, protein_g: 8, carbs_g: 30, fat_g: 16, serving: '۱۹۰ گرم (برآورد دمو)', goal: 'گیاهی' } },
+          { id: 'mb-17', category_id: 'fit-breakfast', name: 'حلیم گندم کم‌شکر صبحانه (سروینگ کنترل‌شده)', description: 'گندم و بوقلمون پخته‌شده، سرو بدون شکر و با یک قاشق چای‌خوری کنجد و دارچین', price: 220000, is_available: true, image: 'images/halim-persian-breakfast.webp', ingredients: ['گندم سبوس‌دار', 'گوشت بوقلمون', 'دارچین'], allergens: ['گلوتن', 'کنجد'], nutrition: { calories: 331, protein_g: 19, carbs_g: 44, fat_g: 9, serving: '۲۶۰ گرم (برآورد دمو)', goal: 'پروتئین و فیبر' } },
 
-function sc(id){cur=id;rc();rg()}
+          // 4. Wraps & Healthy Snacks (5)
+          { id: 'mb-18', category_id: 'wraps-snacks', name: 'رپ مرغ گریل با نان غلات کامل', description: 'تورتیلای غلات کامل، ۱۲۰ گرم مرغ گریل‌شده، اسفناج، پیاز قرمز و سس خردل سبک', price: 320000, is_available: true, image: 'images/grilled-chicken-fitness-wrap.webp', ingredients: ['تورتیلای غلات کامل', 'سینه مرغ', 'اسفناج'], allergens: ['گلوتن'], nutrition: { calories: 421, protein_g: 34, carbs_g: 42, fat_g: 13, serving: '۲۹۰ گرم (برآورد دمو)', goal: 'پروتئین بالا' } },
+          { id: 'mb-19', category_id: 'wraps-snacks', name: 'توپک انرژی خرما و بادام (۳ عدد)', description: 'بدون شکر افزوده؛ تهیه‌شده از خرمای مضافتی، بادام بوداده، کنجد و پودر کاکائو', price: 155000, is_available: true, image: 'images/date-almond-energy-balls.webp', ingredients: ['خرما', 'بادام درختی', 'کنجد'], allergens: ['مغزها', 'کنجد'], nutrition: { calories: 263, protein_g: 7, carbs_g: 34, fat_g: 11, serving: '۹۰ گرم (برآورد دمو)', goal: 'بدون شکر افزوده' } },
+          { id: 'mb-20', category_id: 'wraps-snacks', name: 'دیپ حمص و نان پیتای سبوس‌دار', description: 'حمص کم‌روغن با نخود، ارده، لیموی تازه و برش‌های نان پیتای تنوری', price: 215000, is_available: true, image: 'images/hummus-pita-mezze.webp', ingredients: ['نخود', 'ارده', 'پیتا سبوس‌دار'], allergens: ['کنجد', 'گلوتن'], nutrition: { calories: 334, protein_g: 12, carbs_g: 44, fat_g: 12, serving: '۲۴۰ گرم (برآورد دمو)', goal: 'گیاهی' } },
+          { id: 'mb-21', category_id: 'wraps-snacks', name: 'سیب‌زمینی ودج تنوری با رزماری (بدون سرخ‌کردن)', description: 'سیب‌زمینی برشته در فر هواپز با حداقل روغن زیتون، رزماری و نمک دریایی', price: 195000, is_available: true, image: 'images/rosemary-potato-wedges.webp', ingredients: ['سیب‌زمینی', 'رزماری', 'روغن زیتون'], allergens: [], nutrition: { calories: 249, protein_g: 5, carbs_g: 44, fat_g: 6, serving: '۲۲۰ گرم (برآورد دمو)', goal: 'کربوهیدرات پیش‌تمرین' } },
+          { id: 'mb-22', category_id: 'wraps-snacks', name: 'بروشتای گوجه تازه و ریحان روی نان تست', description: 'نان جو برشته با گوجه گیلاسی، سیر تازه و چند قطره روغن زیتون', price: 185000, is_available: true, image: 'images/bruschetta-tomato-basil-olive-oil-crosti-1.webp', ingredients: ['نان جو', 'گوجه گیلاسی', 'ریحان'], allergens: ['گلوتن'], nutrition: { calories: 214, protein_g: 6, carbs_g: 30, fat_g: 8, serving: '۱۸۰ گرم (برآورد دمو)', goal: 'میان‌وعده سبک' } },
 
-function od(pid){
-  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  const i=document.getElementById('di'),m=document.getElementById('dm');
-  if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}
-  else{i.style.display='none';m.style.display='flex';}
-  document.getElementById('db').innerHTML=`
-    <h2 class="dt">${p.name}</h2><p class="dd">${p.description||''}</p>
-    <div class="dp">${fpr(p.price)}</div>
-    ${!p.available?'<div class="unavail">در حال حاضر در دسترس نیست</div>':''}
-    <div class="ds"><h4><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ترکیبات</h4>
-    <div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">—</span>'}</div></div>
-    <div class="ds"><h4><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>آلرژن‌ها</h4>
-    <div class="ch">${(p.allergens||[]).map(a=>'<span class="all">'+(AF[a]||a)+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">ندارد</span>'}</div></div>`;
-  document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';
-}
-function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
-function openLightbox(){const s=document.getElementById('di').src;if(s){document.getElementById('lb-img').src=s;document.getElementById('lb').classList.add('open');}}
-function closeLightbox(){document.getElementById('lb').classList.remove('open');}
-function showInfo(){alert('آتلیه\nمنوی دیجیتال\n\nبرای مشاهده جزئیات هر محصول روی آن کلیک کنید.\nبرای بزرگ‌نمایی تصویر، در صفحه جزئیات روی عکس بزنید.')}
+          // 5. Pre/Post Workout & Recovery (4)
+          { id: 'mb-23', category_id: 'recovery', name: 'پلاتر نودل میگو و جوانه ماش (وعده ریکاوری)', description: 'نودل برنج با ۱۵۰ گرم میگوی گریل، جوانه ماش، لیموترش و بادام‌زمینی خردشده', price: 495000, is_available: true, image: 'images/pad-thai-shrimp-lime.webp', ingredients: ['نودل برنج', 'میگو', 'جوانه ماش'], allergens: ['سخت‌پوستان', 'بادام‌زمینی'], nutrition: { calories: 469, protein_g: 32, carbs_g: 56, fat_g: 13, serving: '۳۴۰ گرم (برآورد دمو)', goal: 'وعده پس از تمرین' } },
+          { id: 'mb-24', category_id: 'recovery', name: 'پلاتر سوشی سالمون و برنج سرکه', description: '۸ تکه سوشی نگیری و ماکی با سالمون تازه و برنج استاندارد سوشی', price: 740000, is_available: true, image: 'images/salmon-sushi-platter.webp', ingredients: ['سالمون تازه', 'برنج سوشی', 'نوری'], allergens: ['ماهی'], nutrition: { calories: 419, protein_g: 28, carbs_g: 52, fat_g: 11, serving: '۲۷۰ گرم (برآورد دمو)', goal: 'امگا ۳ و کربوهیدرات' } },
+          { id: 'mb-25', category_id: 'recovery', name: 'ریزوتو سبز اسفناج و نخودفرنگی', description: 'برنج آربوریو با پوره اسفناج تازه، نخودفرنگی شیرین و پارمسان کنترل‌شده', price: 370000, is_available: true, image: 'images/green-risotto-overhead.webp', ingredients: ['برنج آربوریو', 'اسفناج', 'نخودفرنگی'], allergens: ['لبنیات'], nutrition: { calories: 412, protein_g: 14, carbs_g: 62, fat_g: 12, serving: '۳۱۰ گرم (برآورد دمو)', goal: 'انرژی پایدار' } },
+          { id: 'mb-26', category_id: 'recovery', name: 'سوپ گرم جو و سبزیجات سبک', description: 'سوپ کم‌نمک جو، هویج، جعفری و آب‌مرغ خانگی بدون خامه', price: 185000, is_available: true, image: 'images/barley-soup-persian-warm-bowl-overhead-1.webp', ingredients: ['جو پوست‌کنده', 'هویج', 'جعفری'], allergens: ['گلوتن'], nutrition: { calories: 202, protein_g: 8, carbs_g: 34, fat_g: 4, serving: '۳۰۰ میلی‌لیتر (برآورد دمو)', goal: 'کم‌چرب' } },
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();cd();}});
-rc();rg();
-</script>
+          // 6. Balanced Salads (5)
+          { id: 'mb-27', category_id: 'balanced-salads', name: 'سالاد یونانی با فتا کم‌نمک و زیتون', description: 'خیار، گوجه، پیاز قرمز، زیتون سبز و پنیر فتا همراه با آب‌لیموی تازه', price: 280000, is_available: true, image: 'images/greek-feta-olive-salad.webp', ingredients: ['پنیر فتا', 'زیتون', 'خیار و گوجه'], allergens: ['لبنیات'], nutrition: { calories: 271, protein_g: 11, carbs_g: 14, fat_g: 19, serving: '۲۸۰ گرم (برآورد دمو)', goal: 'کم‌کربوهیدرات' } },
+          { id: 'mb-28', category_id: 'balanced-salads', name: 'سالاد شیرازی تازه با آبغوره طبیعی', description: 'نگینی خیار، گوجه و پیاز با نعنا خشک و آبغوره طبیعی بدون روغن', price: 145000, is_available: true, image: 'images/salad-shirazi-persian.webp', ingredients: ['خیار', 'گوجه', 'پیاز', 'آبغوره'], allergens: [], nutrition: { calories: 69, protein_g: 2, carbs_g: 13, fat_g: 1, serving: '۲۳۰ گرم (برآورد دمو)', goal: 'کم‌کالری' } },
+          { id: 'mb-29', category_id: 'balanced-salads', name: 'سوپ سرد آووکادو و گشنیز تازه', description: 'پوره خنک آووکادو، لیمو، خیار و گشنیز بدون خامه و کره', price: 225000, is_available: true, image: 'images/avocado-soup-overhead.webp', ingredients: ['آووکادو', 'گشنیز', 'لیموترش'], allergens: [], nutrition: { calories: 234, protein_g: 4, carbs_g: 14, fat_g: 18, serving: '۲۵۰ میلی‌لیتر (برآورد دمو)', goal: 'چربی‌های مفید' } },
+          { id: 'mb-30', category_id: 'balanced-salads', name: 'بورانی اسفناج و ماست یونانی پروتئینه', description: 'اسفناج بخارپز مخلوط‌شده با ماست چکیده کم‌چرب و سیر تازه', price: 175000, is_available: true, image: 'images/borani-esfenaj-persian.webp', ingredients: ['اسفناج', 'ماست یونانی کم‌چرب', 'سیر'], allergens: ['لبنیات'], nutrition: { calories: 141, protein_g: 13, carbs_g: 11, fat_g: 5, serving: '۲۰۰ گرم (برآورد دمو)', goal: 'سبک و پروتئینی' } },
+          { id: 'mb-31', category_id: 'balanced-salads', name: 'بشقاب سبزی خوردن و مغز گردو', description: 'سبزیجات تازه شسته‌شده روزانه همراه با چند عدد گردوی تازه', price: 135000, is_available: true, image: 'images/sabzi-khordan-persian.webp', ingredients: ['سبزیجات معطر تازه', 'گردو'], allergens: ['مغزها'], nutrition: { calories: 138, protein_g: 4, carbs_g: 8, fat_g: 10, serving: '۱۵۰ گرم (برآورد دمو)', goal: 'گیاهی' } },
+
+          // 7. Natural Smoothies & Juices (5)
+          { id: 'mb-32', category_id: 'smoothies', name: 'اسموتی سبز اسفناج، سیب سبز و موز', description: 'برگ اسفناج تازه، نصف موز، سیب سبز و آب تصفیه‌شده بدون شکر افزوده', price: 175000, is_available: true, image: 'images/green-spinach-protein-smoothie.webp', ingredients: ['اسفناج', 'سیب سبز', 'موز'], allergens: [], nutrition: { calories: 174, protein_g: 5, carbs_g: 34, fat_g: 2, serving: '۳۵۰ میلی‌لیتر (برآورد دمو)', goal: 'بدون شکر افزوده' } },
+          { id: 'mb-33', category_id: 'smoothies', name: 'اسموتی توت‌فرنگی و ماست یونانی', description: 'توت‌فرنگی تازه، ماست یونانی کم‌چرب و یخ خردشده برای ریکاوری سبک', price: 185000, is_available: true, image: 'images/fresh-juice-smoothie-colorful-glass-phot-2.webp', ingredients: ['توت‌فرنگی', 'ماست یونانی'], allergens: ['لبنیات'], nutrition: { calories: 190, protein_g: 14, carbs_g: 27, fat_g: 3, serving: '۳۵۰ میلی‌لیتر (برآورد دمو)', goal: 'پروتئین و میوه' } },
+          { id: 'mb-34', category_id: 'smoothies', name: 'آب پرتقال تازه فشارسرد (۱۰۰٪ طبیعی)', description: 'آب پرتقال تازه بدون شکر، آب یا نگهدارنده', price: 155000, is_available: true, image: 'images/fresh-orange-juice-glass.webp', ingredients: ['پرتقال تازه'], allergens: [], nutrition: { calories: 132, protein_g: 2, carbs_g: 31, fat_g: 0, serving: '۳۰۰ میلی‌لیتر (برآورد دمو)', goal: 'ویتامین C طبیعی' } },
+          { id: 'mb-35', category_id: 'smoothies', name: 'لیموناد نعنای تازه بدون شکر تصفیه‌شده', description: 'آب لیموی تازه، برگ نعنای کوبیده و سودا با شیرین‌کننده بسیار ملایم استویا', price: 135000, is_available: true, image: 'images/fresh-mint-lemonade-glass.webp', ingredients: ['لیموترش', 'نعنا', 'سودا'], allergens: [], nutrition: { calories: 28, protein_g: 0, carbs_g: 7, fat_g: 0, serving: '۳۳۰ میلی‌لیتر (برآورد دمو)', goal: 'کم‌کالری' } },
+          { id: 'mb-36', category_id: 'smoothies', name: 'آب انار طبیعی فشارسرد', description: 'انار دانه‌شده و فشرده‌شده تازه فصل بدون افزودنی', price: 165000, is_available: true, image: 'images/fresh-pomegranate-juice-glass.webp', ingredients: ['انار تازه'], allergens: [], nutrition: { calories: 148, protein_g: 1, carbs_g: 36, fat_g: 0, serving: '۲۸۰ میلی‌لیتر (برآورد دمو)', goal: 'طبیعی ۱۰۰٪' } },
+
+          // 8. Pre-workout Coffee (4)
+          { id: 'mb-37', category_id: 'preworkout-coffee', name: 'ماچا لاته شیر بادام (بدون شکر افزوده)', description: 'پودر ماچای سبز خالص ژاپن با شیر بادام غیرشیرین بخارداده', price: 175000, is_available: true, image: 'images/matcha-latte-cup-pexels-stockcake-2.webp', ingredients: ['ماچا خالص', 'شیر بادام بدون شکر'], allergens: ['مغزها'], nutrition: { calories: 81, protein_g: 3, carbs_g: 6, fat_g: 5, serving: '۳۰۰ میلی‌لیتر (برآورد دمو)', goal: 'بدون شکر افزوده' } },
+          { id: 'mb-38', category_id: 'preworkout-coffee', name: 'آیس آمریکانو و شیر کم‌چرب', description: 'دبل شات اسپرسو خالص عربیکا با یخ و ۱۰۰ میلی‌لیتر شیر کم‌چرب بدون سیروپ', price: 135000, is_available: true, image: 'images/iced-latte-coffee-cold-glass-layered-mil-2.webp', ingredients: ['اسپرسو دبل', 'شیر کم‌چرب'], allergens: ['لبنیات'], nutrition: { calories: 56, protein_g: 4, carbs_g: 6, fat_g: 2, serving: '۳۲۰ میلی‌لیتر (برآورد دمو)', goal: 'پیش‌تمرین' } },
+          { id: 'mb-39', category_id: 'preworkout-coffee', name: 'لاته تخصصی با شیر کم‌چرب', description: 'دبل اسپرسوی تک‌خاستگاه با شیر کم‌چرب بخارداده‌شده', price: 140000, is_available: true, image: 'images/specialty-coffee-latte-art-minimal-cafe--2.webp', ingredients: ['اسپرسو', 'شیر ۱.۵ درصد'], allergens: ['لبنیات'], nutrition: { calories: 95, protein_g: 7, carbs_g: 10, fat_g: 3, serving: '۲۴۰ میلی‌لیتر (برآورد دمو)', goal: 'کم‌چرب' } },
+          { id: 'mb-40', category_id: 'preworkout-coffee', name: 'قهوه ترک بدون شکر (تک‌نفره)', description: 'قهوه خالص دم‌کشیده بدون قند و شکر برای تمرکز پیش از تمرین', price: 115000, is_available: true, image: 'images/turkish-coffee-cup-saucer-traditional-2.webp', ingredients: ['پودر قهوه خالص'], allergens: [], nutrition: { calories: 8, protein_g: 0, carbs_g: 2, fat_g: 0, serving: '۹۰ میلی‌لیتر (برآورد دمو)', goal: 'پیش‌تمرین' } }
+        ]
+      };
+
+      function normalize(raw) {
+        var src = (raw && typeof raw === 'object') ? raw : defaultData;
+        var rest = src.restaurant || defaultData.restaurant;
+        var rawCats = Array.isArray(src.categories) ? src.categories : [];
+        var rawProds = Array.isArray(src.products) ? src.products : null;
+        var categories = [];
+        var products = [];
+
+        if (rawCats.length && rawCats.some(function (c) { return Array.isArray(c.products); })) {
+          rawCats.forEach(function (c, i) {
+            var cid = c.id !== undefined ? c.id : ('cat-' + i);
+            categories.push({ id: cid, name: c.name || 'دسته‌بندی', description: c.description || '' });
+            (c.products || []).forEach(function (p) {
+              products.push(Object.assign({}, p, { category_id: cid }));
+            });
+          });
+        } else {
+          categories = rawCats.length ? rawCats : defaultData.categories;
+          products = rawProds || defaultData.products;
+        }
+        return {
+          restaurant: {
+            name: rest.name || defaultData.restaurant.name,
+            tagline: rest.tagline || rest.description || defaultData.restaurant.tagline,
+            hours: rest.hours || rest.working_hours || defaultData.restaurant.hours,
+            phone: rest.phone || defaultData.restaurant.phone,
+            address: rest.address || defaultData.restaurant.address,
+            currency: rest.currency || 'تومان'
+          },
+          categories: categories,
+          products: products
+        };
+      }
+
+      var data = normalize(window.__MENU_DATA__);
+      var currency = data.restaurant.currency || 'تومان';
+      var byId = Object.create(null);
+      data.products.forEach(function (p) { byId[String(p.id)] = p; });
+
+      document.title = data.restaurant.name + ' — منوی دیجیتال';
+      document.getElementById('mbBrandName').textContent = data.restaurant.name;
+      document.getElementById('mbBrandTagline').textContent = data.restaurant.tagline;
+      document.getElementById('mbDishCount').textContent = faNum(data.products.length) + ' وعده';
+
+      var metas = [];
+      if (data.restaurant.hours) metas.push('<span>ساعت کاری: ' + esc(data.restaurant.hours) + '</span>');
+      if (data.restaurant.phone) metas.push('<span>تلفن: ' + esc(data.restaurant.phone) + '</span>');
+      if (data.restaurant.address) metas.push('<span>' + esc(data.restaurant.address) + '</span>');
+      document.getElementById('mbMetaLine').innerHTML = metas.join('');
+
+      var hasAnyNutrition = data.products.some(function (p) { return parseNutrition(p) !== null; });
+      if (!hasAnyNutrition) {
+        document.getElementById('mbDisclaimer').style.display = 'none';
+      }
+
+      // Featured Plates
+      var featured = data.products.filter(function (p) { return p.is_featured || p.featured; });
+      if (!featured.length) featured = data.products.slice(0, 3);
+      featured = featured.slice(0, 3);
+
+      var featSec = document.getElementById('mbFeaturedSection');
+      var featGrid = document.getElementById('mbFeaturedGrid');
+      if (!featured.length) {
+        featSec.style.display = 'none';
+      } else {
+        featGrid.innerHTML = featured.map(function (item) {
+          var avail = item.is_available !== false && item.available !== false;
+          var nut = parseNutrition(item);
+          var img = item.image
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="eager" decoding="async">'
+            : noImgSvg(item.name);
+          var kcalBadge = (nut && nut.calories !== null)
+            ? '<span class="mb-kcal-pill">' + faNum(nut.calories) + ' کیلوکالری</span>'
+            : (!avail ? '<span class="mb-kcal-pill" style="background:#991B1B;color:#FFF">ناموجود</span>' : '');
+          return '<button type="button" class="mb-feat-card mb-reveal' + (avail ? '' : ' is-unavailable') + '" data-item-id="' + esc(item.id) + '">' +
+            '<div class="mb-feat-media">' + img + kcalBadge + '</div>' +
+            '<div class="mb-feat-body">' +
+              (nut && nut.goal ? '<span class="mb-goal-tag">' + esc(nut.goal) + '</span>' : '') +
+              '<h3 class="mb-feat-name">' + esc(item.name) + '</h3>' +
+              '<p class="mb-feat-desc">' + esc(item.description || '') + '</p>' +
+              renderMacroGrid(nut) +
+              '<div class="mb-card-foot">' +
+                '<span class="mb-price">' + faNum(item.price) + '<small>' + esc(currency) + '</small></span>' +
+                '<span style="font-size:0.74rem;color:var(--mb-ink-soft)">جزئیات ←</span>' +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      // Nav & Categories
+      var navEl = document.getElementById('mbNav');
+      var rootEl = document.getElementById('mbMenuRoot');
+      var navHtml = [];
+      var secHtml = [];
+
+      data.categories.forEach(function (cat) {
+        var items = data.products.filter(function (p) { return String(p.category_id) === String(cat.id); });
+        if (!items.length) return;
+        var secId = 'mb-cat-' + esc(cat.id);
+
+        navHtml.push(
+          '<button type="button" class="mb-nav-btn' + (navHtml.length === 0 ? ' is-active' : '') + '" data-target="' + secId + '">' +
+            '<span>' + esc(cat.name) + '</span>' +
+            '<span class="mb-nav-count">' + faNum(items.length) + '</span>' +
+          '</button>'
+        );
+
+        var cards = items.map(function (item) {
+          var avail = item.is_available !== false && item.available !== false;
+          var nut = parseNutrition(item);
+          var img = item.image
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" decoding="async">'
+            : noImgSvg(item.name);
+          return '<button type="button" class="mb-item-card mb-reveal' + (avail ? '' : ' is-unavailable') + '" data-item-id="' + esc(item.id) + '">' +
+            '<div class="mb-item-thumb">' + img + '</div>' +
+            '<div class="mb-item-body">' +
+              '<div>' +
+                '<div class="mb-item-head">' +
+                  '<h3 class="mb-item-name">' + esc(item.name) + '</h3>' +
+                '</div>' +
+                '<p class="mb-item-desc">' + esc(item.description || '') + '</p>' +
+                renderMiniMacros(nut) +
+              '</div>' +
+              '<div class="mb-item-foot">' +
+                '<span class="mb-price">' + faNum(item.price) + '<small>' + esc(currency) + '</small></span>' +
+                (!avail ? '<span class="mb-badge-out">ناموجود</span>' : '<span style="font-size:0.72rem;color:var(--mb-ink-soft)">مشاهده ←</span>') +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        secHtml.push(
+          '<section class="mb-cat-section" id="' + secId + '">' +
+            '<div class="mb-section-head">' +
+              '<div class="mb-section-title-box">' +
+                '<span class="mb-accent-dot" aria-hidden="true"></span>' +
+                '<div>' +
+                  '<h2 class="mb-section-title">' + esc(cat.name) + '</h2>' +
+                  (cat.description ? '<p class="mb-section-sub">' + esc(cat.description) + '</p>' : '') +
+                '</div>' +
+              '</div>' +
+              '<span class="mb-section-sub">' + faNum(items.length) + ' مورد</span>' +
+            '</div>' +
+            '<div class="mb-items-grid">' + cards + '</div>' +
+          '</section>'
+        );
+      });
+
+      if (!secHtml.length) {
+        rootEl.innerHTML = '<div class="mb-empty">در حال حاضر موردی در منو ثبت نشده است.</div>';
+      } else {
+        navEl.innerHTML = navHtml.join('');
+        rootEl.innerHTML = secHtml.join('');
+      }
+
+      document.getElementById('mbFooter').innerHTML =
+        '<div class="mb-footer-top">' +
+          '<div><strong>' + esc(data.restaurant.name) + '</strong> — منوی دیجیتال تغذیه ورزشی (فقط نمایشی)</div>' +
+          '<div>' + esc(data.restaurant.address || '') + (data.restaurant.phone ? ' | ' + esc(data.restaurant.phone) : '') + '</div>' +
+        '</div>' +
+        '<div class="mb-footer-note">توجه: اطلاعات تغذیه‌ای منوی نمونه برآورد آزمایشی بر پایه سرو استاندارد هستند و جایگزین مشاوره یا تأیید رسمی متخصص تغذیه برای دستورپخت تجاری رستوران نمی‌باشند.</div>';
+
+      // Smooth category nav
+      navEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.mb-nav-btn');
+        if (!btn) return;
+        navEl.querySelectorAll('.mb-nav-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var sec = document.getElementById(btn.getAttribute('data-target'));
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Reveal observer
+      var reveals = document.querySelectorAll('.mb-reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el, i) {
+          el.style.transitionDelay = Math.min((i % 8) * 32, 190) + 'ms';
+          io.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Modal
+      var modal = document.getElementById('mbModal');
+      var modalMedia = document.getElementById('mbModalMedia');
+      var modalTitle = document.getElementById('mbModalTitle');
+      var modalPrice = document.getElementById('mbModalPrice');
+      var modalDesc = document.getElementById('mbModalDesc');
+      var modalNut = document.getElementById('mbModalNutrition');
+      var modalTags = document.getElementById('mbModalTags');
+      var modalNote = document.getElementById('mbModalNote');
+
+      function openModal(item) {
+        if (!item) return;
+        var avail = item.is_available !== false && item.available !== false;
+        var nut = parseNutrition(item);
+        modalMedia.innerHTML = item.image
+          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '">'
+          : noImgSvg(item.name);
+        modalTitle.textContent = item.name || '';
+        modalPrice.innerHTML = faNum(item.price) + '<small>' + esc(currency) + '</small>';
+        modalDesc.textContent = item.description || '';
+
+        if (nut) {
+          modalNut.innerHTML =
+            (nut.serving ? '<div class="mb-modal-serving">وزن/حجم سرو استاندارد: ' + esc(nut.serving) + '</div>' : '') +
+            renderMacroGrid(nut);
+        } else {
+          modalNut.innerHTML = '';
+        }
+
+        var tags = [];
+        if (nut && nut.goal) tags.push('<span class="mb-tag" style="background:#E8F6F0;color:#117A57">' + esc(nut.goal) + '</span>');
+        if (!avail) tags.push('<span class="mb-badge-out">ناموجود</span>');
+        if (Array.isArray(item.ingredients)) {
+          item.ingredients.forEach(function (ing) { tags.push('<span class="mb-tag">' + esc(ing) + '</span>'); });
+        }
+        if (Array.isArray(item.allergens)) {
+          item.allergens.forEach(function (al) { tags.push('<span class="mb-tag is-al">حساسیت‌زا: ' + esc(al) + '</span>'); });
+        }
+        modalTags.innerHTML = tags.join('');
+        modalNote.textContent = nut
+          ? 'مقادیر تغذیه‌ای بالا برآورد نمونه آزمایشی هستند؛ این منو صرفاً جهت مشاهده حضوری است.'
+          : 'این صفحه صرفاً برای مشاهده منو و انتخاب حضوری است.';
+        modal.classList.add('is-open');
+      }
+
+      function closeModal() { modal.classList.remove('is-open'); }
+
+      document.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-item-id]');
+        if (card) openModal(byId[card.getAttribute('data-item-id')]);
+      });
+      document.getElementById('mbModalClose').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>

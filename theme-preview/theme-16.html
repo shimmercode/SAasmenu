@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سفره‌خانه اصیل — منوی دیجیتال سنتی</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    @layer reset, tokens, base, layout, components, motion;
+
+    @layer tokens {
+      :root {
+        --font-main: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+        --bg-walnut: #1C120D;
+        --bg-walnut-light: #2B1C14;
+        --bg-parchment: #F4E7D1;
+        --bg-parchment-deep: #E8D5B7;
+        --termeh: #8A1538;
+        --termeh-dark: #630D26;
+        --copper: #C06E30;
+        --gold: #E3B46F;
+        --ink: #2B1A12;
+        --ink-muted: #6C5344;
+        --cream: #FAF0E0;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    }
+
+    @layer base {
+      body {
+        font-family: var(--font-main);
+        font-synthesis: none;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(192, 110, 48, 0.14), transparent 50%),
+          var(--bg-walnut);
+        color: var(--ink);
+        direction: rtl;
+        min-height: 100vh;
+        line-height: 1.7;
+      }
+    }
+
+    @layer layout {
+      .sofreh-outer {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: clamp(14px, 3vw, 30px);
+      }
+
+      /* Termeh-Framed Hero Banner */
+      .sofreh-hero {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 3px solid rgba(227, 180, 111, 0.42);
+        background: var(--bg-walnut-light);
+        min-height: 310px;
+        display: flex;
+        align-items: flex-end;
+        margin-bottom: 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      }
+      .sofreh-hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.62;
+      }
+      .sofreh-hero-overlay {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: clamp(22px, 4vw, 40px);
+        background: linear-gradient(0deg, rgba(28, 18, 13, 0.96) 15%, rgba(28, 18, 13, 0.68) 65%, transparent 100%);
+        color: var(--cream);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      /* Two-Pane Heritage Ledger: Parchment Main Menu + Dark Walnut Samovar Sidebar */
+      .heritage-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+        gap: 22px;
+        align-items: start;
+      }
+
+      .ledger-pane {
+        background: var(--bg-parchment);
+        border: 2px solid rgba(192, 110, 48, 0.45);
+        border-radius: 22px;
+        padding: clamp(18px, 3vw, 28px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
+      }
+
+      .samovar-pane {
+        background: linear-gradient(180deg, #2D1B14 0%, #20130E 100%);
+        border: 2px solid rgba(227, 180, 111, 0.35);
+        border-radius: 22px;
+        padding: 20px;
+        color: var(--cream);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+        position: sticky;
+        top: 18px;
+      }
+    }
+
+    @layer components {
+      .termeh-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: var(--termeh);
+        color: #FFF4E4;
+        font-size: 0.78rem;
+        border: 1px solid rgba(227, 180, 111, 0.45);
+        margin-bottom: 10px;
+      }
+      .hero-title {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        color: #FFF3DE;
+        line-height: 1.25;
+      }
+      .hero-sub {
+        font-size: 0.92rem;
+        color: rgba(250, 240, 224, 0.84);
+        max-width: 580px;
+        margin-top: 6px;
+      }
+      .seal-stamp {
+        padding: 12px 18px;
+        border-radius: 16px;
+        background: rgba(138, 21, 56, 0.82);
+        border: 1px solid rgba(227, 180, 111, 0.5);
+        text-align: center;
+        font-size: 0.8rem;
+        line-height: 1.7;
+      }
+
+      /* Filter Ribbon */
+      .cat-ribbon {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid rgba(192, 110, 48, 0.25);
+      }
+      .ribbon-btn {
+        padding: 7px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(138, 21, 56, 0.25);
+        background: rgba(255, 255, 255, 0.45);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.83rem;
+        cursor: pointer;
+        transition: all 0.22s var(--ease);
+      }
+      .ribbon-btn:hover { background: var(--bg-parchment-deep); }
+      .ribbon-btn.active {
+        background: var(--termeh);
+        color: #fff;
+        border-color: var(--termeh-dark);
+      }
+
+      /* Ledger Chapter + Copper Medallion Plate Items */
+      .ledger-section { margin-bottom: 26px; }
+      .ledger-section:last-child { margin-bottom: 0; }
+      .chapter-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .chapter-bar h2 {
+        font-size: 1.15rem;
+        color: var(--termeh);
+      }
+      .chapter-rule {
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(138, 21, 56, 0.4));
+      }
+
+      .medallion-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .medallion-row {
+        background: rgba(255, 251, 244, 0.72);
+        border: 1px solid rgba(192, 110, 48, 0.28);
+        border-radius: 18px;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+        container-type: inline-size;
+      }
+      .medallion-row:hover {
+        background: #FFFDF8;
+        transform: translateX(-3px);
+      }
+      .medallion-row.is-unavailable { opacity: 0.6; }
+
+      .copper-plate {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        padding: 4px;
+        background: linear-gradient(135deg, var(--copper), var(--gold));
+        box-shadow: 0 10px 22px rgba(43, 26, 18, 0.16);
+      }
+      .copper-plate-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        overflow: hidden;
+        background: var(--bg-parchment-deep);
+      }
+      .copper-plate-inner img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
+      .medallion-row:hover .copper-plate-inner img { transform: scale(1.07); }
+      .medallion-row.is-unavailable img { filter: grayscale(0.65); }
+
+      .row-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+        flex-wrap: wrap;
+      }
+      .row-name {
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .price-tag {
+        padding: 3px 11px;
+        border-radius: 999px;
+        background: var(--termeh);
+        color: #FFF4E4;
+        font-size: 0.84rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .row-desc {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+      .row-badges {
+        display: flex;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .tag-copper {
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: rgba(192, 110, 48, 0.16);
+        color: #854616;
+        font-size: 0.7rem;
+      }
+      .tag-sold {
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: rgba(185, 28, 28, 0.14);
+        color: #991B1B;
+        font-size: 0.7rem;
+      }
+
+      /* Samovar Sidebar Items */
+      .samovar-title {
+        font-size: 1.15rem;
+        color: var(--gold);
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(227, 180, 111, 0.28);
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .samovar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .samovar-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(227, 180, 111, 0.2);
+        border-radius: 16px;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 11px;
+        align-items: center;
+        cursor: pointer;
+        transition: border-color 0.24s var(--ease), background 0.24s var(--ease);
+      }
+      .samovar-card:hover {
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.09);
+      }
+      .samovar-thumb {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid rgba(227, 180, 111, 0.45);
+      }
+      .samovar-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+      .sofreh-footer {
+        margin-top: 24px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(227, 180, 111, 0.2);
+        color: rgba(250, 240, 224, 0.8);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.8rem;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 36px 14px;
+        color: var(--ink-muted);
+      }
+
+      /* View-Only Modal */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 10, 7, 0.74);
+        backdrop-filter: blur(4px);
+        z-index: 70;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .modal-bg.open { display: flex; }
+      .modal-card {
+        background: var(--bg-parchment);
+        border: 2px solid var(--copper);
+        border-radius: 22px;
+        max-width: 440px;
+        width: 100%;
+        padding: 22px;
+        position: relative;
+        box-shadow: 0 28px 66px rgba(0, 0, 0, 0.48);
+      }
+      .modal-x {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(138, 21, 56, 0.3);
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+      .modal-img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid var(--copper);
+        margin-bottom: 14px;
+      }
+      .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+      .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .chip {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--bg-parchment-deep);
+        font-size: 0.74rem;
+      }
+
+      @media (max-width: 920px) {
+        .heritage-grid { grid-template-columns: 1fr; }
+        .samovar-pane { position: static; }
+      }
+      @media (max-width: 560px) {
+        .medallion-row { grid-template-columns: 76px minmax(0, 1fr); }
+        .copper-plate { width: 76px; height: 76px; }
+      }
+    }
+
+    @layer motion {
+      .medallion-row, .samovar-card {
+        opacity: 0;
+        transform: translateY(10px);
+        animation: copperIn 0.42s var(--ease) forwards;
+      }
+      @keyframes copperIn { to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        .medallion-row, .samovar-card, .copper-plate-inner img {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sofreh-outer">
+    <header class="sofreh-hero">
+      <img class="sofreh-hero-img" src="images/hero-sofrehkhaneh-asil.webp" alt="سفره‌خانه اصیل ایرانی با سماور و ترمه و مجمعه مسی">
+      <div class="sofreh-hero-overlay">
+        <div>
+          <div class="termeh-ribbon">سفره‌خانه سنتی و چای‌خانه ذغالی</div>
+          <h1 class="hero-title" id="brandName">سفره‌خانه اصیل</h1>
+          <p class="hero-sub" id="brandTagline">میزبانی صمیمی در گرم‌خانه سنتی با دیزی سنگی، کباب‌های زغالی، خورشت‌های جاافتاده و سماور همیشه برقرار</p>
+        </div>
+        <div class="seal-stamp" id="heroStamp"></div>
+      </div>
+    </header>
+
+    <div class="heritage-grid">
+      <main class="ledger-pane">
+        <nav class="cat-ribbon" id="catRibbon" aria-label="فهرست دسته‌های سفره‌خانه"></nav>
+        <div id="ledgerContent" aria-live="polite"></div>
+      </main>
+
+      <aside class="samovar-pane" id="samovarPane">
+        <div class="samovar-title">
+          <span>سماورخانه و شیرینی سنتی</span>
+          <span style="font-size:0.76rem;color:rgba(250,240,224,0.72);">پای سماور</span>
+        </div>
+        <div class="samovar-list" id="samovarList"></div>
+      </aside>
+    </div>
+
+    <footer class="sofreh-footer" id="sofrehFooter"></footer>
+  </div>
+
+  <div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="mClose" aria-label="بستن">×</button>
+      <div class="modal-img" id="mImg"></div>
+      <h2 id="mTitle" style="font-size:1.2rem;color:var(--termeh);margin-bottom:4px;"></h2>
+      <div id="mPrice" style="font-weight:700;color:var(--ink);margin-bottom:8px;"></div>
+      <p id="mDesc" style="font-size:0.86rem;color:var(--ink-muted);line-height:1.8;"></p>
+      <div class="chip-row" id="mChips"></div>
+      <div id="mAvail" style="font-size:0.78rem;color:#991B1B;margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      function esc(v){
+        if(v===null||v===undefined)return '';
+        return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      }
+      function fa(n){ return Number(n||0).toLocaleString('fa-IR'); }
+      function noPhotoSvg(label){
+        return '<svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="'+esc(label||'بدون تصویر')+'" style="background:#E8D5B7;"><circle cx="60" cy="60" r="34" fill="none" stroke="#8A1538" stroke-width="1.5" stroke-dasharray="4 3"/><text x="60" y="64" text-anchor="middle" font-size="10" fill="#6C5344">بدون تصویر</text></svg>';
+      }
+
+      var defaultData = {
+        restaurant: {
+          name: 'سفره‌خانه اصیل',
+          tagline: 'دیزی سنگی زغالی، کباب‌های کاروانسرا، خورشت‌های دیگی و چای سماور با عطر هل و گلاب',
+          phone: '۰۲۱-۵۵۶۷۹۱۲۰',
+          hours: 'هر روز ۱۰:۰۰ تا ۲۴:۰۰',
+          address: 'تهران، بازار بزرگ، سرای سنتی حافظ، پلاک ۹',
+          currency: 'تومان'
+        },
+        categories: [
+          { id: 'mazeh', name: 'پیش‌نشینی و مزه' },
+          { id: 'dizi-ash', name: 'دیزی و کاسه‌های سنتی' },
+          { id: 'kebabs', name: 'کباب و پلوهای کاروانسرا' },
+          { id: 'stews', name: 'خورشت‌های دیگی' },
+          { id: 'samovar', name: 'سماورخانه و شربت' },
+          { id: 'sweets', name: 'شیرینی‌خانه سنتی' }
+        ],
+        products: [
+          { id: 'kashke-sofreh', category_id: 'mazeh', name: 'کشک بادمجان مجمعه', description: 'بادمجان کبابی و سرخ‌شده در سس کشک و پیازداغ و گردو همراه نان سنگک تنوری', price: 240000, available: true, featured: true, photo: 'images/kashke-bademjan-persian.webp', ingredients: ['بادمجان', 'کشک محلی', 'گردو', 'نان سنگک'], allergens: ['لبنیات', 'مغزها', 'گلوتن'] },
+          { id: 'mirza-sofreh', category_id: 'mazeh', name: 'میرزا قاسمی ذغالی', description: 'بادمجان تنوری کبابی روی آتش با سیر رنده‌شده، گوجه رُست و تخم‌مرغ محلی', price: 220000, available: true, featured: false, photo: 'images/mirza-ghasemi-persian.webp', ingredients: ['بادمجان کبابی', 'سیر', 'گوجه', 'تخم‌مرغ'], allergens: ['تخم‌مرغ'] },
+          { id: 'sabzi-sofreh', category_id: 'mazeh', name: 'سبزی خوردن، پنیر و گردو', description: 'سبزی معطر تازه با ریحان بنفش، تربچه، پنیر تبریزی و گردو', price: 140000, available: true, featured: false, photo: 'images/sabzi-khordan-persian.webp', ingredients: ['سبزی خوردن', 'پنیر', 'گردو'], allergens: ['لبنیات', 'مغزها'] },
+          { id: 'zeytoon-sofreh', category_id: 'mazeh', name: 'زیتون پرورده شمالی', description: 'زیتون بی‌هسته در رب انار ترش، مغز گردو و سبزی‌های محلی گیلان', price: 160000, available: true, featured: false, photo: 'images/zeytoon-parvardeh-persian.webp', ingredients: ['زیتون', 'رب انار', 'گردو'], allergens: ['مغزها'] },
+
+          { id: 'dizi-zoghali', category_id: 'dizi-ash', name: 'دیزی سنگی زغالی اصیل', description: 'پخت آرام روی ذغال در دیزی سنگی با گوشت سردست، نخود، لوبیا سفید، پیاز و سنگک داغ', price: 455000, available: true, featured: true, photo: 'images/dizi-abgoosht-persian.webp', ingredients: ['گوشت گوسفندی', 'نخود و لوبیا', 'سنگک تنوری'], allergens: ['گلوتن'] },
+          { id: 'halim-gandom', category_id: 'dizi-ash', name: 'حلیم گندم و بوقلمون', description: 'حلیم کش‌دار سنتی پخته‌شده با گندم پوست‌کنده و گوشت بوقلمون همراه دارچین و روغن حیوانی', price: 235000, available: true, featured: true, photo: 'images/halim-persian-breakfast.webp', ingredients: ['گندم', 'گوشت بوقلمون', 'کره حیوانی', 'دارچین'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ash-reshteh', category_id: 'dizi-ash', name: 'آش رشته کشک‌دار', description: 'آش غلیظ و پرسبزی با حبوبات پخته، رشته سنتی، کشک و نعناداغ', price: 210000, available: true, featured: false, photo: 'images/ash-reshteh-persian.webp', ingredients: ['رشته آش', 'سبزی', 'کشک', 'پیازداغ'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'koofteh-sofreh', category_id: 'dizi-ash', name: 'کوفته تبریزی سفره‌خانه', description: 'کوفته بزرگ خانگی پرشده با آلو و گردو در آبگوشت زعفرانی با نان لواش و تربچه', price: 390000, available: true, featured: false, photo: 'images/koofteh-tabrizi-persian.webp', ingredients: ['گوشت چرخ‌کرده', 'لپه', 'آلو و گردو'], allergens: ['مغزها', 'گلوتن'] },
+
+          { id: 'sini-shah', category_id: 'kebabs', name: 'سینی کباب سلطانی و جوجه', description: 'مجمعه مسی شامل فیله برگ، جوجه‌کباب زعفرانی و کوبیده، برنج ایرانی، سالاد شیرازی و ماست', price: 840000, available: true, featured: true, photo: 'images/kabab-bakhtiari-platter.webp', ingredients: ['فیله گوساله', 'جوجه زعفرانی', 'برنج هاشمی'], allergens: ['لبنیات'] },
+          { id: 'koobideh-sofreh', category_id: 'kebabs', name: 'چلوکباب کوبیده زغالی', description: 'دو سیخ کباب کوبیده زغالی دست‌ساز با گوجه کبابی، کره، سماق و برنج زعفرانی', price: 470000, available: true, featured: false, photo: 'images/persian-koobideh-kebab-with-rice-grilled-1.webp', ingredients: ['گوشت گوسفندی', 'برنج ایرانی', 'زعفران'], allergens: [] },
+          { id: 'shishlik-sofreh', category_id: 'kebabs', name: 'شیشلیک دنده گوسفندی', description: 'دنده‌کباب آبدار و کباب‌شده روی منقل ذغالی همراه با برنج زعفرانی', price: 890000, available: false, featured: false, photo: 'images/shishlik-lamb-chops.webp', ingredients: ['دنده بره', 'زعفران', 'برنج'], allergens: [] },
+          { id: 'zereshk-sofreh', category_id: 'kebabs', name: 'زرشک‌پلو با مرغ مجلسی', description: 'ران مرغ پخته‌شده در سس زعفران و رب خانگی همراه با برنج مزین به زرشک و خلال پسته', price: 415000, available: true, featured: false, photo: 'images/zereshk-polo-persian-barberry-rice-with--1.webp', ingredients: ['مرغ', 'زرشک', 'پسته', 'برنج'], allergens: ['مغزها'] },
+          { id: 'sabzi-polo-sofreh', category_id: 'kebabs', name: 'سبزی‌پلو با ماهی قزل‌آلا', description: 'ماهی قزل‌آلا سرخ‌شده با سبزی‌کوکو و سبزی‌پلوی معطر به سیر تازه و نارنج', price: 490000, available: true, featured: false, photo: 'images/sabzi-polo-mahi.webp', ingredients: ['ماهی قزل‌آلا', 'سبزی پلو', 'نارنج'], allergens: ['ماهی'] },
+
+          { id: 'ghormeh-sofreh', category_id: 'stews', name: 'خورشت قرمه‌سبزی دیگی', description: 'قرمه‌سبزی جاافتاده در دیگ مسی با لیموعمانی و برنج زعفرانی ایرانی', price: 435000, available: true, featured: true, photo: 'images/ghormeh-sabzi-persian-stew-pot-overhead-2.webp', ingredients: ['سبزی قورمه', 'گوشت گوسفندی', 'لوبیا قرمز'], allergens: [] },
+          { id: 'fesenjan-sofreh', category_id: 'stews', name: 'خورشت فسنجان گردو و انار', description: 'گردوی ایرانی آرام‌پز در رب انار ترش‌وشیرین همراه با مرغ و برنج زعفرانی', price: 505000, available: true, featured: false, photo: 'images/fesenjan-persian-walnut-pomegranate-stew-2.webp', ingredients: ['گردو', 'رب انار', 'مرغ'], allergens: ['مغزها'] },
+          { id: 'gheymeh-sofreh', category_id: 'stews', name: 'خورشت قیمه بادمجان', description: 'خورشت قیمه لپه و گوشت گوسفندی با بادمجان سرخ‌شده، سیب‌زمینی خلال و برنج ایرانی', price: 420000, available: true, featured: false, photo: 'images/gheymeh-persian-stew.webp', ingredients: ['لپه', 'گوشت گوسفندی', 'بادمجان', 'لیموعمانی'], allergens: [] },
+
+          { id: 'chai-samovar', category_id: 'samovar', name: 'چای سماور ذغالی و نبات', description: 'چای اصیل دم‌کشیده روی سماور ذغالی با هل سبز و شاخه نبات زعفرانی', price: 95000, available: true, featured: true, photo: 'images/saffron-tea-persian-glass-cup-4.webp', ingredients: ['چای ایرانی', 'هل', 'نبات زعفرانی'], allergens: [] },
+          { id: 'doogh-koozeh', category_id: 'samovar', name: 'دوغ کوزه‌ای محلی', description: 'دوغ خنک و گازدار طبیعی با نعنا و کاکوتی کوهی', price: 85000, available: true, featured: false, photo: 'images/doogh-persian-yogurt-drink-mint-glass-1.webp', ingredients: ['ماست محلی', 'نعنا', 'کاکوتی'], allergens: ['لبنیات'] },
+          { id: 'sharbat-golab', category_id: 'samovar', name: 'شربت زعفران و تخم‌شربتی', description: 'نوشیدنی معطر زعفرانی با گلاب دوآتشه و تخم‌شربتی خنک', price: 115000, available: true, featured: false, photo: 'images/sharbat-zaferan-persian.webp', ingredients: ['زعفران', 'گلاب', 'تخم‌شربتی'], allergens: [] },
+
+          { id: 'sholeh-sofreh', category_id: 'sweets', name: 'شله‌زرد نذری‌پز با دارچین', description: 'شله‌زرد غلیظ زعفرانی مزین به خلال بادام، پسته و گل‌محمدی', price: 135000, available: true, featured: false, photo: 'images/sholeh-zard-persian-saffron-rice-pudding-4.webp', ingredients: ['برنج', 'زعفران', 'گلاب', 'بادام و پسته'], allergens: ['مغزها'] },
+          { id: 'ranginak-sofreh', category_id: 'sweets', name: 'رنگینک خرما و گردوی جنوب', description: 'دسر گرم خرمای تازه با مغز گردو، آرد برشته کره‌ای و پودر پسته', price: 160000, available: true, featured: false, photo: 'images/ranginak-persian-dessert.webp', ingredients: ['خرما', 'گردو', 'پسته', 'دارچین'], allergens: ['مغزها', 'گلوتن', 'لبنیات'] },
+          { id: 'bastani-sofreh', category_id: 'sweets', name: 'بستنی سنتی زعفرانی', description: 'بستنی زعفرانی با ثعلب طبیعی، خامه و مغز پسته سبز', price: 155000, available: true, featured: false, photo: 'images/bastani-sonnati-saffron.webp', ingredients: ['شیر', 'زعفران', 'خامه', 'پسته'], allergens: ['لبنیات', 'مغزها'] }
+        ]
+      };
+
+      var activeData = defaultData;
+      if (window.__MENU_DATA__ && window.__MENU_DATA__.restaurant) {
+        var md = window.__MENU_DATA__;
+        var mr = md.restaurant || {};
+        var ms = md.settings || {};
+        var mCats = Array.isArray(md.categories) ? md.categories : [];
+        var list = [];
+        mCats.forEach(function(c){
+          (c.products || []).forEach(function(p){
+            list.push({
+              id: String(p.id),
+              category_id: String(c.id),
+              name: p.name || '',
+              description: p.description || '',
+              price: Number(p.price || 0),
+              available: p.is_available !== undefined ? Boolean(Number(p.is_available)) : true,
+              featured: Boolean(Number(p.is_featured || 0)),
+              photo: p.image || null,
+              ingredients: Array.isArray(p.ingredients) ? p.ingredients : [],
+              allergens: Array.isArray(p.allergens) ? p.allergens : []
+            });
+          });
+        });
+        activeData = {
+          restaurant: {
+            name: mr.name || 'منوی دیجیتال',
+            tagline: mr.description || '',
+            phone: mr.phone || '',
+            hours: typeof mr.working_hours === 'string' ? mr.working_hours : '',
+            address: mr.address || '',
+            currency: ms.currency || 'تومان'
+          },
+          categories: mCats.map(function(c){ return { id: String(c.id), name: c.name || '' }; }),
+          products: list
+        };
+      }
+
+      var rest = activeData.restaurant;
+      var cats = activeData.categories;
+      var prods = activeData.products;
+
+      document.getElementById('brandName').textContent = rest.name || 'سفره‌خانه اصیل';
+      if (rest.tagline) document.getElementById('brandTagline').textContent = rest.tagline;
+
+      var stampLines = [];
+      if (rest.hours) stampLines.push('<div>'+esc(rest.hours)+'</div>');
+      if (rest.phone) stampLines.push('<div>تلفن: '+esc(rest.phone)+'</div>');
+      document.getElementById('heroStamp').innerHTML = stampLines.join('');
+      document.getElementById('sofrehFooter').innerHTML = '<span>'+esc(rest.name)+' — '+esc(rest.address || 'منوی دیجیتال نمایشی')+'</span><span>'+esc(rest.phone || '')+'</span>';
+
+      // Split categories between main ledger (food) and samovar sidebar (tea/drinks/sweets)
+      var sideCats = cats.filter(function(c){
+        return /samovar|sweet|drink|tea|dessert|سماور|شربت|شیرینی|دسر|نوشیدنی|چای/i.test(c.id + ' ' + c.name);
+      });
+      var sideIds = {};
+      sideCats.forEach(function(c){ sideIds[c.id] = true; });
+      var mainCats = cats.filter(function(c){ return !sideIds[c.id]; });
+      if (!mainCats.length) { mainCats = cats; sideIds = {}; }
+
+      var activeCat = 'all';
+
+      function renderRibbon(){
+        var el = document.getElementById('catRibbon');
+        var btns = ['<button type="button" class="ribbon-btn'+(activeCat==='all'?' active':'')+'" data-cat="all">همه خوراک‌ها</button>'];
+        mainCats.forEach(function(c){
+          btns.push('<button type="button" class="ribbon-btn'+(activeCat===c.id?' active':'')+'" data-cat="'+esc(c.id)+'">'+esc(c.name)+'</button>');
+        });
+        el.innerHTML = btns.join('');
+        el.querySelectorAll('.ribbon-btn').forEach(function(b){
+          b.addEventListener('click', function(){
+            activeCat = b.getAttribute('data-cat');
+            renderRibbon();
+            renderLedger();
+          });
+        });
+      }
+
+      function renderLedger(){
+        var el = document.getElementById('ledgerContent');
+        var target = activeCat === 'all' ? mainCats : mainCats.filter(function(c){ return c.id === activeCat; });
+        if (!target.length) {
+          el.innerHTML = '<div class="empty-state">موردی در این بخش ثبت نشده است.</div>';
+        } else {
+          el.innerHTML = target.map(function(c){
+            var items = prods.filter(function(p){ return p.category_id === c.id; });
+            if (!items.length) {
+              return '<section class="ledger-section"><div class="chapter-bar"><h2>'+esc(c.name)+'</h2><div class="chapter-rule"></div></div><div class="empty-state">هنوز خوراکی برای این بخش ثبت نشده است.</div></section>';
+            }
+            var rows = items.map(function(p, idx){
+              var media = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">' : noPhotoSvg(p.name);
+              return '<article class="medallion-row'+(p.available?'':' is-unavailable')+'" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(idx*0.035,0.28)+'s">' +
+                '<div class="copper-plate"><div class="copper-plate-inner">'+media+'</div></div>' +
+                '<div>' +
+                  '<div class="row-top">' +
+                    '<span class="row-name">'+esc(p.name)+'</span>' +
+                    '<span class="price-tag">'+fa(p.price)+' '+esc(rest.currency||'تومان')+'</span>' +
+                  '</div>' +
+                  '<p class="row-desc">'+esc(p.description)+'</p>' +
+                  '<div class="row-badges">' +
+                    (!p.available ? '<span class="tag-sold">ناموجود</span>' : (p.featured ? '<span class="tag-copper">دست‌پخت ویژه</span>' : '')) +
+                  '</div>' +
+                '</div>' +
+              '</article>';
+            }).join('');
+            return '<section class="ledger-section"><div class="chapter-bar"><h2>'+esc(c.name)+'</h2><div class="chapter-rule"></div></div><div class="medallion-list">'+rows+'</div></section>';
+          }).join('');
+        }
+
+        // Samovar Sidebar
+        var sideItems = prods.filter(function(p){ return sideIds[p.category_id]; });
+        if (!sideItems.length) {
+          document.getElementById('samovarPane').style.display = 'none';
+        } else {
+          document.getElementById('samovarList').innerHTML = sideItems.map(function(p, idx){
+            var media = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">' : noPhotoSvg(p.name);
+            return '<article class="samovar-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(idx*0.04,0.28)+'s">' +
+              '<div class="samovar-thumb">'+media+'</div>' +
+              '<div>' +
+                '<div style="font-size:0.94rem;font-weight:700;color:var(--cream);">'+esc(p.name)+'</div>' +
+                '<div style="font-size:0.82rem;color:var(--gold);">'+fa(p.price)+' '+esc(rest.currency||'تومان')+'</div>' +
+                (!p.available ? '<span class="tag-sold">ناموجود</span>' : '') +
+              '</div>' +
+            '</article>';
+          }).join('');
+        }
+
+        document.querySelectorAll('[data-id]').forEach(function(el){
+          el.addEventListener('click', function(){
+            var item = prods.find(function(x){ return x.id === el.getAttribute('data-id'); });
+            if (item) openModal(item);
+          });
+        });
+      }
+
+      function openModal(item){
+        var m = document.getElementById('detailModal');
+        document.getElementById('mImg').innerHTML = item.photo ? '<img src="'+esc(item.photo)+'" alt="'+esc(item.name)+'">' : noPhotoSvg(item.name);
+        document.getElementById('mTitle').textContent = item.name;
+        document.getElementById('mPrice').textContent = fa(item.price) + ' ' + (rest.currency || 'تومان');
+        document.getElementById('mDesc').textContent = item.description || '';
+        var chips = [];
+        (item.ingredients || []).forEach(function(i){ chips.push('<span class="chip">'+esc(i)+'</span>'); });
+        (item.allergens || []).forEach(function(a){ chips.push('<span class="chip" style="background:rgba(185,28,28,0.12);color:#991B1B;">آلرژن: '+esc(a)+'</span>'); });
+        document.getElementById('mChips').innerHTML = chips.join('');
+        document.getElementById('mAvail').textContent = item.available ? '' : 'این مورد در حال حاضر ناموجود است.';
+        m.classList.add('open');
+      }
+
+      document.getElementById('mClose').addEventListener('click', function(){ document.getElementById('detailModal').classList.remove('open'); });
+      document.getElementById('detailModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('open'); });
+
+      renderRibbon();
+      renderLedger();
+    })();
+  </script>
+</body>
+</html>

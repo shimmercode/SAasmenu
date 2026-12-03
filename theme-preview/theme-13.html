@@ -1,93 +1,767 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--br:#5C4033;--brd:#3E2C1C;--cr:#F5EDE0;--crl:#FAF6EE;--txd:#2C1810;--txl:#F5EDE0;--ac:#C49B6A}
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;overflow-x:hidden}
-img{max-width:100%;display:block}
-.app{max-width:900px;margin:0 auto;display:flex;min-height:100vh}
-.left{flex:1;background:var(--br);color:var(--txl);padding:40px 30px;position:relative;overflow:hidden}
-.lw{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
-.lw svg{width:100%;height:100%}
-.lt{font-size:42px;font-weight:900;color:var(--txl);margin-bottom:8px;position:relative;z-index:2}
-.ls{font-size:14px;color:rgba(245,237,224,.7);margin-bottom:30px;position:relative;z-index:2}
-.dl{display:flex;flex-direction:column;gap:28px;position:relative;z-index:2}
-.di{display:flex;align-items:center;gap:14px;cursor:pointer;padding:10px;border-radius:12px;transition:background .2s}
-.di:hover{background:rgba(255,255,255,.08)}
-.dim{width:80px;height:80px;border-radius:50%;overflow:hidden;flex:0 0 80px;background:var(--brd);border:3px solid rgba(255,255,255,.2)}
-.dim img{width:100%;height:100%;object-fit:cover}
-.dim .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:8px;color:rgba(255,255,255,.5);font-weight:700;text-align:center;padding:4px}
-.dn{font-size:16px;font-weight:800;color:var(--txl);margin-bottom:2px}
-.dp2{font-size:13px;color:var(--ac);font-weight:700}
-.dlb{font-size:18px;font-weight:900;color:var(--txl);margin-bottom:16px;letter-spacing:2px}
-.right{flex:1.3;background:var(--cr);padding:40px 30px;position:relative}
-.rh{text-align:center;margin-bottom:24px}
-.rt{font-size:36px;font-weight:900;color:var(--txd);margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
-.rb{display:inline-block;padding:6px 20px;background:var(--br);color:var(--txl);border-radius:999px;font-size:12px;font-weight:700}
-.cl{display:flex;flex-direction:column;gap:18px}
-.ci{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.6);cursor:pointer;transition:background .2s}
-.ci:hover{background:rgba(255,255,255,.9)}
-.cifo{flex:1}
-.cnm{font-size:16px;font-weight:800;color:var(--txd);margin-bottom:3px}
-.cds{font-size:11px;color:#888;line-height:1.5;margin-bottom:4px}
-.cpr{font-size:14px;font-weight:800;color:var(--br);text-align:left;min-width:70px}
-.cim{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:0 0 50px;background:#e8e0d5}
-.cim img{width:100%;height:100%;object-fit:cover}
-.cim .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:7px;color:#999;font-weight:700;text-align:center}
-.detail{position:fixed;inset:0;z-index:200;background:var(--cr);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
-.detail.open{transform:translateY(0)}
-.dh{height:220px;position:relative}
-.dh img{width:100%;height:100%;object-fit:cover}
-.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#e8e0d5;color:var(--br);font-size:11px;font-weight:700}
-.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.dbk svg{width:20px;height:20px;color:var(--txd)}
-.dbo{padding:20px 16px 80px}
-.dt{font-size:22px;font-weight:800;color:var(--txd);margin-bottom:6px}
-.dd{font-size:13px;color:#888;margin-bottom:14px;line-height:1.6}
-.dp{font-size:22px;font-weight:800;color:var(--br);margin-bottom:18px}
-.ds{margin-bottom:16px}
-.ds h4{font-size:13px;font-weight:700;color:var(--txd);margin-bottom:8px}
-.ch{display:flex;flex-wrap:wrap;gap:6px}
-.chi{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:#888}
-.chi.w{background:#FFF3E0;color:#E67E22}
-@media(max-width:768px){.app{flex-direction:column}.left,.right{padding:30px 20px}.lt{font-size:32px}.rt{font-size:28px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برگرخانه موج کاکائو — منوی دیجیتال</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    @layer reset, tokens, base, layout, components, motion;
+
+    @layer tokens {
+      :root {
+        --font-main: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+        --cocoa: #5B4334;
+        --cocoa-deep: #432F24;
+        --cream: #FAECE0;
+        --cream-soft: #FFF5EC;
+        --ink: #3C281E;
+        --muted: #765D4D;
+        --caramel: #F3C499;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    }
+
+    @layer base {
+      body {
+        font-family: var(--font-main);
+        font-synthesis: none;
+        background: #E7D8C9;
+        color: var(--ink);
+        direction: rtl;
+        min-height: 100vh;
+        line-height: 1.65;
+      }
+    }
+
+    @layer layout {
+      /* REF-13 Fidelity: Full-Height Dual-Tone S-Curve Split Canvas */
+      .poster-shell {
+        max-width: 1060px;
+        margin: 0 auto;
+        min-height: 100vh;
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 26px 70px rgba(67, 47, 36, 0.2);
+        overflow-x: hidden;
+      }
+
+      .scurve-board {
+        position: relative;
+        display: grid;
+        /* RTL: Column 1 (Right visually) = Cream Menu Wing, Column 2 (Left visually) = Cocoa Dessert/Burger Wing */
+        grid-template-columns: 1.5fr 1fr;
+        flex: 1;
+        min-height: 820px;
+        background: var(--cream);
+      }
+
+      /* Right Visual Wing (Cream) */
+      .cream-wing {
+        background: var(--cream);
+        padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px) 36px clamp(42px, 6vw, 84px);
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Left Visual Wing (Cocoa Brown) with Exact Vertical S-Curve Seam */
+      .cocoa-wing {
+        background: var(--cocoa);
+        color: #fff;
+        padding: clamp(32px, 4.5vw, 52px) clamp(24px, 4.5vw, 56px) 36px clamp(18px, 3vw, 32px);
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      /* Full-Height Organic S-Curve SVG Boundary + Curved Wave Labels */
+      .seam-wave {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: -94px;
+        width: 112px;
+        height: 100%;
+        pointer-events: none;
+        z-index: 4;
+      }
+    }
+
+    @layer components {
+      /* Cream Wing Header + Capsule Pill Title */
+      .shop-header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .shop-name {
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        font-weight: 800;
+        color: var(--cocoa);
+        line-height: 1.25;
+        margin-bottom: 12px;
+      }
+      .menu-capsule {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: min(320px, 90%);
+        padding: 8px 26px;
+        border-radius: 999px;
+        background: var(--cocoa);
+        color: var(--cream-soft);
+        font-size: 0.96rem;
+        letter-spacing: 0.02em;
+      }
+
+      /* Minimal Category Switcher for Extra SaaS Categories */
+      .cat-pills {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .cat-pill {
+        border: 1px solid rgba(91, 67, 52, 0.22);
+        background: rgba(255, 255, 255, 0.55);
+        color: var(--muted);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.22s var(--ease);
+      }
+      .cat-pill.active {
+        background: var(--cocoa);
+        color: #fff;
+        border-color: var(--cocoa);
+      }
+
+      /* Cream-Side Borderless Editorial Menu Rows (Exact REF-13 Row Structure) */
+      .cream-list {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        margin-top: 24px;
+      }
+      .cream-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 92px;
+        align-items: center;
+        gap: 16px;
+        cursor: pointer;
+        padding: 6px 4px;
+        border-radius: 14px;
+        transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+      }
+      .cream-row:hover {
+        background: rgba(255, 255, 255, 0.45);
+        transform: translateX(-4px);
+      }
+      .cream-row.is-unavailable { opacity: 0.62; }
+      .cream-row-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      .cream-name {
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .cream-price {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .cream-desc {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .cream-thumb {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #fff;
+        border: 3px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 10px 22px rgba(67, 47, 36, 0.14);
+        display: grid;
+        place-items: center;
+      }
+      .cream-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
+      .cream-row:hover .cream-thumb img { transform: scale(1.07); }
+
+      /* Cocoa-Side Vertical Dessert & Special Showcase */
+      .cocoa-list {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        align-items: center;
+      }
+      .cocoa-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        cursor: pointer;
+        max-width: 210px;
+        transition: transform 0.3s var(--ease);
+      }
+      .cocoa-item:hover { transform: translateY(-4px); }
+      .cocoa-item.is-unavailable { opacity: 0.6; }
+      .cocoa-thumb {
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid rgba(250, 236, 224, 0.25);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+        background: var(--cocoa-deep);
+        margin-bottom: 10px;
+        display: grid;
+        place-items: center;
+      }
+      .cocoa-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease); }
+      .cocoa-item:hover .cocoa-thumb img { transform: scale(1.06); }
+      .cocoa-name {
+        font-size: 1.04rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .cocoa-price {
+        font-size: 0.85rem;
+        color: var(--caramel);
+        margin-top: 2px;
+      }
+
+      .sold-tag {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: rgba(185, 28, 28, 0.14);
+        color: #991B1B;
+        font-size: 0.68rem;
+        margin-right: 6px;
+      }
+      .cocoa-item .sold-tag {
+        background: rgba(255, 220, 220, 0.2);
+        color: #FECACA;
+        margin: 4px 0 0;
+      }
+
+      /* Footer Band */
+      .board-footer {
+        background: var(--cocoa-deep);
+        color: rgba(250, 236, 224, 0.85);
+        padding: 16px 28px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 0.8rem;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 36px 12px;
+        color: var(--muted);
+      }
+
+      /* View-Only Modal */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(32, 20, 14, 0.65);
+        backdrop-filter: blur(4px);
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .modal-bg.open { display: flex; }
+      .modal-card {
+        background: var(--cream-soft);
+        border-radius: 24px;
+        max-width: 420px;
+        width: 100%;
+        padding: 26px 22px;
+        position: relative;
+        text-align: center;
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3);
+      }
+      .modal-x {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(91, 67, 52, 0.12);
+        color: var(--ink);
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+      .modal-pic {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin: 0 auto 14px;
+        border: 5px solid #fff;
+        box-shadow: 0 14px 28px rgba(67, 47, 36, 0.18);
+      }
+      .modal-pic img { width: 100%; height: 100%; object-fit: cover; }
+      .modal-chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .modal-chip {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(91, 67, 52, 0.1);
+        color: var(--ink);
+        font-size: 0.74rem;
+      }
+
+      /* Mobile Responsive Adaptation Preserving Both Color Wings */
+      @media (max-width: 760px) {
+        .scurve-board {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+        .cream-wing { padding: 26px 18px 34px; }
+        .cocoa-wing {
+          padding: 42px 18px 32px;
+        }
+        .seam-wave {
+          display: none;
+        }
+        .cocoa-wing::before {
+          content: '';
+          position: absolute;
+          top: -26px;
+          right: 0;
+          left: 0;
+          height: 32px;
+          background: var(--cocoa);
+          clip-path: ellipse(58% 100% at 50% 100%);
+        }
+        .cocoa-list {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px;
+          justify-items: center;
+        }
+      }
+    }
+
+    @layer motion {
+      .cream-row, .cocoa-item {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: fadeRise 0.45s var(--ease) forwards;
+      }
+      @keyframes fadeRise { to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        .cream-row, .cocoa-item, .cream-thumb img, .cocoa-thumb img {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-  <div class="left">
-    <div class="lw"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 Q30,50 0,100 L100,100 L100,0 Z" fill="rgba(255,255,255,.03)"/></svg></div>
-    <div class="lt">منو</div>
-    <div class="ls">دسرها و شیرینی‌ها</div>
-    <div class="dlb">waffle</div>
-    <div class="dl" id="dl"></div>
+  <div class="poster-shell">
+    <main class="scurve-board">
+      <!-- Right Visual Wing (Cream Background: Brand + Main Coffee/Burger Menu) -->
+      <section class="cream-wing">
+        <header class="shop-header">
+          <h1 class="shop-name" id="brandName">کافه موج کاکائو</h1>
+          <div class="menu-capsule" id="menuCapsule">منوی نوشیدنی و برگر</div>
+          <nav class="cat-pills" id="catPills" aria-label="فیلتر دسته‌بندی"></nav>
+        </header>
+
+        <div class="cream-list" id="creamList" aria-live="polite"></div>
+      </section>
+
+      <!-- Left Visual Wing (Cocoa Brown Background + Full-Height S-Curve SVG Boundary + Curved Labels) -->
+      <aside class="cocoa-wing">
+        <svg class="seam-wave" viewBox="0 0 112 900" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="curveTop" d="M 48 165 C 18 225, 18 295, 52 355"/>
+            <path id="curveBot" d="M 52 555 C 18 615, 18 685, 54 745"/>
+          </defs>
+          <!-- Cocoa fill flowing into cream along organic S-curve -->
+          <path d="M 56 0 C 98 110, 12 230, 58 360 C 96 470, 14 590, 56 730 C 86 815, 52 865, 56 900 L 0 900 L 0 0 Z" fill="#5B4334"/>
+          <!-- Curved Labels Sitting Right Along the S-Curve Wave -->
+          <text fill="#5B4334" font-size="22" font-weight="700" font-family="YekanBakhFaNum, Vazirmatn, sans-serif">
+            <textPath href="#curveTop" startOffset="50%" text-anchor="middle">منوی کافه</textPath>
+          </text>
+          <text fill="#5B4334" font-size="22" font-weight="700" font-family="YekanBakhFaNum, Vazirmatn, sans-serif">
+            <textPath href="#curveBot" startOffset="50%" text-anchor="middle">دسرها</textPath>
+          </text>
+        </svg>
+
+        <div style="text-align:center;font-size:0.86rem;color:var(--caramel);letter-spacing:0.04em;" id="cocoaHeading">دسرها و شیرینی‌های تازه</div>
+        <div class="cocoa-list" id="cocoaList"></div>
+      </aside>
+    </main>
+
+    <footer class="board-footer" id="boardFooter"></footer>
   </div>
-  <div class="right">
-    <div class="rh"><div class="rt">آتلیه</div><div class="rb">Coffee Menu</div></div>
-    <div class="cl" id="cl"></div>
+
+  <div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="mClose" aria-label="بستن">×</button>
+      <div class="modal-pic" id="mPic"></div>
+      <h2 id="mTitle" style="font-size:1.2rem;margin-bottom:4px;"></h2>
+      <div id="mPrice" style="font-weight:700;color:var(--cocoa);margin-bottom:8px;"></div>
+      <p id="mDesc" style="font-size:0.86rem;color:var(--muted);line-height:1.75;"></p>
+      <div class="modal-chips" id="mChips"></div>
+      <div id="mAvail" style="font-size:0.78rem;color:#991B1B;margin-top:8px;"></div>
+    </div>
   </div>
-  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
-</div>
-<script src="data/products.js"></script>
-<script>
-const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-const CI=[{id:'cappuccino',n:'cappuccino',d:'A creamy and balanced coffee drink made with espresso, steamed milk, and a generous layer of foamed milk.',p:150000,im:'images/specialty-coffee-latte-art-minimal-cafe--2.png'},{id:'espresso',n:'espresso',d:'A single, concentrated shot of coffee, the foundation for many popular coffee drinks.',p:120000,im:'images/turkish-coffee-cup-saucer-traditional-1.webp'},{id:'latte',n:'latte',d:'A creamy coffee drink made with espresso and steamed milk, topped with milk foam.',p:150000,im:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},{id:'americano',n:'americano',d:'A bold and refreshing iced coffee. Espresso with cold water over ice.',p:150000,im:'images/turkish-coffee-cup-saucer-traditional-3.jpg'},{id:'frappe',n:'frappe',d:'A refreshing, cold take on the classic Americano with creamy blended texture.',p:170000,im:'images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg'}];
-function rd(){const ds=PRODUCTS.filter(p=>p.category_id==='desserts'&&p.available).slice(0,5);
-document.getElementById('dl').innerHTML=ds.map(p=>`<div class="di" onclick="od('${p.id}')"><div class="dim">${p.photo?`<img src="${p.photo}">`:`<div class="mi">عکس در انتظار<br>تأمین</div>`}</div><div><div class="dn">${p.name}</div><div class="dp2">${fpr(p.price)}</div></div></div>`).join('');}
-function rc(){document.getElementById('cl').innerHTML=CI.map(it=>{const pr=PRODUCTS.find(p=>p.id===it.id);
-return `<div class="ci" onclick="od('${it.id}')"><div class="cifo"><div class="cnm">${it.n}</div><div class="cds">${it.d}</div></div><div class="cpr">${fpr(it.p)}</div><div class="cim">${it.im?`<img src="${it.im}">`:`<div class="mi">ندارد</div>`}</div></div>`}).join('');}
-function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
-document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:#888;font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:#888;font-size:11px">ندارد</span>'}</div></div>`;
-document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
-function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
-function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
-rd();rc();
-</script>
+
+  <script>
+    (function(){
+      function esc(v){
+        if(v===null||v===undefined)return '';
+        return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      }
+      function fa(n){ return Number(n||0).toLocaleString('fa-IR'); }
+      function noPhotoSvg(label){
+        return '<svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="'+esc(label||'بدون تصویر')+'" style="background:#EFE2D3;"><circle cx="50" cy="50" r="28" fill="none" stroke="#8C6D58" stroke-width="1.5" stroke-dasharray="4 3"/><text x="50" y="54" text-anchor="middle" font-size="10" fill="#5B4334">بدون تصویر</text></svg>';
+      }
+
+      var defaultData = {
+        restaurant: {
+          name: 'کافه و برگر موج کاکائو',
+          tagline: 'قهوه تخصصی و شیرینی‌های خانگی با موج شکلات و کارامل',
+          phone: '۰۲۱-۸۸۳۳۷۷۹۰',
+          hours: 'هر روز ۹:۰۰ تا ۲۳:۳۰',
+          address: 'تهران، یوسف‌آباد، خیابان اسدآبادی، پلاک ۶۴',
+          currency: 'تومان'
+        },
+        categories: [
+          { id: 'coffee', name: 'قهوه و نوشیدنی' },
+          { id: 'burgers', name: 'برگرهای زغالی' },
+          { id: 'desserts', name: 'دسر و وافل' }
+        ],
+        products: [
+          {
+            id: 'cappuccino',
+            category_id: 'coffee',
+            name: 'کاپوچینو کلاسیک',
+            description: 'ترکیب متعادل اسپرسوی دبل، شیر بخار داده شده و لایه لطیف فوم شیر',
+            price: 145000,
+            available: true,
+            featured: true,
+            photo: 'images/cappuccino-art-cafe.webp',
+            ingredients: ['اسپرسو عربیکا', 'شیر تازه', 'فوم شیر'],
+            allergens: ['لبنیات']
+          },
+          {
+            id: 'espresso',
+            category_id: 'coffee',
+            name: 'اسپرسو تک‌شات',
+            description: 'عصاره غلیظ و معطر قهوه رُست مدیوم با کرمای فندقی',
+            price: 105000,
+            available: true,
+            featured: false,
+            photo: 'images/turkish-coffee-cup-saucer-traditional-1.webp',
+            ingredients: ['دانه عربیکا برشته‌شده'],
+            allergens: []
+          },
+          {
+            id: 'latte',
+            category_id: 'coffee',
+            name: 'کافه لاته',
+            description: 'اسپرسوی ملایم همراه با شیر مخملی و طرح لاته آرت روی فنجان',
+            price: 155000,
+            available: true,
+            featured: false,
+            photo: 'images/specialty-coffee-latte-art-minimal-cafe--1.webp',
+            ingredients: ['اسپرسو', 'شیر بخار داده'],
+            allergens: ['لبنیات']
+          },
+          {
+            id: 'americano',
+            category_id: 'coffee',
+            name: 'آیس آمریکانو',
+            description: 'شات اسپرسوی خنک روی یخ و آب تصفیه‌شده با طعمی شفاف و انرژی‌بخش',
+            price: 130000,
+            available: true,
+            featured: false,
+            photo: 'images/iced-latte-coffee-cold-glass-layered-mil-1.webp',
+            ingredients: ['اسپرسو', 'یخ', 'آب خنک'],
+            allergens: []
+          },
+          {
+            id: 'frappe',
+            category_id: 'coffee',
+            name: 'فراپه کاکائو و خامه',
+            description: 'نوشیدنی خنک و مخلوط‌شده اسپرسو با سس شکلات تلخ و خامه فرم‌گرفته',
+            price: 185000,
+            available: true,
+            featured: true,
+            photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-1.webp',
+            ingredients: ['اسپرسو', 'شکلات تلخ', 'شیر', 'خامه'],
+            allergens: ['لبنیات']
+          },
+          {
+            id: 'cocoa-black-burger',
+            category_id: 'burgers',
+            name: 'بلک برگر دودی',
+            description: 'گوشت گوساله گریل روی نان زغالی، پنیر چدار ذوب‌شده و سس بیکن کاراملی',
+            price: 395000,
+            available: true,
+            featured: true,
+            photo: 'images/black-burger-dark-bun-sesame-overhead-4.webp',
+            ingredients: ['برگر دست‌ساز', 'نان زغالی', 'پنیر چدار', 'پیاز کاراملی'],
+            allergens: ['گلوتن', 'لبنیات']
+          },
+          {
+            id: 'waffle',
+            category_id: 'desserts',
+            name: 'وافل بلژیکی کاراملی',
+            description: 'وافل داغ و ترد با سس کارامل نمکی، شاتوت و توت‌فرنگی تازه',
+            price: 215000,
+            available: true,
+            featured: true,
+            photo: 'images/belgian-waffle-berries.webp',
+            ingredients: ['خمیر وافل کره‌ای', 'کارامل', 'توت تازه'],
+            allergens: ['گلوتن', 'تخم‌مرغ', 'لبنیات']
+          },
+          {
+            id: 'red-cake',
+            category_id: 'desserts',
+            name: 'کیک ردولوت و خامه',
+            description: 'اسلایس کیک مخملی با کرم پنیری سبک و لایه کاکائویی',
+            price: 180000,
+            available: true,
+            featured: false,
+            photo: 'images/red-velvet-cake-slice-cream-cheese-frost-2.webp',
+            ingredients: ['کیک ردولوت', 'کرم چیز', 'پودر کاکائو'],
+            allergens: ['گلوتن', 'لبنیات', 'تخم‌مرغ']
+          },
+          {
+            id: 'pancake',
+            category_id: 'desserts',
+            name: 'پنکیک کره‌ای با شیره افرا',
+            description: 'پشته پنکیک طلایی داغ همراه با کره نرم و میوه‌های فصل',
+            price: 195000,
+            available: true,
+            featured: false,
+            photo: 'images/pancake-stack-syrup-butter-breakfast-pla-2.webp',
+            ingredients: ['آرد سفید', 'شیر', 'شیره افرا', 'کره'],
+            allergens: ['گلوتن', 'لبنیات', 'تخم‌مرغ']
+          },
+          {
+            id: 'cookies',
+            category_id: 'desserts',
+            name: 'کوکی شکلات‌تلخ تنوری',
+            description: 'کوکی‌های تازه پخته‌شده با تکه‌های شکلات بلژیکی و مغز نرم',
+            price: 135000,
+            available: false,
+            featured: false,
+            photo: 'images/chocolate-chip-cookies-stack-warm-baked-3.webp',
+            ingredients: ['آرد', 'شکلات بلژیکی', 'کره', 'شکر قهوه‌ای'],
+            allergens: ['گلوتن', 'لبنیات']
+          }
+        ]
+      };
+
+      var activeData = defaultData;
+      if (window.__MENU_DATA__ && window.__MENU_DATA__.restaurant) {
+        var md = window.__MENU_DATA__;
+        var mr = md.restaurant || {};
+        var ms = md.settings || {};
+        var mCats = Array.isArray(md.categories) ? md.categories : [];
+        var list = [];
+        mCats.forEach(function(c){
+          (c.products || []).forEach(function(p){
+            list.push({
+              id: String(p.id),
+              category_id: String(c.id),
+              name: p.name || '',
+              description: p.description || '',
+              price: Number(p.price || 0),
+              available: p.is_available !== undefined ? Boolean(Number(p.is_available)) : true,
+              featured: Boolean(Number(p.is_featured || 0)),
+              photo: p.image || null,
+              ingredients: Array.isArray(p.ingredients) ? p.ingredients : [],
+              allergens: Array.isArray(p.allergens) ? p.allergens : []
+            });
+          });
+        });
+        activeData = {
+          restaurant: {
+            name: mr.name || 'منوی دیجیتال',
+            tagline: mr.description || '',
+            phone: mr.phone || '',
+            hours: typeof mr.working_hours === 'string' ? mr.working_hours : '',
+            address: mr.address || '',
+            currency: ms.currency || 'تومان'
+          },
+          categories: mCats.map(function(c){ return { id: String(c.id), name: c.name || '' }; }),
+          products: list
+        };
+      }
+
+      var rest = activeData.restaurant;
+      var cats = activeData.categories;
+      var prods = activeData.products;
+
+      document.getElementById('brandName').textContent = rest.name || 'کافه موج کاکائو';
+      var fParts = [];
+      if (rest.hours) fParts.push('<span>ساعات کار: ' + esc(rest.hours) + '</span>');
+      if (rest.phone) fParts.push('<span>تلفن: ' + esc(rest.phone) + '</span>');
+      if (rest.address) fParts.push('<span>نشانی: ' + esc(rest.address) + '</span>');
+      document.getElementById('boardFooter').innerHTML = fParts.join('');
+
+      // Determine dessert/side category for the Cocoa Wing vs main categories for the Cream Wing
+      var dessertCat = cats.find(function(c){
+        return /دسر|کیک|شیرینی|وافل|dessert/i.test(c.name + ' ' + c.id);
+      }) || (cats.length > 1 ? cats[cats.length - 1] : null);
+
+      var creamCats = cats.filter(function(c){ return !dessertCat || c.id !== dessertCat.id; });
+      if (!creamCats.length && cats.length) creamCats = cats;
+
+      var activeCreamCat = 'all';
+
+      function renderPills(){
+        var el = document.getElementById('catPills');
+        if (creamCats.length <= 1) {
+          el.innerHTML = '';
+          return;
+        }
+        var html = ['<button type="button" class="cat-pill'+(activeCreamCat==='all'?' active':'')+'" data-c="all">همه</button>'];
+        creamCats.forEach(function(c){
+          html.push('<button type="button" class="cat-pill'+(activeCreamCat===c.id?' active':'')+'" data-c="'+esc(c.id)+'">'+esc(c.name)+'</button>');
+        });
+        el.innerHTML = html.join('');
+        el.querySelectorAll('.cat-pill').forEach(function(b){
+          b.addEventListener('click', function(){
+            activeCreamCat = b.getAttribute('data-c');
+            var chosen = creamCats.find(function(x){ return x.id === activeCreamCat; });
+            document.getElementById('menuCapsule').textContent = chosen ? chosen.name : 'منوی نوشیدنی و برگر';
+            renderPills();
+            renderBoards();
+          });
+        });
+      }
+
+      function renderBoards(){
+        var creamIds = {};
+        creamCats.forEach(function(c){ creamIds[c.id] = true; });
+
+        var creamItems = prods.filter(function(p){
+          if (activeCreamCat !== 'all') return p.category_id === activeCreamCat;
+          return creamIds[p.category_id];
+        });
+        var cocoaItems = dessertCat
+          ? prods.filter(function(p){ return p.category_id === dessertCat.id; })
+          : [];
+
+        if (!cocoaItems.length && prods.length > 3) {
+          cocoaItems = prods.filter(function(p){ return p.featured; }).slice(0, 4);
+        }
+        if (dessertCat) {
+          document.getElementById('cocoaHeading').textContent = dessertCat.name;
+        }
+
+        var cList = document.getElementById('creamList');
+        if (!creamItems.length) {
+          cList.innerHTML = '<div class="empty-state">موردی در این دسته ثبت نشده است.</div>';
+        } else {
+          cList.innerHTML = creamItems.map(function(p, i){
+            var media = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">' : noPhotoSvg(p.name);
+            return '<article class="cream-row'+(p.available?'':' is-unavailable')+'" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*0.05,0.3)+'s">' +
+              '<div>' +
+                '<div class="cream-row-top">' +
+                  '<span class="cream-name">'+esc(p.name)+(!p.available?'<span class="sold-tag">ناموجود</span>':'')+'</span>' +
+                  '<span class="cream-price">'+fa(p.price)+' '+esc(rest.currency||'تومان')+'</span>' +
+                '</div>' +
+                '<p class="cream-desc">'+esc(p.description)+'</p>' +
+              '</div>' +
+              '<div class="cream-thumb">'+media+'</div>' +
+            '</article>';
+          }).join('');
+        }
+
+        var kList = document.getElementById('cocoaList');
+        if (!cocoaItems.length) {
+          kList.innerHTML = '<div style="color:rgba(255,255,255,0.7);font-size:0.84rem;text-align:center;">آیتمی ثبت نشده است</div>';
+        } else {
+          kList.innerHTML = cocoaItems.map(function(p, i){
+            var media = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">' : noPhotoSvg(p.name);
+            return '<article class="cocoa-item'+(p.available?'':' is-unavailable')+'" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*0.06,0.3)+'s">' +
+              '<div class="cocoa-thumb">'+media+'</div>' +
+              '<div class="cocoa-name">'+esc(p.name)+'</div>' +
+              '<div class="cocoa-price">'+fa(p.price)+' '+esc(rest.currency||'تومان')+'</div>' +
+              (!p.available ? '<div class="sold-tag">ناموجود</div>' : '') +
+            '</article>';
+          }).join('');
+        }
+
+        document.querySelectorAll('[data-id]').forEach(function(el){
+          el.addEventListener('click', function(){
+            var item = prods.find(function(x){ return x.id === el.getAttribute('data-id'); });
+            if (item) openModal(item);
+          });
+        });
+      }
+
+      function openModal(item){
+        var modal = document.getElementById('detailModal');
+        document.getElementById('mPic').innerHTML = item.photo
+          ? '<img src="'+esc(item.photo)+'" alt="'+esc(item.name)+'">'
+          : noPhotoSvg(item.name);
+        document.getElementById('mTitle').textContent = item.name;
+        document.getElementById('mPrice').textContent = fa(item.price) + ' ' + (rest.currency || 'تومان');
+        document.getElementById('mDesc').textContent = item.description || '';
+        var chips = [];
+        (item.ingredients || []).forEach(function(ing){ chips.push('<span class="modal-chip">'+esc(ing)+'</span>'); });
+        (item.allergens || []).forEach(function(al){ chips.push('<span class="modal-chip" style="background:rgba(153,27,27,0.12);color:#991B1B;">آلرژن: '+esc(al)+'</span>'); });
+        document.getElementById('mChips').innerHTML = chips.join('');
+        document.getElementById('mAvail').textContent = item.available ? '' : 'این محصول در حال حاضر ناموجود است.';
+        modal.classList.add('open');
+      }
+
+      document.getElementById('mClose').addEventListener('click', function(){
+        document.getElementById('detailModal').classList.remove('open');
+      });
+      document.getElementById('detailModal').addEventListener('click', function(e){
+        if (e.target === this) this.classList.remove('open');
+      });
+
+      renderPills();
+      renderBoards();
+    })();
+  </script>
 </body>
 </html>

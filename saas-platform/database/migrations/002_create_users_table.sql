@@ -23,7 +23,9 @@ CREATE TABLE IF NOT EXISTS users (
     FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Create default super admin
--- Password: admin123 (hashed)
-INSERT INTO users (tenant_id, name, email, password, role, is_active, email_verified_at) VALUES 
-(1, 'Super Admin', 'admin@platform.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2UeJUWmUe2O', 'super-admin', TRUE, NOW());
+-- Create default super admin linked dynamically to the active 'platform' tenant (never assumes tenant_id = 1).
+-- Pre-condition (exact 1 active 'platform' tenant) is verified in PHP/PDO before execution by MigrationRunner.
+INSERT INTO users (tenant_id, name, email, password, role, is_active, email_verified_at)
+SELECT t.id, 'Super Admin', 'admin@platform.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2UeJUWmUe2O', 'super-admin', TRUE, NOW()
+FROM tenants t
+WHERE t.subdomain = 'platform' AND t.status = 'active';

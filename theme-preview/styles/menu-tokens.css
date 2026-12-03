@@ -1,0 +1,41 @@
+/* Shared Architecture Tokens & Motion Rules across all 16 Menu Themes (cPanel-safe, Zero CDN) */
+@layer tokens, base, motion;
+
+@layer tokens {
+  :root {
+    --menu-font-primary: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+    --menu-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --menu-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --menu-dur-fast: 180ms;
+    --menu-dur-base: 320ms;
+    --menu-dur-slow: 480ms;
+    --menu-step-sm: clamp(0.75rem, 0.72rem + 0.2vw, 0.85rem);
+    --menu-step-md: clamp(0.9rem, 0.85rem + 0.35vw, 1.05rem);
+    --menu-step-lg: clamp(1.2rem, 1.05rem + 1.1vw, 1.85rem);
+    --menu-step-xl: clamp(1.65rem, 1.35rem + 2.1vw, 2.75rem);
+  }
+}
+
+@layer base {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کافه و صبحانه‌سرای خامه — منوی دیجیتال</title>
+  <link rel="preload" href="/themes-assets/fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/themes-assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/themes-assets/styles/menu-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font-main: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+      --bg: #F5EFE6;
+      --card: #FAF6F0;
+      --text: #3A2E20;
+      --muted: #847B72;
+      --butter: #E4AF52;
+      --neu-out: 8px 8px 18px #DDD6CB, -8px -8px 18px #FFFFFF;
+      --neu-in: inset 4px 4px 10px #DDD6CB, inset -4px -4px 10px #FFFFFF;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: var(--font-main);
+      font-synthesis: none;
+      background: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 36px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Creamy Neumorphic Header */
+    .header {
+      background: var(--card);
+      border-radius: 26px;
+      box-shadow: var(--neu-out);
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: var(--bg);
+      box-shadow: var(--neu-in);
+      display: grid;
+      place-items: center;
+      color: var(--butter);
+    }
+    .brand-name { font-size: clamp(1.15rem, 2.8vw, 1.45rem); color: var(--text); }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+    .hours-chip {
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: var(--bg);
+      box-shadow: var(--neu-in);
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    /* REF-06 Signature: Large Neumorphic Featured Hero Card + 4-Dot Pagination */
+    .hero-showcase {
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: var(--neu-out);
+      padding: 18px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease);
+    }
+    @media (min-width: 680px) { .hero-showcase { grid-template-columns: 1.15fr 1fr; padding: 22px; } }
+    .hero-showcase:hover { transform: translateY(-2px); }
+    .hero-img-box {
+      height: 210px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: var(--neu-in);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+    }
+    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 17px; }
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--butter);
+      color: #fff;
+      font-size: 0.74rem;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.3rem; margin-bottom: 6px; color: var(--text); }
+    .hero-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+    .hero-price {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow: var(--neu-in);
+      color: var(--butter);
+      font-weight: 700;
+    }
+
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #D6CEC2;
+      cursor: pointer;
+      transition: width 0.25s var(--ease), background 0.25s;
+    }
+    .hero-dot.active { width: 26px; background: var(--butter); }
+
+    /* Neumorphic Category Pills */
+    .cats {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 4px 16px;
+      scrollbar-width: none;
+      margin-bottom: 10px;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      padding: 10px 20px;
+      border-radius: 16px;
+      border: none;
+      background: var(--card);
+      box-shadow: var(--neu-out);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease);
+    }
+    .cat-btn.active {
+      background: var(--butter);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(228, 175, 82, 0.35);
+    }
+
+    /* Creamy Neumorphic Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (min-width: 620px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .neu-card {
+      background: var(--card);
+      border-radius: 26px;
+      box-shadow: var(--neu-out);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: neuRise 0.45s var(--ease) forwards;
+      transition: transform 0.3s var(--ease);
+    }
+    @keyframes neuRise { to { opacity: 1; transform: translateY(0); } }
+    .neu-card:hover { transform: translateY(-4px); }
+    .neu-img {
+      width: 104px;
+      height: 104px;
+      flex: 0 0 104px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--neu-in);
+      padding: 4px;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+    }
+    .neu-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+    .neu-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      text-align: center;
+    }
+    .neu-info { flex: 1; min-width: 0; }
+    .neu-name { font-size: 0.98rem; color: var(--text); font-weight: 700; margin-bottom: 4px; }
+    .neu-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .neu-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .neu-price {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      box-shadow: var(--neu-in);
+      color: var(--butter);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .sold-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.12);
+      color: #991B1B;
+    }
+
+    .footer { margin-top: auto; padding-top: 28px; }
+    .footer-box {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--neu-out);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 46, 32, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+    .modal-hero { position: relative; height: 230px; background: var(--bg); display: grid; place-items: center; }
+    .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-body { padding: 20px; }
+    .chip { display: inline-block; margin: 4px 0 0 6px; padding: 4px 10px; border-radius: 999px; background: var(--bg); box-shadow: var(--neu-in); font-size: 0.75rem; color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14M7 17c0-4 2-7 5-7s5 3 5 7"/><path d="M12 10V6"/></svg>
+      </div>
+      <div>
+        <h1 class="brand-name" id="brandName">کافه و صبحانه‌سرای خامه</h1>
+        <p class="brand-sub" id="brandSub">صبحانه تازه، تست‌های کره‌ای و نوشیدنی‌های خانگی</p>
+      </div>
+    </div>
+    <span class="hours-chip" id="hoursChip">۷:۳۰ تا ۲۲:۰۰</span>
+  </header>
+
+  <section id="heroWrap"></section>
+  <div class="hero-dots" id="heroDots"></div>
+
+  <nav class="cats" id="catNav"></nav>
+  <main class="grid" id="menuGrid"></main>
+
+  <footer class="footer">
+    <div class="footer-box">
+      <span id="addrText">تهران، یوسف‌آباد، خیابان اسدآبادی</span>
+      <span id="phoneText" dir="ltr">۰۲۱-۸۸۵۵۲۲۹۹</span>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal-card" id="modalCard"></div></div>
+
+<script src="/themes-assets/data/products.js"></script>
+<script>
+(function () {
+  const esc = window.__THEME_ESC__ || (v => String(v || ''));
+  const faNum = n => { const v = Number(n); return isNaN(v) ? '—' : v.toLocaleString('fa-IR').replace(/,/g, '٬'); };
+  const live = window.__MENU_DATA__;
+  const useLive = Boolean(live && live.restaurant);
+  const currency = (typeof RESTAURANT !== 'undefined' && RESTAURANT.currency) ? RESTAURANT.currency : 'تومان';
+
+  const neuPlaceholder = `<div class="neu-placeholder"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg><span>بدون تصویر</span></div>`;
+
+  const BAKERY_DEFAULT_CATS = [
+    { id: 'breakfast', name: 'صبحانه و تست' },
+    { id: 'pastry', name: 'نان و شیرینی' },
+    { id: 'drinks', name: 'نوشیدنی کافه' }
+  ];
+  const BAKERY_DEFAULT_PRODS = [
+    { id: 'b1', category_id: 'breakfast', name: 'تست آووکادو و تخم‌مرغ', description: 'نان سوردوی برشته با پوره آووکادو، تخم‌مرغ عسلی و کنجد سیاه', price: 245000, photo: '/themes-assets/images/avocado-toast-egg-poached-sourdough-plat-1.webp', featured: true, ingredients: ['نان سوردو', 'آووکادو', 'تخم‌مرغ'] },
+    { id: 'b2', category_id: 'breakfast', name: 'پنکیک کره‌ای با عسل طبیعی', description: 'پنکیک تازه با کره حیوانی و عسل کوهستان', price: 225000, photo: '/themes-assets/images/pancake-stack-syrup-butter-breakfast-pla-2.webp', featured: true, ingredients: ['آرد گندم', 'شیر', 'کره', 'عسل'] },
+    { id: 'b3', category_id: 'breakfast', name: 'سوپ جو خامه‌ای صبحگاهی', description: 'سوپ گرم جو با سبزیجات تازه و خامه', price: 145000, photo: '/themes-assets/images/barley-soup-persian-warm-bowl-overhead-1.webp', ingredients: ['جو', 'هویج', 'خامه'] },
+    { id: 'b4', category_id: 'pastry', name: 'کراسان کره‌ای تازه', description: 'پخت صبحگاهی با لایه‌های ترد کره حیوانی', price: 125000, photo: '/themes-assets/images/artisan-croissant-bakery-warm-rustic-foo-1.webp', featured: true, ingredients: ['کره حیوانی', 'آرد'] },
+    { id: 'b5', category_id: 'pastry', name: 'فرنی گرم هل و گلاب', description: 'دسر لطیف ایرانی با شیر تازه و خلال پسته', price: 105000, photo: '/themes-assets/images/ferni-persian-rice-pudding-milk-dessert--1.webp', ingredients: ['شیر تازه', 'آرد برنج', 'گلاب'] },
+    { id: 'b6', category_id: 'drinks', name: 'لاته کلاسیک', description: 'اسپرسو تازه با فوم شیر مخملی', price: 145000, photo: '/themes-assets/images/specialty-coffee-latte-art-minimal-cafe--1.webp', featured: true, ingredients: ['اسپرسو', 'شیر تازه'] },
+    { id: 'b7', category_id: 'drinks', name: 'چای زعفرانی قوری', description: 'چای دم‌کشیده ایرانی با زعفران و هل', price: 75000, photo: '/themes-assets/images/saffron-tea-persian-glass-cup-1.webp', ingredients: ['چای سیاه', 'زعفران'] }
+  ];
+
+  const cats = useLive ? CATEGORIES : BAKERY_DEFAULT_CATS;
+  const prods = useLive ? PRODUCTS : BAKERY_DEFAULT_PRODS;
+
+  if (useLive && typeof RESTAURANT !== 'undefined') {
+    document.title = (RESTAURANT.name || 'منو') + ' — منوی دیجیتال';
+    document.getElementById('brandName').textContent = RESTAURANT.name || 'کافه خامه';
+    if (RESTAURANT.tagline) document.getElementById('brandSub').textContent = RESTAURANT.tagline;
+    if (RESTAURANT.hours) document.getElementById('hoursChip').textContent = RESTAURANT.hours;
+    if (RESTAURANT.address) document.getElementById('addrText').textContent = RESTAURANT.address;
+    if (RESTAURANT.phone) document.getElementById('phoneText').textContent = RESTAURANT.phone;
+  }
+
+  const heroItems = (prods.filter(p => p.featured).length ? prods.filter(p => p.featured) : prods).slice(0, 4);
+  let heroIdx = 0;
+
+  function renderHero() {
+    const wrap = document.getElementById('heroWrap');
+    const dots = document.getElementById('heroDots');
+    if (!heroItems.length) {
+      wrap.innerHTML = '';
+      dots.innerHTML = '';
+      return;
+    }
+    const h = heroItems[heroIdx % heroItems.length];
+    wrap.innerHTML = `
+      <div class="hero-showcase" id="heroClick">
+        <div class="hero-img-box">${h.photo ? `<img src="${esc(h.photo)}" alt="${esc(h.name)}">` : neuPlaceholder}</div>
+        <div>
+          <span class="hero-tag">پیشنهاد ویژه صبحانه و کافه</span>
+          <h2 class="hero-title">${esc(h.name)}</h2>
+          ${h.description ? `<p class="hero-desc">${esc(h.description)}</p>` : ''}
+          <span class="hero-price">${faNum(h.price)} ${esc(currency)}</span>
+        </div>
+      </div>
+    `;
+    dots.innerHTML = heroItems.map((_, idx) => `<button type="button" class="hero-dot ${idx === heroIdx ? 'active' : ''}" data-hi="${idx}" aria-label="اسلاید ${idx + 1}"></button>`).join('');
+    dots.querySelectorAll('.hero-dot').forEach(b => b.addEventListener('click', () => { heroIdx = Number(b.dataset.hi); renderHero(); }));
+    document.getElementById('heroClick').addEventListener('click', () => openModal(h));
+  }
+
+  let activeCat = 'all';
+  function renderCats() {
+    const list = [{ id: 'all', name: 'همه موارد' }, ...cats];
+    const nav = document.getElementById('catNav');
+    nav.innerHTML = list.map(c => `<button type="button" class="cat-btn ${activeCat === String(c.id) ? 'active' : ''}" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+    nav.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.id; renderCats(); renderGrid(); }));
+  }
+
+  function renderGrid() {
+    const items = activeCat === 'all' ? prods : prods.filter(p => String(p.category_id) === activeCat);
+    const grid = document.getElementById('menuGrid');
+    if (!items.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:42px;color:var(--muted)">محصولی در این بخش وجود ندارد.</div>';
+      return;
+    }
+    grid.innerHTML = items.map((p, idx) => {
+      const avail = p.available !== false && p.is_available !== false && p.is_available !== 0;
+      return `
+        <article class="neu-card" style="animation-delay:${Math.min(idx * 40, 260)}ms" data-pid="${esc(p.id)}">
+          <div class="neu-img">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : neuPlaceholder}</div>
+          <div class="neu-info">
+            <h3 class="neu-name">${esc(p.name)}</h3>
+            ${p.description ? `<p class="neu-desc">${esc(p.description)}</p>` : ''}
+            <div class="neu-foot">
+              <span class="neu-price">${faNum(p.price)} ${esc(currency)}</span>
+              ${!avail ? `<span class="sold-tag">ناموجود</span>` : ''}
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+    grid.querySelectorAll('.neu-card').forEach(el => el.addEventListener('click', () => {
+      const p = items.find(x => String(x.id) === el.dataset.pid);
+      if (p) openModal(p);
+    }));
+  }
+
+  function openModal(p) {
+    const ing = Array.isArray(p.ingredients) ? p.ingredients : [];
+    const avail = p.available !== false && p.is_available !== false && p.is_available !== 0;
+    document.getElementById('modalCard').innerHTML = `
+      <div class="modal-hero">
+        ${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : neuPlaceholder}
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="بستن">×</button>
+      </div>
+      <div class="modal-body">
+        <h2 style="font-size:1.2rem;margin-bottom:6px">${esc(p.name)}</h2>
+        <div style="color:var(--butter);font-weight:700;margin-bottom:10px">${faNum(p.price)} ${esc(currency)} ${!avail ? '· <span style="color:#991B1B;font-size:.82rem">ناموجود</span>' : ''}</div>
+        ${p.description ? `<p style="font-size:.88rem;color:var(--muted);margin-bottom:10px">${esc(p.description)}</p>` : ''}
+        ${ing.length ? `<div>${ing.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>` : ''}
+      </div>
+    `;
+    document.getElementById('modalBg').classList.add('open');
+    document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('modalBg').classList.remove('open'));
+  }
+
+  document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') document.getElementById('modalBg').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modalBg').classList.remove('open'); });
+
+  renderHero();
+  renderCats();
+  renderGrid();
+})();
+</script>
+</body>
+</html>

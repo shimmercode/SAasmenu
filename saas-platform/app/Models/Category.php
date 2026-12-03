@@ -17,7 +17,7 @@ class Category extends Model {
         $sql = "SELECT * FROM categories WHERE tenant_id = :tenant_id ORDER BY {$orderBy}";
         $results = static::db()->fetchAll($sql, ['tenant_id' => $tenantId]);
         return array_map(function($row) {
-            return new static((array) $row);
+            return static::hydrate((array) $row);
         }, $results);
     }
 }

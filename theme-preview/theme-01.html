@@ -1,1112 +1,707 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ساکورا — آشپزخانه آسیایی مدرن</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --font-display: 'Vazirmatn', system-ui, sans-serif;
-  --font-body: 'Sahel', 'Vazirmatn', system-ui, sans-serif;
-  
-  --color-navy: #1B2D4F;
-  --color-navy-light: #243B63;
-  --color-navy-dark: #152238;
-  --color-cream: #F5F0E8;
-  --color-cream-dark: #E8DFD0;
-  --color-gold: #D4A574;
-  --color-gold-light: #E8C9A8;
-  --color-white: #FFFFFF;
-  --color-text: #1A1A2E;
-  --color-text-muted: #6B7280;
-  --color-success: #10B981;
-  --color-danger: #EF4444;
-  
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
-  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
-  --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
-  
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-full: 9999px;
-  
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 350ms ease;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--font-body);
-  background: linear-gradient(135deg, #E8E0D4 0%, #D5D0C8 100%);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 1.5rem;
-  direction: rtl;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* PHONE MOCKUP */
-.phone {
-  width: 100%;
-  max-width: 430px;
-  background: var(--color-cream);
-  border-radius: 2.5rem;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1);
-  position: relative;
-}
-
-@media (min-width: 431px) {
-  .phone {
-    border: 12px solid #1a1a1a;
-    border-radius: 3rem;
-  }
-  .phone::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 24px;
-    background: #1a1a1a;
-    border-radius: 0 0 12px 12px;
-    z-index: 100;
-  }
-}
-
-/* STATUS BAR */
-.status-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1.75rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text);
-  background: var(--color-cream);
-}
-
-.status-bar-time { letter-spacing: 0.02em; }
-.status-bar-icons { display: flex; gap: 0.375rem; align-items: center; }
-
-/* HEADER */
-.app-header {
-  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
-  color: var(--color-white);
-  padding: 1rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-}
-
-.app-header::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(212,165,116,0.1) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.app-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  position: relative;
-  z-index: 1;
-}
-
-.app-logo {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  border: 2px solid rgba(255,255,255,0.2);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-}
-
-.app-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.app-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-
-.app-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
-}
-
-.app-subtitle {
-  font-size: 0.625rem;
-  opacity: 0.7;
-  letter-spacing: 0.05em;
-}
-
-.app-actions {
-  display: flex;
-  gap: 0.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-.app-action-btn {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-full);
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-size: 0.875rem;
-  border: 1px solid rgba(255,255,255,0.1);
-  transition: all var(--transition-fast);
-  color: var(--color-white);
-}
-
-.app-action-btn:hover {
-  background: rgba(255,255,255,0.2);
-  transform: translateY(-1px);
-}
-
-/* SEARCH */
-.search-section {
-  background: var(--color-navy);
-  padding: 0 1.5rem 0.875rem;
-}
-
-.search-input-wrap {
-  background: rgba(255,255,255,0.1);
-  border-radius: var(--radius-lg);
-  padding: 0.75rem 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  border: 1px solid rgba(255,255,255,0.05);
-  transition: all var(--transition-fast);
-}
-
-.search-input-wrap:focus-within {
-  background: rgba(255,255,255,0.15);
-  border-color: rgba(212,165,116,0.3);
-}
-
-.search-icon { opacity: 0.6; }
-
-.search-input {
-  border: none;
-  background: transparent;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  color: var(--color-white);
-  width: 100%;
-  outline: none;
-}
-
-.search-input::placeholder {
-  color: rgba(255,255,255,0.5);
-}
-
-/* CATEGORY TABS */
-.category-nav {
-  background: var(--color-navy);
-  padding: 0 0.75rem 1rem;
-  display: flex;
-  gap: 0.375rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.category-nav::-webkit-scrollbar { display: none; }
-
-.category-tab {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.625rem 0.875rem;
-  cursor: pointer;
-  color: rgba(255,255,255,0.5);
-  transition: all var(--transition-base);
-  position: relative;
-  border-radius: var(--radius-md);
-  min-width: 70px;
-}
-
-.category-tab:hover {
-  color: rgba(255,255,255,0.8);
-  background: rgba(255,255,255,0.05);
-}
-
-.category-tab.active {
-  color: var(--color-white);
-  background: rgba(255,255,255,0.1);
-}
-
-.category-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 20%;
-  right: 20%;
-  height: 2px;
-  background: var(--color-gold);
-  border-radius: 1px;
-}
-
-.category-icon {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.category-label {
-  font-size: 0.625rem;
-  font-weight: 500;
-  white-space: nowrap;
-  font-family: var(--font-body);
-}
-
-/* SECTION HEADER */
-.section-header {
-  padding: 1.25rem 1.5rem 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.section-title {
-  font-size: 1.375rem;
-  font-weight: 700;
-  color: var(--color-text);
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
-}
-
-.section-count {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  background: var(--color-cream-dark);
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-full);
-}
-
-/* PRODUCT GRID */
-.product-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.875rem;
-  padding: 0 1.5rem 1.5rem;
-}
-
-.product-card {
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  position: relative;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(0,0,0,0.04);
-}
-
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: rgba(212,165,116,0.2);
-}
-
-.product-card:active {
-  transform: translateY(-2px);
-}
-
-.product-card.unavailable {
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.product-badge {
-  position: absolute;
-  top: 0.625rem;
-  right: 0.625rem;
-  background: var(--color-gold);
-  color: var(--color-white);
-  padding: 0.25rem 0.625rem;
-  border-radius: var(--radius-full);
-  font-size: 0.625rem;
-  font-weight: 600;
-  z-index: 2;
-  box-shadow: var(--shadow-sm);
-}
-
-.product-badge.featured {
-  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
-}
-
-.product-badge.unavailable {
-  background: var(--color-danger);
-}
-
-.product-image {
-  aspect-ratio: 1;
-  background: var(--color-navy);
-  position: relative;
-  overflow: hidden;
-}
-
-.product-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-slow);
-}
-
-.product-card:hover .product-image img {
-  transform: scale(1.08);
-}
-
-.product-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity var(--transition-base);
-}
-
-.product-card:hover .product-overlay {
-  opacity: 1;
-}
-
-.product-info {
-  padding: 0.75rem 0.875rem 0.875rem;
-}
-
-.product-name {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 0.25rem;
-  line-height: 1.3;
-  font-family: var(--font-display);
-}
-
-.product-description {
-  font-size: 0.6875rem;
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  margin-bottom: 0.5rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.product-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.product-price {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-navy);
-  font-family: var(--font-display);
-}
-
-.product-price-currency {
-  font-size: 0.625rem;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  margin-right: 0.125rem;
-}
-
-.product-arrow {
-  color: var(--color-gold);
-  font-size: 0.75rem;
-  font-weight: 700;
-  transition: transform var(--transition-fast);
-}
-
-.product-card:hover .product-arrow {
-  transform: translateX(-4px);
-}
-
-/* EMPTY STATE */
-.empty-state {
-  text-align: center;
-  padding: 3rem 2rem;
-  color: var(--color-text-muted);
-}
-
-.empty-state-icon {
-  font-size: 3rem;
-  margin-bottom: 0.75rem;
-  opacity: 0.3;
-}
-
-.empty-state-text {
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-/* BACK LINK */
-.back-link {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  background: rgba(0,0,0,0.8);
-  backdrop-filter: blur(10px);
-  color: var(--color-white);
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-full);
-  text-decoration: none;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  z-index: 200;
-  transition: all var(--transition-fast);
-  box-shadow: var(--shadow-md);
-}
-
-.back-link:hover {
-  background: rgba(0,0,0,0.9);
-  transform: translateY(-1px);
-}
-
-/* ANIMATIONS */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.product-card {
-  animation: fadeInUp var(--transition-slow) ease-out;
-  animation-fill-mode: both;
-}
-
-.product-card:nth-child(1) { animation-delay: 50ms; }
-.product-card:nth-child(2) { animation-delay: 100ms; }
-.product-card:nth-child(3) { animation-delay: 150ms; }
-.product-card:nth-child(4) { animation-delay: 200ms; }
-.product-card:nth-child(5) { animation-delay: 250ms; }
-.product-card:nth-child(6) { animation-delay: 300ms; }
-
-/* REDUCED MOTION */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  html { scroll-behavior: auto; }
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--color-cream-dark);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رستوران سرآشپز — منوی دیجیتال</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font-main: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+      --font-display: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+      --navy: #1A3356;
+      --navy-deep: #11243E;
+      --navy-soft: #244572;
+      --cream: #F3ECE0;
+      --cream-soft: #FAF6EE;
+      --gold: #D4A574;
+      --gold-soft: rgba(212, 165, 116, 0.16);
+      --text-dark: #1A2433;
+      --text-muted: #667085;
+      --text-light: #FFFFFF;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --ok-fg: #6EE7B7;
+      --no-bg: rgba(239, 68, 68, 0.18);
+      --no-fg: #FCA5A5;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-main);
+      font-synthesis: none;
+      background: #E6DEC8;
+      color: var(--text-dark);
+      direction: rtl;
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(17, 36, 62, 0.14);
+    }
+
+    /* Top Brand Bar */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--cream-soft);
+      border-bottom: 1px solid rgba(26, 51, 86, 0.08);
+    }
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(26, 51, 86, 0.2);
+    }
+    .brand-emblem svg { width: 24px; height: 24px; }
+    .restaurant-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+    .restaurant-tagline {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .hours-chip {
+      font-size: 0.75rem;
+      color: var(--navy);
+      background: rgba(26, 51, 86, 0.07);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Primary Navy Category Strip (Reference Signature) */
+    .category-strip {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 8px 24px rgba(17, 36, 62, 0.2);
+    }
+    .category-nav {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 12px 0;
+      gap: 4px;
+    }
+    .category-nav::-webkit-scrollbar { display: none; }
+    .category-tab {
+      flex: 1 0 auto;
+      min-width: 78px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 12px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+      position: relative;
+      transition: color 0.25s var(--ease), transform 0.2s var(--ease);
+    }
+    .category-tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .category-tab::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease);
+    }
+    .category-tab:hover { color: #fff; }
+    .category-tab.active { color: #fff; }
+    .category-tab.active::after { transform: scaleX(1); }
+
+    /* Sub-Tabs & Section Heading */
+    .section-head {
+      padding: 20px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      color: var(--navy-deep);
+      font-weight: 700;
+    }
+    .sub-tabs {
+      display: flex;
+      gap: 16px;
+      padding: 0 20px 14px;
+      border-bottom: 1px solid rgba(26, 51, 86, 0.08);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-tab {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 4px 2px 8px;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+    .sub-tab.active { color: var(--navy); }
+    .sub-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* Navy Plate Cards Grid */
+    .menu-grid {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding: 24px; }
+    }
+    @media (min-width: 1000px) {
+      .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .dish-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: cardRise 0.45s var(--ease) forwards;
+    }
+    @keyframes cardRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dish-plate-card {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 12px 12px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(17, 36, 62, 0.16);
+      border: 1px solid rgba(212, 165, 116, 0.22);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+    }
+    .dish-item:hover .dish-plate-card {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(17, 36, 62, 0.24);
+      border-color: var(--gold);
+    }
+
+    .dish-top-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+    .avail-badge {
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+    .avail-badge.off { background: var(--no-bg); color: var(--no-fg); }
+    .dish-price-tag {
+      font-size: 0.84rem;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .dish-circle-wrap {
+      width: 100%;
+      max-width: 150px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      background: var(--navy-deep);
+      display: grid;
+      place-items: center;
+    }
+    .dish-circle-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+    .dish-item:hover .dish-circle-wrap img { transform: scale(1.06); }
+
+    .dish-meta-below {
+      padding: 10px 4px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dish-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dish-name {
+      font-size: 0.96rem;
+      color: var(--navy-deep);
+      font-weight: 700;
+    }
+    .dish-arrow { color: var(--navy); font-size: 0.9rem; opacity: 0.6; transition: transform 0.25s; }
+    .dish-item:hover .dish-arrow { transform: translateX(-3px); opacity: 1; }
+    .dish-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .no-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--gold);
+      opacity: 0.7;
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* Footer */
+    .menu-footer {
+      margin-top: auto;
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      border-top: 2px solid rgba(212, 165, 116, 0.35);
+    }
+
+    /* Detail Modal Sheet (View-only, zero cart/order) */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 36, 62, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .detail-overlay.open { display: flex; }
+    .detail-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border-radius: 26px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+      animation: sheetPop 0.3s var(--ease);
+      position: relative;
+    }
+    @keyframes sheetPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .detail-top {
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .detail-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(26, 51, 86, 0.16);
+      background: #fff;
+      color: var(--navy-deep);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .detail-photo {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: 0 16px 36px rgba(17, 36, 62, 0.24);
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+    }
+    .detail-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-title {
+      margin-top: 14px;
+      font-size: 1.35rem;
+      color: var(--navy-deep);
+      text-align: center;
+    }
+    .detail-navy-panel {
+      background: var(--navy);
+      color: #fff;
+      padding: 20px 22px 24px;
+      border-radius: 24px 24px 0 0;
+    }
+    .detail-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .detail-price { font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+    .detail-desc { font-size: 0.9rem; color: rgba(255, 255, 255, 0.88); line-height: 1.8; margin-bottom: 14px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .chip.warn { background: rgba(212, 165, 116, 0.2); color: var(--gold); }
+
+    @media (max-width: 420px) {
+      .brand-bar { padding: 12px 14px; }
+      .hours-chip { display: none; }
+      .menu-grid { padding: 14px; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
-
-<a href="index.html" class="back-link">← بازگشت به گالری</a>
-
-<div class="phone">
-  <!-- Status Bar -->
-  <div class="status-bar">
-    <span class="status-bar-time">۱۲:۴۵</span>
-    <div class="status-bar-icons">
-      <span>📶</span>
-      <span>🔋</span>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="app-header">
-    <div class="app-brand">
-      <div class="app-logo">
-        <img src="images/persian-koobideh-kebab-with-rice-grilled-2.jpg" alt="ساکورا">
+<div class="app-shell">
+  <header class="brand-bar">
+    <div class="brand-identity">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M8 10V6m4 4V4m4 6V6"/><path d="M6 20h12"/>
+        </svg>
       </div>
-      <div class="app-title-group">
-        <h1 class="app-title">ساکورا</h1>
-        <span class="app-subtitle">آشپزخانه آسیایی مدرن</span>
+      <div>
+        <h1 class="restaurant-name">رستوران و آشپزخانه سرآشپز</h1>
+        <p class="restaurant-tagline">طعم اصیل غذای ایرانی و انتخاب‌های ویژه سرآشپز</p>
       </div>
     </div>
-    <div class="app-actions">
-      <button class="app-action-btn" aria-label="جستجو">🔍</button>
-      <button class="app-action-btn" aria-label="اعلان‌ها">🔔</button>
-    </div>
+    <span class="hours-chip" id="hoursChip">هر روز ۱۲:۰۰ تا ۲۳:۳۰</span>
   </header>
 
-  <!-- Search -->
-  <div class="search-section">
-    <div class="search-input-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" class="search-input" placeholder="جستجو در منوی ساکورا..." aria-label="جستجو">
-    </div>
-  </div>
-
-  <!-- Category Navigation -->
-  <nav class="category-nav" role="tablist">
-    <div class="category-tab active" role="tab" data-category="appetizers">
-      <span class="category-icon">🥗</span>
-      <span class="category-label">پیش‌غذا</span>
-    </div>
-    <div class="category-tab" role="tab" data-category="main">
-      <span class="category-icon">🍽️</span>
-      <span class="category-label">غذای اصلی</span>
-    </div>
-    <div class="category-tab" role="tab" data-category="drinks">
-      <span class="category-icon">🍵</span>
-      <span class="category-label">نوشیدنی</span>
-    </div>
-    <div class="category-tab" role="tab" data-category="desserts">
-      <span class="category-icon">🍰</span>
-      <span class="category-label">دسر</span>
-    </div>
-    <div class="category-tab" role="tab" data-category="sushi">
-      <span class="category-icon">🍣</span>
-      <span class="category-label">سوشی</span>
-    </div>
-    <div class="category-tab" role="tab" data-category="noodles">
-      <span class="category-icon">🍜</span>
-      <span class="category-label">نودل</span>
-    </div>
+  <nav class="category-strip" aria-label="دسته‌بندی غذاها">
+    <div class="category-nav" id="catNav" role="tablist"></div>
   </nav>
 
-  <!-- Menu Content -->
-  <main id="menu-content">
-    <!-- Dynamically populated -->
-  </main>
+  <div class="section-head">
+    <h2 class="section-title" id="sectionTitle">غذاهای اصلی</h2>
+  </div>
+  <div class="sub-tabs" id="subTabs">
+    <button type="button" class="sub-tab active" data-filter="all">همه موارد</button>
+    <button type="button" class="sub-tab" data-filter="featured">پیشنهاد سرآشپز</button>
+    <button type="button" class="sub-tab" data-filter="available">فقط موجود</button>
+  </div>
+
+  <main class="menu-grid" id="menuGrid"></main>
+
+  <footer class="menu-footer">
+    <span id="footerAddress">تهران، خیابان فرشته، پلاک ۴۸</span>
+    <span id="footerPhone">۰۲۱-۲۲۴۴۶۶۸۸</span>
+  </footer>
+</div>
+
+<div class="detail-overlay" id="detailModal" role="dialog" aria-modal="true">
+  <div class="detail-card" id="detailCard"></div>
 </div>
 
 <script>
-// Demo Data — ساکورا آشپزخانه آسیایی
-const menuData = {
-  appetizers: {
-    title: 'پیش‌غذا',
-    products: [
-      {
-        id: 1,
-        name: 'سالاد سزار',
-        description: 'کاهو رومی تازه، نان تست، پنیر پارمزان، سس سزار مخصوص',
-        price: '۴۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/caesar-salad-overhead-photography-white--1.jpg',
-        available: true,
-        featured: true
-      },
-      {
-        id: 2,
-        name: 'سوپ جو',
-        description: 'سوپ گرم با جو پرک، هویج و سبزیجات تازه',
-        price: '۳۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/barley-soup-persian-warm-bowl-overhead-2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 3,
-        name: 'نان سیر',
-        description: 'نان باگت تازه با کره سیر و جعفری',
-        price: '۲۸٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/garlic-bread-fresh-baked-baguette-3.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 4,
-        name: 'بروسکتا',
-        description: 'نان تست با گوجه، ریحان و روغن زیتون',
-        price: '۳۸٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/bruschetta-tomato-basil-olive-oil-crosti-4.jpg',
-        available: false,
-        featured: false
-      },
-      {
-        id: 5,
-        name: 'پنیر و گردو',
-        description: 'پنیر لیقوان با گردو و سبزیجات',
-        price: '۴۲٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/baklava-pistachio-layered-pastry-plate-1.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 6,
-        name: 'زیتون پرورده',
-        description: 'زیتون با رب انار و گردو',
-        price: '۳۲٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/caesar-salad-overhead-photography-white--2.jpg',
-        available: true,
-        featured: false
-      }
-    ]
-  },
-  main: {
-    title: 'غذای اصلی',
-    products: [
-      {
-        id: 101,
-        name: 'چلوکباب کوبیده',
-        description: 'دو سیخ کباب با برنج زعفرانی، گوجه کبابی و کره',
-        price: '۱۸۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/persian-koobideh-kebab-with-rice-grilled-2.jpg',
-        available: true,
-        featured: true
-      },
-      {
-        id: 102,
-        name: 'قورمه‌سبزی',
-        description: 'خورشت سنتی با سبزی، گوشت و لوبیا قرمز',
-        price: '۱۶۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ghormeh-sabzi-persian-stew-pot-overhead-2.jpg',
-        available: true,
-        featured: true
-      },
-      {
-        id: 103,
-        name: 'جوجه‌کباب',
-        description: 'جوجه کباب زعفرانی با برنج و گوجه',
-        price: '۱۷۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/joojeh-kebab-chicken-saffron-persian-gri-2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 104,
-        name: 'فسنجان',
-        description: 'خورشت گردو و انار با ران مرغ',
-        price: '۱۹۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/fesenjan-persian-walnut-pomegranate-stew-2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 105,
-        name: 'زرشک‌پلو با مرغ',
-        description: 'برنج زرشکی با ران مرغ زعفرانی',
-        price: '۱۵۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/zereshk-polo-persian-barberry-rice-with--2.jpg',
-        available: false,
-        featured: false
-      },
-      {
-        id: 106,
-        name: 'ته‌چین مرغ',
-        description: 'ته‌چین برنج با ران مرغ و ماست',
-        price: '۱۴۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/persian-koobideh-kebab-with-rice-grilled-3.jpg',
-        available: true,
-        featured: false
-      }
-    ]
-  },
-  drinks: {
-    title: 'نوشیدنی',
-    products: [
-      {
-        id: 201,
-        name: 'چای زعفرانی',
-        description: 'چای لاهیجان با زعفران و نبات',
-        price: '۲۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/saffron-tea-persian-glass-cup-3.jpg',
-        available: true,
-        featured: true
-      },
-      {
-        id: 202,
-        name: 'قهوه ترک',
-        description: 'قهوه سنتی با هل و شکر',
-        price: '۳۰٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/turkish-coffee-cup-saucer-traditional-3.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 203,
-        name: 'دوغ',
-        description: 'دوغ محلی با نعنا و نمک',
-        price: '۱۸٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/doogh-persian-yogurt-drink-mint-glass-2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 204,
-        name: 'شربت بهارنارنج',
-        description: 'شربت خنک با بهارنارنج و گلاب',
-        price: '۲۲٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/fresh-juice-smoothie-colorful-glass-phot-1.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 205,
-        name: 'آبمیوه طبیعی',
-        description: 'آبمیوه تازه فصل',
-        price: '۳۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/fresh-juice-smoothie-colorful-glass-phot-2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 206,
-        name: 'نوشابه',
-        description: 'کوکاکولا، فانتا، اسپرایت',
-        price: '۱۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/fresh-juice-smoothie-colorful-glass-phot-3.jpg',
-        available: true,
-        featured: false
-      }
-    ]
-  },
-  desserts: {
-    title: 'دسر',
-    products: [
-      {
-        id: 301,
-        name: 'باقلوا',
-        description: 'باقلوای خانگی با پسته و بادام',
-        price: '۵۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/baklava-pistachio-layered-pastry-plate-1.jpg',
-        available: true,
-        featured: true
-      },
-      {
-        id: 302,
-        name: 'شله‌زرد',
-        description: 'دسر سنتی با زعفران و گلاب',
-        price: '۳۲٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/sholeh-zard-persian-saffron-rice-pudding-1.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 303,
-        name: 'فرنی',
-        description: 'فرنی با آرد برنج و شیر',
-        price: '۲۸٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ferni-persian-rice-pudding-milk-dessert--2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 304,
-        name: 'کیک شکلاتی',
-        description: 'کیک شکلاتی گرم با بستنی وانیلی',
-        price: '۴۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/chocolate-brownie-fudgy-stack-plate-over-1.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 305,
-        name: 'تیرامیسو',
-        description: 'دسر ایتالیایی با قهوه و ماسکارپونه',
-        price: '۴۸٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/chocolate-chip-cookies-stack-warm-baked-2.jpg',
-        available: false,
-        featured: false
-      }
-    ]
-  },
-  sushi: {
-    title: 'سوشی',
-    products: [
-      {
-        id: 401,
-        name: 'سوشی سالمون',
-        description: 'سوشی تازه با سالمون نروژی و برنج سوشی',
-        price: '۸۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-1.jpg',
-        available: true,
-        featured: true
-      },
-      {
-        id: 402,
-        name: 'سوشی تن',
-        description: 'سوشی با تن ماهی تازه',
-        price: '۷۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 403,
-        name: 'کالیفرنیا رول',
-        description: 'رول با خرچنگ، آووکادو و خیار',
-        price: '۶۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-3.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 404,
-        name: 'ساشیمی میکس',
-        description: 'میکس ساشیمی تازه با واسابی',
-        price: '۹۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-4.jpg',
-        available: true,
-        featured: false
-      }
-    ]
-  },
-  noodles: {
-    title: 'نودل',
-    products: [
-      {
-        id: 501,
-        name: 'نودل مرغ',
-        description: 'نودل با مرغ گریل و سبزیجات',
-        price: '۶۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-1.jpg',
-        available: true,
-        featured: true
-      },
-      {
-        id: 502,
-        name: 'نودل گوشت',
-        description: 'نودل با گوشت و قارچ',
-        price: '۷۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-2.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 503,
-        name: 'نودل سبزیجات',
-        description: 'نودل با سبزیجات تازه',
-        price: '۵۵٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-3.jpg',
-        available: true,
-        featured: false
-      },
-      {
-        id: 504,
-        name: 'نودل تند',
-        description: 'نودل با سس تند مخصوص',
-        price: '۶۰٬۰۰۰',
-        currency: 'تومان',
-        image: 'images/ramen-bowl-overhead-photography-toppings-4.jpg',
-        available: true,
-        featured: false
-      }
-    ]
+(function () {
+  function esc(v) {
+    if (v === null || v === undefined) return '';
+    return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-};
+  function faNum(n) {
+    var v = Number(n);
+    if (isNaN(v)) return '—';
+    return v.toLocaleString('fa-IR').replace(/,/g, '٬');
+  }
+  const ALLERGENS = { gluten: 'گلوتن', milk: 'لبنیات', egg: 'تخم‌مرغ', nuts: 'آجیل', sesame: 'کنجد', fish: 'ماهی' };
 
-// State
-let currentCategory = 'appetizers';
+  const ICONS = [
+    '<svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 5c0 2 1 2 1 4M14 5c0 2 1 2 1 4"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 0 14 0"/><path d="M8 18h8"/><path d="M12 7V4"/></svg>',
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M7 4h10l-1 14a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2L7 4Z"/><path d="M10 8h4"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M5 16c1.5-5 12.5-5 14 0"/><path d="M4 16h16"/><circle cx="12" cy="9" r="2"/></svg>'
+  ];
 
-// Render Menu
-function renderMenu(category) {
-  currentCategory = category;
-  const data = menuData[category];
-  
-  const available = data.products.filter(p => p.available);
-  const unavailable = data.products.filter(p => !p.available);
-  
-  let html = `
-    <div class="section-header">
-      <h2 class="section-title">${data.title}</h2>
-      <span class="section-count">${available.length} مورد موجود</span>
-    </div>
-    <div class="product-grid">
-  `;
-  
-  data.products.forEach((product, index) => {
-    const badge = product.featured 
-      ? '<div class="product-badge featured">پیشنهاد ویژه</div>' 
-      : product.available 
-        ? '' 
-        : '<div class="product-badge unavailable">ناموجود</div>';
-    
-    html += `
-      <article class="product-card ${product.available ? '' : 'unavailable'}" 
-               onclick="showProductDetail(${product.id})"
-               style="animation-delay: ${index * 50}ms">
-        ${badge}
-        <div class="product-image">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
-          <div class="product-overlay"></div>
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">${product.name}</h3>
-          <p class="product-description">${product.description}</p>
-          <div class="product-footer">
-            <div class="product-price">
-              <span class="product-price-currency">${product.currency}</span>
-              ${product.price}
+  const DEFAULT_DATA = {
+    restaurant: {
+      name: 'رستوران و آشپزخانه سرآشپز',
+      description: 'غذای تازه ایرانی، کباب‌های ذغالی و پیش‌غذاهای اصیل',
+      phone: '۰۲۱-۲۲۴۴۶۶۸۸',
+      address: 'تهران، خیابان فرشته، پلاک ۴۸',
+      working_hours: 'هر روز ۱۲:۰۰ تا ۲۳:۳۰'
+    },
+    categories: [
+      {
+        id: 'kebabs',
+        name: 'کباب و پلو',
+        products: [
+          { id: 1, name: 'چلوکباب کوبیده زعفرانی', description: 'دو سیخ گوشت گوسفندی تازه‌چرخ‌کرده با برنج ایرانی دم‌کشیده و گوجه کبابی', price: 385000, image: 'images/persian-koobideh-kebab-with-rice-grilled-1.webp', is_available: true, is_featured: true, ingredients: ['گوشت گوسفندی', 'برنج هاشمی', 'زعفران قائنات', 'سماق'], allergens: [] },
+          { id: 2, name: 'جوجه‌کباب زعفرانی', description: 'فیله مرغ مزه‌دار شده در زعفران و پیاز همراه با چلو کره', price: 345000, image: 'images/joojeh-kebab-chicken-saffron-persian-gri-1.webp', is_available: true, is_featured: true, ingredients: ['فیله مرغ تازه', 'زعفران', 'لیمو تازه', 'کره حیوانی'], allergens: ['milk'] },
+          { id: 3, name: 'زرشک‌پلو با مرغ', description: 'ران مرغ سرخ‌شده با سس رب و زعفران کنار پلوی زرشک و خلال پسته', price: 325000, image: 'images/zereshk-polo-persian-barberry-rice-with--1.webp', is_available: true, is_featured: false, ingredients: ['مرغ', 'زرشک پلویی', 'برنج ایرانی', 'پسته'], allergens: ['nuts'] },
+          { id: 4, name: 'استیک مرغ گریل', description: 'سینه مرغ گریل‌شده روی سنگ با سبزیجات کبابی و سیب‌زمینی', price: 360000, image: 'images/chicken-steak-grilled-plate-vegetables-1.webp', is_available: true, is_featured: false, ingredients: ['فیله مرغ', 'رزماری', 'سبزیجات فصل'], allergens: [] }
+        ]
+      },
+      {
+        id: 'stews',
+        name: 'خورشت اصیل',
+        products: [
+          { id: 5, name: 'خورشت قورمه‌سبزی', description: 'سبزی معطر سرخ‌شده، لوبیا قرمز، لیمو عمانی و گوشت گوسفندی جاافتاده', price: 355000, image: 'images/ghormeh-sabzi-persian-stew-pot-overhead-1.webp', is_available: true, is_featured: true, ingredients: ['سبزی قورمه', 'گوشت گوسفندی', 'لوبیا قرمز', 'لیمو عمانی'], allergens: [] },
+          { id: 6, name: 'خورشت فسنجان با مرغ', description: 'گردوی آسیاب‌شده، رب انار ملس شمال و فیله مرغ با برنج ایرانی', price: 410000, image: 'images/fesenjan-persian-walnut-pomegranate-stew-1.webp', is_available: true, is_featured: true, ingredients: ['مغز گردو', 'رب انار ملس', 'مرغ', 'زعفران'], allergens: ['nuts'] },
+          { id: 7, name: 'چلو قورمه‌سبزی مجلسی', description: 'پخت آرام شش‌ساعته با عطر شنبلیله و لیموی جهرم', price: 365000, image: 'images/ghormeh-sabzi-persian-stew-pot-overhead-2.webp', is_available: true, is_featured: false, ingredients: ['گوشت گوسفندی', 'سبزی معطر', 'برنج ایرانی'], allergens: [] },
+          { id: 8, name: 'فسنجان ویژه اناری', description: 'طعم ملس و غلیظ همراه با دانه‌های انار تازه', price: 425000, image: 'images/fesenjan-persian-walnut-pomegranate-stew-2.webp', is_available: false, is_featured: false, ingredients: ['گردو', 'رب انار', 'زعفران'], allergens: ['nuts'] }
+        ]
+      },
+      {
+        id: 'soups',
+        name: 'سوپ و پیش‌غذا',
+        products: [
+          { id: 9, name: 'سوپ جو و خامه زعفرانی', description: 'جوی پوست‌کنده، هویج، جعفری تازه و خامه لطیف با لیمو', price: 145000, image: 'images/barley-soup-persian-warm-bowl-overhead-1.webp', is_available: true, is_featured: true, ingredients: ['جو پوست‌کنده', 'خامه', 'جعفری', 'هویج'], allergens: ['gluten', 'milk'] },
+          { id: 10, name: 'سالاد سزار با مرغ گریل', description: 'کاهو رسمی، فیله مرغ گریل، نان تست برشته و سس سزار خانگی', price: 245000, image: 'images/caesar-salad-overhead-photography-white--1.webp', is_available: true, is_featured: false, ingredients: ['کاهو', 'مرغ گریل', 'پنیر پارمزان', 'سس سزار'], allergens: ['gluten', 'milk', 'egg'] },
+          { id: 11, name: 'بروسکتای گوجه‌و‌ریحان', description: 'نان برشته با گوجه گیلاسی، ریحان تازه و روغن زیتون بکر', price: 155000, image: 'images/bruschetta-tomato-basil-olive-oil-crosti-1.webp', is_available: true, is_featured: false, ingredients: ['نان باگت', 'گوجه گیلاسی', 'ریحان', 'روغن زیتون'], allergens: ['gluten'] },
+          { id: 12, name: 'نان سیر تنوری', description: 'خمیر تازه تنوری با کره سیر و جعفری معطر', price: 135000, image: 'images/garlic-bread-fresh-baked-baguette-1.webp', is_available: true, is_featured: false, ingredients: ['خمیر تنوری', 'سیر تازه', 'کره', 'جعفری'], allergens: ['gluten', 'milk'] }
+        ]
+      },
+      {
+        id: 'drinks',
+        name: 'نوشیدنی',
+        products: [
+          { id: 13, name: 'دوغ محلی نعنا و گل‌محمدی', description: 'ماست چکیده محلی با نعنای خشک، پونه و گل‌محمدی', price: 65000, image: 'images/doogh-persian-yogurt-drink-mint-glass-1.webp', is_available: true, is_featured: true, ingredients: ['ماست محلی', 'نعنا', 'گل‌محمدی'], allergens: ['milk'] },
+          { id: 14, name: 'چای زعفرانی قوری', description: 'چای سیاه ایرانی دم‌کشیده با زعفران و هل سبز', price: 75000, image: 'images/saffron-tea-persian-glass-cup-1.webp', is_available: true, is_featured: false, ingredients: ['چای لاهیجان', 'زعفران', 'هل'], allergens: [] },
+          { id: 15, name: 'شربت خنک فصل', description: 'ترکیب تازه میوه‌های فصل با یخ خردشده و نعنا', price: 125000, image: 'images/fresh-juice-smoothie-colorful-glass-phot-3.webp', is_available: true, is_featured: false, ingredients: ['میوه تازه فصل', 'عسل', 'نعنا'], allergens: [] }
+        ]
+      },
+      {
+        id: 'desserts',
+        name: 'دسر سنتی',
+        products: [
+          { id: 16, name: 'شله‌زرد زعفرانی مجلسی', description: 'تهیه‌شده با برنج ایرانی، زعفران اعلا، گلاب کاشان و خلال بادام', price: 115000, image: 'images/sholeh-zard-persian-saffron-rice-pudding-1.webp', is_available: true, is_featured: true, ingredients: ['برنج', 'زعفران', 'گلاب', 'خلال بادام'], allergens: ['nuts'] },
+          { id: 17, name: 'فرنی گرم دارچینی', description: 'شیر تازه، آرد برنج و گلاب با تزیین پسته و دارچین', price: 95000, image: 'images/ferni-persian-rice-pudding-milk-dessert--1.webp', is_available: true, is_featured: false, ingredients: ['شیر تازه', 'آرد برنج', 'گلاب', 'پسته'], allergens: ['milk', 'nuts'] },
+          { id: 18, name: 'باقلوای پسته قزوین', description: 'لایه ترد خمیر با مغز پسته سبز و شربت هل و گلاب', price: 165000, image: 'images/baklava-pistachio-layered-pastry-plate-1.webp', is_available: true, is_featured: true, ingredients: ['خمیر یوفکا', 'پسته', 'هل', 'گلاب'], allergens: ['gluten', 'nuts'] }
+        ]
+      }
+    ]
+  };
+
+  const live = window.__MENU_DATA__;
+  const src = (live && live.restaurant) ? live : DEFAULT_DATA;
+  const r = src.restaurant || DEFAULT_DATA.restaurant;
+  const currency = (src.settings && src.settings.currency) || 'تومان';
+  const categories = Array.isArray(src.categories) ? src.categories : [];
+
+  document.title = (r.name || 'منوی دیجیتال') + ' — منوی دیجیتال';
+  document.querySelector('.restaurant-name').textContent = r.name || 'منوی دیجیتال';
+  document.querySelector('.restaurant-tagline').textContent = r.description || '';
+  if (r.working_hours) document.getElementById('hoursChip').textContent = r.working_hours;
+  if (r.address) document.getElementById('footerAddress').textContent = r.address;
+  if (r.phone) document.getElementById('footerPhone').textContent = r.phone;
+
+  let activeCatId = categories.length ? String(categories[0].id) : '';
+  let activeFilter = 'all';
+
+  function renderNav() {
+    const nav = document.getElementById('catNav');
+    nav.innerHTML = categories.map((c, idx) => `
+      <button type="button" class="category-tab ${String(c.id) === activeCatId ? 'active' : ''}" role="tab" data-id="${esc(c.id)}">
+        ${ICONS[idx % ICONS.length]}
+        <span>${esc(c.name)}</span>
+      </button>
+    `).join('');
+    nav.querySelectorAll('.category-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCatId = btn.dataset.id;
+        renderNav();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid() {
+    const cat = categories.find(c => String(c.id) === activeCatId);
+    const grid = document.getElementById('menuGrid');
+    const title = document.getElementById('sectionTitle');
+    if (!cat) {
+      title.textContent = 'منو';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--text-muted)">در حال حاضر محصولی ثبت نشده است.</div>';
+      return;
+    }
+    title.textContent = cat.name;
+    let items = Array.isArray(cat.products) ? cat.products : [];
+    if (activeFilter === 'featured') items = items.filter(p => Boolean(p.is_featured));
+    if (activeFilter === 'available') items = items.filter(p => p.is_available !== false);
+
+    if (!items.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:42px 16px;color:var(--text-muted)">در این بخش موردی برای نمایش وجود ندارد.</div>';
+      return;
+    }
+
+    grid.innerHTML = items.map((p, idx) => {
+      const avail = p.is_available !== false && p.is_available !== 0;
+      const img = p.image || p.image_path || p.photo;
+      return `
+        <article class="dish-item" style="animation-delay:${Math.min(idx * 45, 280)}ms" data-pid="${esc(p.id)}">
+          <div class="dish-plate-card">
+            <div class="dish-top-meta">
+              <span class="avail-badge ${avail ? '' : 'off'}">${avail ? 'موجود' : 'ناموجود'}</span>
+              <span class="dish-price-tag">${faNum(p.price)} ${esc(currency)}</span>
             </div>
-            <span class="product-arrow">←</span>
-          </div>
-        </div>
-      </article>
-    `;
-  });
-  
-  html += '</div>';
-  
-  document.getElementById('menu-content').innerHTML = html;
-}
-
-// Show Product Detail
-function showProductDetail(productId) {
-  let product = null;
-  for (let category in menuData) {
-    product = menuData[category].products.find(p => p.id === productId);
-    if (product) break;
-  }
-  
-  if (product) {
-    alert(
-      `${product.name}\n\n` +
-      `${product.description}\n\n` +
-      `قیمت: ${product.price} ${product.currency}\n\n` +
-      `وضعیت: ${product.available ? 'موجود' : 'ناموجود'}`
-    );
-  }
-}
-
-// Category Tab Click Handlers
-document.querySelectorAll('.category-tab').forEach(tab => {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
-    this.classList.add('active');
-    renderMenu(this.dataset.category);
-  });
-});
-
-// Search Handler
-document.querySelector('.search-input').addEventListener('input', function(e) {
-  const query = e.target.value.trim().toLowerCase();
-  
-  if (!query) {
-    renderMenu(currentCategory);
-    return;
-  }
-  
-  let results = [];
-  for (let category in menuData) {
-    results = results.concat(
-      menuData[category].products.filter(p => 
-        p.name.toLowerCase().includes(query) || 
-        p.description.toLowerCase().includes(query)
-      )
-    );
-  }
-  
-  let html = `
-    <div class="section-header">
-      <h2 class="section-title">نتایج جستجو</h2>
-      <span class="section-count">${results.length} مورد</span>
-    </div>
-  `;
-  
-  if (results.length === 0) {
-    html += `
-      <div class="empty-state">
-        <div class="empty-state-icon">🔍</div>
-        <p class="empty-state-text">موردی با این عبارت یافت نشد.<br>لطفاً عبارت دیگری را امتحان کنید.</p>
-      </div>
-    `;
-  } else {
-    html += '<div class="product-grid">';
-    results.forEach((product, index) => {
-      html += `
-        <article class="product-card" onclick="showProductDetail(${product.id})" style="animation-delay: ${index * 50}ms">
-          <div class="product-image">
-            <img src="${product.image}" alt="${product.name}" loading="lazy">
-            <div class="product-overlay"></div>
-          </div>
-          <div class="product-info">
-            <h3 class="product-name">${product.name}</h3>
-            <p class="product-description">${product.description}</p>
-            <div class="product-footer">
-              <div class="product-price">
-                <span class="product-price-currency">${product.currency}</span>
-                ${product.price}
-              </div>
-              <span class="product-arrow">←</span>
+            <div class="dish-circle-wrap">
+              ${img
+                ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">`
+                : `<div class="no-img-placeholder"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>بدون تصویر</span></div>`
+              }
             </div>
+          </div>
+          <div class="dish-meta-below">
+            <div class="dish-title-row">
+              <h3 class="dish-name">${esc(p.name)}</h3>
+              <span class="dish-arrow" aria-hidden="true">←</span>
+            </div>
+            ${p.description ? `<p class="dish-desc">${esc(p.description)}</p>` : ''}
           </div>
         </article>
       `;
+    }).join('');
+
+    grid.querySelectorAll('.dish-item').forEach(el => {
+      el.addEventListener('click', () => openDetail(el.dataset.pid));
     });
-    html += '</div>';
   }
-  
-  document.getElementById('menu-content').innerHTML = html;
-});
 
-// Initial Render
-renderMenu('appetizers');
+  function openDetail(pid) {
+    let found = null;
+    for (const c of categories) {
+      found = (c.products || []).find(p => String(p.id) === String(pid));
+      if (found) break;
+    }
+    if (!found) return;
+    const img = found.image || found.image_path || found.photo;
+    const avail = found.is_available !== false && found.is_available !== 0;
+    const ing = Array.isArray(found.ingredients) ? found.ingredients : [];
+    const alg = Array.isArray(found.allergens) ? found.allergens : [];
+
+    document.getElementById('detailCard').innerHTML = `
+      <div class="detail-top">
+        <button type="button" class="detail-close" id="closeDetailBtn" aria-label="بستن">×</button>
+        <div class="detail-photo">
+          ${img ? `<img src="${esc(img)}" alt="${esc(found.name)}">` : `<div class="no-img-placeholder">بدون تصویر</div>`}
+        </div>
+        <h2 class="detail-title">${esc(found.name)}</h2>
+      </div>
+      <div class="detail-navy-panel">
+        <div class="detail-price-row">
+          <span class="avail-badge ${avail ? '' : 'off'}">${avail ? 'موجود در منو' : 'موقتاً ناموجود'}</span>
+          <span class="detail-price">${faNum(found.price)} ${esc(currency)}</span>
+        </div>
+        ${found.description ? `<p class="detail-desc">${esc(found.description)}</p>` : ''}
+        ${ing.length ? `<div><strong style="font-size:.82rem;color:var(--gold)">ترکیبات:</strong><div class="chip-group">${ing.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div></div>` : ''}
+        ${alg.length ? `<div style="margin-top:12px"><strong style="font-size:.82rem;color:var(--gold)">حساسیت‌زاها:</strong><div class="chip-group">${alg.map(a => `<span class="chip warn">${esc(ALLERGENS[a] || a)}</span>`).join('')}</div></div>` : ''}
+      </div>
+    `;
+    document.getElementById('detailModal').classList.add('open');
+    document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+  }
+
+  function closeDetail() {
+    document.getElementById('detailModal').classList.remove('open');
+  }
+
+  document.getElementById('subTabs').querySelectorAll('.sub-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('subTabs').querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderGrid();
+    });
+  });
+
+  document.getElementById('detailModal').addEventListener('click', (e) => {
+    if (e.target.id === 'detailModal') closeDetail();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+
+  renderNav();
+  renderGrid();
+})();
 </script>
-
 </body>
 </html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رستوران ادیتوریال ونیز — منوی دیجیتال</title>
+  <link rel="preload" href="/themes-assets/fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/themes-assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/themes-assets/styles/menu-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font-main: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+      --navy: #232730;
+      --navy-deep: #1B1E26;
+      --panel: rgba(255, 255, 255, 0.04);
+      --gold: #DFB973;
+      --gold-line: rgba(223, 185, 115, 0.55);
+      --ring: rgba(255, 255, 255, 0.09);
+      --text: #F7F5F0;
+      --muted: #A4A9B4;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: var(--font-main);
+      font-synthesis: none;
+      background: var(--navy-deep);
+      color: var(--text);
+      direction: rtl;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    .editorial-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--navy);
+      padding: 28px 22px 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      overflow-x: hidden;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(223, 185, 115, 0.2);
+      margin-bottom: 22px;
+    }
+    .brand-name { font-size: clamp(1.35rem, 3.2vw, 1.9rem); color: var(--gold); }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .cats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .cat-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 185, 115, 0.3);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .cat-btn.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-color: var(--gold);
+    }
+
+    /* REF-09 Signature: Alternating Circular Plates with Concentric Hairlines + Gold Curved Connector */
+    .timeline-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 40px;
+    }
+
+    .ed-block {
+      position: relative;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: center;
+      gap: 24px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: edReveal 0.5s var(--ease) forwards;
+    }
+    @keyframes edReveal { to { opacity: 1; transform: translateY(0); } }
+    .ed-block.flip {
+      grid-template-columns: 1fr 200px;
+    }
+    .ed-block.flip .plate-orbit { order: 2; }
+    .ed-block.flip .ed-copy { order: 1; text-align: left; }
+
+    .plate-orbit {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 1px solid var(--ring);
+      display: grid;
+      place-items: center;
+      margin: 0 auto;
+    }
+    .plate-circle {
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--navy-deep);
+      border: 3px solid #151820;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: grid;
+      place-items: center;
+      transition: transform 0.4s var(--ease);
+    }
+    .ed-block:hover .plate-circle { transform: scale(1.05); }
+    .plate-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .ed-empty { font-size: 0.72rem; color: var(--gold); text-align: center; padding: 10px; }
+
+    /* Signature Gold Rectangular Badge on Plate Rim */
+    .gold-rim-badge {
+      position: absolute;
+      bottom: 14px;
+      right: -8px;
+      background: var(--gold);
+      color: var(--navy-deep);
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+    }
+    .ed-block.flip .gold-rim-badge { right: auto; left: -8px; }
+
+    .ed-copy {
+      background: var(--panel);
+      border-right: 2px solid var(--gold-line);
+      padding: 18px 22px;
+      border-radius: 14px;
+      transition: background 0.25s var(--ease);
+    }
+    .ed-block.flip .ed-copy {
+      border-right: none;
+      border-left: 2px solid var(--gold-line);
+    }
+    .ed-block:hover .ed-copy { background: rgba(255, 255, 255, 0.07); }
+    .ed-title { font-size: 1.25rem; color: var(--text); margin-bottom: 4px; }
+    .ed-price { font-size: 0.96rem; color: var(--gold); margin-bottom: 8px; }
+    .ed-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.75; }
+    .ed-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--gold);
+    }
+    .sold-tag {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.25);
+      color: #FCA5A5;
+      font-size: 0.7rem;
+    }
+
+    /* Connecting SVG Curved Path Between Alternating Plates */
+    .connector-svg {
+      width: 100%;
+      height: 46px;
+      display: block;
+      overflow: visible;
+    }
+
+    .footer {
+      margin: auto -22px 0;
+      padding: 16px 24px;
+      background: var(--navy-deep);
+      border-top: 1px solid rgba(223, 185, 115, 0.2);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 18, 24, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--navy);
+      border: 1.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+    }
+    .modal-plate {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      border: 3px solid var(--gold);
+      background: var(--navy-deep);
+      display: grid;
+      place-items: center;
+    }
+    .modal-plate img { width: 100%; height: 100%; object-fit: cover; }
+    .chip { display: inline-block; margin: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(223, 185, 115, 0.14); color: var(--gold); font-size: 0.75rem; }
+
+    @media (max-width: 600px) {
+      .editorial-shell { padding: 20px 14px 0; }
+      .ed-block, .ed-block.flip {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .ed-block.flip .plate-orbit { order: 1; }
+      .ed-block.flip .ed-copy { order: 2; text-align: right; border-left: none; border-right: 2px solid var(--gold-line); }
+      .plate-orbit { width: 156px; height: 156px; }
+      .plate-circle { width: 132px; height: 132px; }
+      .connector-svg { height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="editorial-shell">
+  <header class="header">
+    <h1 class="brand-name" id="brandName">رستوران ادیتوریال ونیز</h1>
+    <p class="brand-sub" id="brandSub">پاستاهای دست‌ساز ایتالیایی، استیک و پیش‌غذاهای ویژه</p>
+  </header>
+
+  <nav class="cats" id="catNav"></nav>
+  <main class="timeline-stage" id="timelineStage"></main>
+
+  <footer class="footer">
+    <span id="addrText">تهران، سعادت‌آباد، بلوار دریا</span>
+    <span id="phoneText" dir="ltr">۰۲۱-۸۸۶۹۳۳۱۲</span>
+  </footer>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal-card" id="modalCard"></div></div>
+
+<script src="/themes-assets/data/products.js"></script>
+<script>
+(function () {
+  const esc = window.__THEME_ESC__ || (v => String(v || ''));
+  const faNum = n => { const v = Number(n); return isNaN(v) ? '—' : v.toLocaleString('fa-IR').replace(/,/g, '٬'); };
+  const live = window.__MENU_DATA__;
+  const useLive = Boolean(live && live.restaurant);
+  const currency = (typeof RESTAURANT !== 'undefined' && RESTAURANT.currency) ? RESTAURANT.currency : 'تومان';
+
+  const edPlaceholder = `<div class="ed-empty"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M9 12h6"/></svg><div>بدون تصویر</div></div>`;
+
+  const DEFAULT_CATS = [
+    { id: 'pasta', name: 'پاستا و ریستو' },
+    { id: 'grill', name: 'استیک و گریل' },
+    { id: 'starters', name: 'پیش‌غذا و نوشیدنی' }
+  ];
+  const DEFAULT_PRODS = [
+    { id: 'e1', category_id: 'pasta', name: 'اسپاگتی بولونیز دست‌ساز', description: 'پاستای تازه همراه با سس گوشت آرام‌پز، گوجه‌فرنگی و پنیر پارمزان', price: 310000, badge: '۴۸۰ گرم', photo: '/themes-assets/images/spaghetti-bolognese-meat-sauce-overhead--1.webp', available: true, ingredients: ['پاستای تازه', 'گوشت گوساله', 'پارمزان'] },
+    { id: 'e2', category_id: 'grill', name: 'استیک فیله با کره سبزیجات', description: 'راسته گوساله گریل‌شده با رزماری، سیر برشته و سبزیجات فصل', price: 585000, badge: '۳۵۰ گرم', photo: '/themes-assets/images/grilled-steak-fine-dining-dark-moody-foo-2.webp', available: true, ingredients: ['راسته گوساله', 'رزماری', 'کره سیر'] },
+    { id: 'e3', category_id: 'grill', name: 'سینه مرغ گریل و سبزیجات', description: 'مرغ مرینیت‌شده با روغن زیتون و لیموی تازه کنار سبزیجات تنوری', price: 345000, badge: '۳۷۰ گرم', photo: '/themes-assets/images/chicken-steak-grilled-plate-vegetables-1.webp', available: true, ingredients: ['فیله مرغ', 'روغن زیتون', 'سبزیجات'] },
+    { id: 'e4', category_id: 'starters', name: 'بروسکتای گوجه‌گیلاسی و ریحان', description: 'نان برشته سوردو با گوجه مزه دارشده و ریحان تازه', price: 165000, badge: '۲۲۰ گرم', photo: '/themes-assets/images/bruschetta-tomato-basil-olive-oil-crosti-1.webp', available: true, ingredients: ['نان سوردو', 'گوجه گیلاسی', 'ریحان'] },
+    { id: 'e5', category_id: 'starters', name: 'تارْت شکلات تلخ بلژیکی', description: 'کیک لایه‌ای کاکائو با سس شکلات گرم و توت تازه', price: 195000, badge: '۱۸۰ گرم', photo: '/themes-assets/images/chocolate-dessert-cake-fine-dining-plate-1.webp', available: true, ingredients: ['شکلات ۷۰٪', 'خامه تازه'] }
+  ];
+
+  const cats = useLive ? CATEGORIES : DEFAULT_CATS;
+  const prods = useLive ? PRODUCTS : DEFAULT_PRODS;
+
+  if (useLive && typeof RESTAURANT !== 'undefined') {
+    document.title = (RESTAURANT.name || 'منو') + ' — منوی دیجیتال';
+    document.getElementById('brandName').textContent = RESTAURANT.name || 'رستوران ادیتوریال ونیز';
+    if (RESTAURANT.tagline) document.getElementById('brandSub').textContent = RESTAURANT.tagline;
+    if (RESTAURANT.address) document.getElementById('addrText').textContent = RESTAURANT.address;
+    if (RESTAURANT.phone) document.getElementById('phoneText').textContent = RESTAURANT.phone;
+  }
+
+  let activeCat = 'all';
+  function renderCats() {
+    const list = [{ id: 'all', name: 'منوی کامل' }, ...cats];
+    const nav = document.getElementById('catNav');
+    nav.innerHTML = list.map(c => `<button type="button" class="cat-btn ${activeCat === String(c.id) ? 'active' : ''}" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('');
+    nav.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.id; renderCats(); renderStage(); }));
+  }
+
+  function renderStage() {
+    const items = activeCat === 'all' ? prods : prods.filter(p => String(p.category_id) === activeCat);
+    const stage = document.getElementById('timelineStage');
+    if (!items.length) {
+      stage.innerHTML = '<div style="text-align:center;padding:48px 16px;color:var(--muted)">موردی در این بخش ثبت نشده است.</div>';
+      return;
+    }
+
+    stage.innerHTML = items.map((p, idx) => {
+      const avail = p.available !== false && p.is_available !== false && p.is_available !== 0;
+      const flip = idx % 2 === 1;
+      const rimLabel = p.badge ? p.badge : (p.featured ? 'ویژه سرآشپز' : (faNum(p.price) + ' ' + currency));
+      const connector = idx < items.length - 1
+        ? `<svg class="connector-svg" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true">
+             <path d="${flip ? 'M140,4 C250,42 350,4 460,42' : 'M460,4 C350,42 250,4 140,42'}" fill="none" stroke="rgba(223,185,115,0.5)" stroke-width="1.4"/>
+             <circle cx="${flip ? 140 : 460}" cy="4" r="4" fill="#DFB973"/>
+             <circle cx="${flip ? 460 : 140}" cy="42" r="4" fill="#DFB973"/>
+           </svg>`
+        : '';
+
+      return `
+        <article class="ed-block ${flip ? 'flip' : ''}" style="animation-delay:${Math.min(idx * 65, 320)}ms" data-pid="${esc(p.id)}">
+          <div class="plate-orbit">
+            <div class="plate-circle">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : edPlaceholder}</div>
+            <span class="gold-rim-badge">${esc(rimLabel)}</span>
+          </div>
+          <div class="ed-copy">
+            <h2 class="ed-title">${esc(p.name)} ${!avail ? '<span class="sold-tag">ناموجود</span>' : ''}</h2>
+            <div class="ed-price">${faNum(p.price)} ${esc(currency)}</div>
+            ${p.description ? `<p class="ed-desc">${esc(p.description)}</p>` : ''}
+            <span class="ed-link">مشاهده ترکیبات و جزئیات ←</span>
+          </div>
+        </article>
+        ${connector}
+      `;
+    }).join('');
+
+    stage.querySelectorAll('.ed-block').forEach(el => el.addEventListener('click', () => {
+      const p = items.find(x => String(x.id) === el.dataset.pid);
+      if (!p) return;
+      const ing = Array.isArray(p.ingredients) ? p.ingredients : [];
+      const avail = p.available !== false && p.is_available !== false && p.is_available !== 0;
+      document.getElementById('modalCard').innerHTML = `
+        <div style="text-align:left"><button type="button" id="closeModalBtn" style="background:none;border:none;color:var(--gold);font-size:1.4rem;cursor:pointer">×</button></div>
+        <div class="modal-plate">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : edPlaceholder}</div>
+        <h2 style="font-size:1.25rem;color:var(--text);margin-bottom:6px">${esc(p.name)}</h2>
+        <div style="color:var(--gold);font-weight:700;margin-bottom:10px">${faNum(p.price)} ${esc(currency)} ${!avail ? '· <span style="color:#FCA5A5;font-size:.82rem">ناموجود</span>' : ''}</div>
+        ${p.description ? `<p style="font-size:.88rem;color:var(--muted);margin-bottom:12px">${esc(p.description)}</p>` : ''}
+        ${ing.length ? `<div>${ing.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>` : ''}
+      `;
+      document.getElementById('modalBg').classList.add('open');
+      document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('modalBg').classList.remove('open'));
+    }));
+  }
+
+  document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') document.getElementById('modalBg').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modalBg').classList.remove('open'); });
+
+  renderCats();
+  renderStage();
+})();
+</script>
+</body>
+</html>

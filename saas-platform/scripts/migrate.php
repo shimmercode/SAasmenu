@@ -1,43 +1,51 @@
 #!/usr/bin/env php
 <?php
 /**
- * Database Migration Script
- * Run: php scripts/migrate.php
+ * Database Migration CLI Tool
+ * Usage:
+ *   php scripts/migrate.php             Run pending migrations
+ *   php scripts/migrate.php --status    Inspect ledger status
+ *   php scripts/migrate.php --inspect   Inspect failed/running migrations in detail
+ *   php scripts/migrate.php --dry-run   Validate files and ledger without executing
+ *   php scripts/migrate.php --baseline  Validate and record pre-existing DB baseline
  */
 
 require __DIR__ . '/../bootstrap/app.php';
 
-echo "╔══════════════════════════════════════════╗\n";
-echo "║  Database Migration Tool                 ║\n";
-echo "╚══════════════════════════════════════════╝\n\n";
+use App\Services\Migration\MigrationRunner;
+
+$args = array_slice($argv ?? [], 1);
+$options = [
+    'status' => in_array('--status', $args, true),
+    'inspect' => in_array('--inspect', $args, true),
+    'baseline' => in_array('--baseline', $args, true),
+    'dry_run' => in_array('--dry-run', $args, true),
+];
+
+echo "=== Digital Menu SaaS — Safe Migration Runner ===\n";
 
 $config = require CONFIG_PATH . '/app.php';
-$db = new \App\Core\Database($config['database']);
+$dbConfig = $config['database'] ?? [];
 
-$migrationsDir = BASE_PATH . '/database/migrations';
-$files = glob($migrationsDir . '/*.sql');
-sort($files);
+try {
+    $db = new \App\Core\Database($dbConfig);
+    $runner = new MigrationRunner($db->getConnection(), BASE_PATH . '/database/migrations', $dbConfig);
+    $outcome = $runner->run($options);
 
-echo "Found " . count($files) . " migration files\n\n";
-
-foreach ($files as $file) {
-    $filename = basename($file);
-    echo "Running: {$filename}... ";
-    
-    try {
-        $sql = file_get_contents($file);
-        $statements = array_filter(array_map('trim', explode(';', $sql)));
-        
-        foreach ($statements as $statement) {
-            if (!empty($statement)) {
-                $db->query($statement);
-            }
-        }
-        
-        echo "✓ Done\n";
-    } catch (\Exception $e) {
-        echo "✗ Error: " . $e->getMessage() . "\n";
+    foreach ($outcome['results'] as $row) {
+        printf(" - %-42s [%-17s] %s\n", $row['migration'], strtoupper($row['status']), $row['detail']);
     }
-}
 
-echo "\n✓ All migrations completed!\n";
+    echo "\n" . $outcome['message'] . "\n";
+    exit($outcome['exit_code']);
+} catch (\Throwable $e) {
+    $msg = $e->getMessage();
+    foreach (['password', 'username', 'host'] as $k) {
+        $val = (string)($dbConfig[$k] ?? '');
+        if ($val !== '' && strlen($val) > 2) {
+            $msg = str_replace($val, '[REDACTED]', $msg);
+        }
+    }
+    fwrite(STDERR, "Migration runner fatal error: {$msg}\n");
+    exit(1);
+}

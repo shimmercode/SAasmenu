@@ -47,6 +47,12 @@ abstract class Model {
         return $data;
     }
     
+    public static function hydrate(array $row): self {
+        $instance = new static();
+        $instance->attributes = $row;
+        return $instance;
+    }
+
     public static function find(int $id): ?self {
         $instance = new static();
         $sql = "SELECT * FROM {$instance->table} WHERE {$instance->primaryKey} = :id LIMIT 1";
@@ -54,10 +60,10 @@ abstract class Model {
         
         if (!$result) return null;
         
-        return new static((array) $result);
+        return static::hydrate((array) $result);
     }
     
-    public static function where(string $column, $operator, $value = null): self {
+    public static function where(string $column, $operator, $value = null): array {
         $instance = new static();
         if ($value === null) {
             $value = $operator;
@@ -68,7 +74,7 @@ abstract class Model {
         $results = static::db()->fetchAll($sql, ['value' => $value]);
         
         return array_map(function($row) {
-            return new static((array) $row);
+            return static::hydrate((array) $row);
         }, $results);
     }
     
@@ -78,7 +84,7 @@ abstract class Model {
         $results = static::db()->fetchAll($sql);
         
         return array_map(function($row) {
-            return new static((array) $row);
+            return static::hydrate((array) $row);
         }, $results);
     }
     
@@ -86,10 +92,10 @@ abstract class Model {
         if (isset($this->attributes[$this->primaryKey])) {
             return $this->update();
         }
-        return $this->create();
+        return $this->insertRecord();
     }
     
-    private function create(): bool {
+    private function insertRecord(): bool {
         $this->attributes['created_at'] = date('Y-m-d H:i:s');
         $this->attributes['updated_at'] = date('Y-m-d H:i:s');
         

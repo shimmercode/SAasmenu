@@ -1,780 +1,431 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تراتسی — شیرینی‌سرای دست‌ساز</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شیرینی‌سرای نبات — منوی دیجیتال</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font-main: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+      --cream: #F4ECE0;
+      --cream-card: #FAF4EB;
+      --brown: #432E21;
+      --brown-deep: #2C1D14;
+      --brown-soft: #755C4C;
+      --border: #CBBBA7;
+      --gold: #C28945;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-:root {
-  --font-display: 'Parastoo', Georgia, serif;
-  --font-body: 'Vazirmatn', system-ui, sans-serif;
-  
-  --color-cream: #FDF8F0;
-  --color-cream-dark: #F5EFE6;
-  --color-brown: #2C1810;
-  --color-brown-light: #4A3025;
-  --color-gold: #D4A574;
-  --color-gold-dark: #B8956A;
-  --color-white: #FFFFFF;
-  --color-text: #2C1810;
-  --color-text-muted: #8B7355;
-  --color-border: #E8DFD0;
-  --color-danger: #EF4444;
-  
-  --shadow-sm: 0 1px 3px rgba(44,24,16,0.06);
-  --shadow-md: 0 4px 12px rgba(44,24,16,0.08);
-  --shadow-lg: 0 8px 24px rgba(44,24,16,0.12);
-  --shadow-xl: 0 16px 40px rgba(44,24,16,0.15);
-  
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
-  --radius-xl: 2rem;
-  
-  --transition-fast: 150ms ease;
-  --transition-base: 300ms ease;
-  --transition-slow: 500ms ease;
-}
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-main);
+      font-synthesis: none;
+      background: #EAE0D2;
+      color: var(--brown-deep);
+      direction: rtl;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
 
-html { scroll-behavior: smooth; }
+    .poster {
+      max-width: 760px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--cream);
+      background-image: radial-gradient(circle at 20% 15%, rgba(255,255,255,0.45) 0%, transparent 55%),
+                        radial-gradient(circle at 80% 75%, rgba(194,137,69,0.06) 0%, transparent 50%);
+      padding: 28px 18px 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(44, 29, 20, 0.14);
+    }
 
-body {
-  font-family: var(--font-body);
-  background: linear-gradient(180deg, #E8E0D4 0%, #D5D0C8 100%);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 2rem 1rem;
-  direction: rtl;
-  -webkit-font-smoothing: antialiased;
-}
+    /* Top Brand Crest & Tall Display Title (Reference Signature) */
+    .poster-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .crest-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border: 1.5px solid var(--brown);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--brown);
+      background: rgba(255, 255, 255, 0.55);
+      margin-bottom: 12px;
+    }
+    .crest-badge svg { width: 18px; height: 18px; }
+    .poster-title {
+      font-size: clamp(2.6rem, 8vw, 4.1rem);
+      line-height: 1.05;
+      color: var(--brown-deep);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .poster-sub {
+      font-size: 0.9rem;
+      color: var(--brown-soft);
+      margin-top: 8px;
+    }
 
-/* POSTER CONTAINER */
-.poster {
-  max-width: 720px;
-  width: 100%;
-  background: var(--color-cream);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255,255,255,0.5);
-  position: relative;
-}
+    /* Category Pills */
+    .cat-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .cat-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--brown);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .cat-pill:hover { border-color: var(--brown); }
+    .cat-pill.active {
+      background: var(--brown);
+      border-color: var(--brown);
+      color: #fff;
+    }
 
-/* HEADER */
-.poster-header {
-  text-align: center;
-  padding: 3rem 2rem 2rem;
-  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-dark) 100%);
-  position: relative;
-  overflow: hidden;
-}
+    /* Alternating Horizontal Poster Cards (Reference Signature) */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-bottom: 36px;
+    }
 
-.poster-header::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200%;
-  height: 100%;
-  background: radial-gradient(ellipse at center, rgba(212,165,116,0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
+    .bakery-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px 18px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s, opacity 0.45s var(--ease);
+    }
+    .bakery-row.in { opacity: 1; transform: translateY(0); }
+    .bakery-row:hover {
+      border-color: var(--brown);
+      box-shadow: 0 14px 32px rgba(67, 46, 33, 0.12);
+      transform: translateY(-3px);
+    }
+    .bakery-row.flip { flex-direction: row-reverse; }
 
-.poster-logo {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 1rem;
-  background: var(--color-gold);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  box-shadow: var(--shadow-lg), 0 0 0 4px var(--color-cream), 0 0 0 6px var(--color-gold);
-  position: relative;
-  z-index: 1;
-}
+    .bakery-photo {
+      width: 132px;
+      height: 132px;
+      flex: 0 0 132px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #EADFD0;
+      box-shadow: 0 12px 24px rgba(44, 29, 20, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+    }
+    .bakery-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease);
+    }
+    .bakery-row:hover .bakery-photo img { transform: scale(1.06); }
 
-.poster-logo-icon {
-  font-size: 2.5rem;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-}
+    .bakery-info { flex: 1; min-width: 0; }
+    .bakery-name {
+      font-size: 1.15rem;
+      color: var(--brown-deep);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bakery-price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .bakery-price {
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: var(--brown);
+      font-weight: 700;
+    }
+    .bakery-currency { font-size: 0.78rem; color: var(--brown-soft); }
+    .bakery-desc {
+      font-size: 0.84rem;
+      color: var(--brown-soft);
+      line-height: 1.65;
+    }
+    .sold-out {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.1);
+      color: #991B1B;
+    }
 
-.poster-title {
-  font-size: clamp(3rem, 10vw, 5rem);
-  font-weight: 400;
-  color: var(--color-brown);
-  font-family: var(--font-display);
-  letter-spacing: 0.15em;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-  position: relative;
-  z-index: 1;
-}
+    /* Signature Espresso Footer Bar */
+    .poster-footer {
+      margin: auto -18px 0;
+      background: var(--brown);
+      color: #FAF4EB;
+      border-radius: 26px 26px 0 0;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+    .footer-item { display: flex; align-items: center; gap: 8px; }
 
-.poster-subtitle {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  letter-spacing: 0.1em;
-  font-family: var(--font-body);
-  position: relative;
-  z-index: 1;
-}
+    /* Modal Detail */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 29, 20, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.3s var(--ease);
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .modal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #EADFD0; }
+    .modal-body { padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .modal-close {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--brown-deep);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip { background: var(--cream); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; color: var(--brown); }
 
-.poster-divider {
-  width: 60px;
-  height: 2px;
-  background: var(--color-gold);
-  margin: 1.5rem auto 0;
-  position: relative;
-  z-index: 1;
-}
-
-/* CATEGORY NAVIGATION */
-.category-nav {
-  display: flex;
-  justify-content: center;
-  gap: 0.625rem;
-  padding: 1.5rem 2rem;
-  background: var(--color-cream);
-  border-bottom: 2px solid var(--color-border);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.category-nav::-webkit-scrollbar { display: none; }
-
-.category-tab {
-  flex-shrink: 0;
-  padding: 0.625rem 1.5rem;
-  border-radius: var(--radius-xl);
-  background: var(--color-cream-dark);
-  border: 2px solid var(--color-border);
-  color: var(--color-text-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  white-space: nowrap;
-  font-family: var(--font-body);
-}
-
-.category-tab:hover {
-  border-color: var(--color-gold);
-  color: var(--color-brown);
-  transform: translateY(-2px);
-}
-
-.category-tab.active {
-  background: var(--color-brown);
-  color: var(--color-cream);
-  border-color: var(--color-brown);
-  box-shadow: var(--shadow-md);
-}
-
-/* SECTION */
-.section-header {
-  padding: 2rem 2.5rem 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.section-title {
-  font-size: 2rem;
-  font-weight: 400;
-  color: var(--color-text);
-  font-family: var(--font-display);
-  border-bottom: 2px solid var(--color-border);
-  padding-bottom: 0.5rem;
-  flex: 1;
-}
-
-.section-count {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  margin-right: 1.5rem;
-  background: var(--color-cream-dark);
-  padding: 0.375rem 1rem;
-  border-radius: var(--radius-xl);
-}
-
-/* PRODUCT LIST */
-.product-list {
-  padding: 1rem 2.5rem 2rem;
-}
-
-.product-card {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: 1.5rem;
-  background: var(--color-cream-dark);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  margin-bottom: 1.25rem;
-  cursor: pointer;
-  transition: all var(--transition-base);
-  position: relative;
-  overflow: hidden;
-}
-
-.product-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--color-gold);
-  transform: scaleY(0);
-  transition: transform var(--transition-base);
-}
-
-.product-card:hover::before {
-  transform: scaleY(1);
-}
-
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--color-gold);
-}
-
-.product-card:active {
-  transform: translateY(-2px);
-}
-
-.product-card.reverse {
-  flex-direction: row-reverse;
-}
-
-.product-card.reverse::before {
-  right: auto;
-  left: 0;
-}
-
-.product-card.unavailable {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.product-image {
-  flex-shrink: 0;
-  width: 160px;
-  height: 160px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--color-white);
-  box-shadow: var(--shadow-sm);
-  position: relative;
-}
-
-.product-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-slow);
-}
-
-.product-card:hover .product-image img {
-  transform: scale(1.05);
-}
-
-.product-info {
-  flex: 1;
-}
-
-.product-name {
-  font-size: 1.5rem;
-  font-weight: 400;
-  color: var(--color-text);
-  margin-bottom: 0.5rem;
-  font-family: var(--font-display);
-  line-height: 1.3;
-}
-
-.product-badge {
-  display: inline-block;
-  background: var(--color-gold);
-  color: var(--color-white);
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-xl);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.product-badge.featured {
-  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%);
-}
-
-.product-badge.unavailable {
-  background: var(--color-danger);
-}
-
-.product-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.product-currency {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  font-weight: 600;
-}
-
-.product-price {
-  font-size: 2.5rem;
-  font-weight: 300;
-  color: var(--color-text);
-  line-height: 1;
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.product-unit {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-  font-style: italic;
-}
-
-.product-description {
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-  line-height: 1.7;
-}
-
-/* FOOTER */
-.poster-footer {
-  background: var(--color-brown);
-  color: var(--color-cream);
-  display: flex;
-  justify-content: center;
-  gap: 3rem;
-  padding: 1.5rem 2rem;
-  font-size: 1rem;
-}
-
-.footer-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.footer-icon {
-  font-size: 1.125rem;
-}
-
-/* BACK LINK */
-.back-link {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(10px);
-  color: var(--color-white);
-  padding: 0.625rem 1.25rem;
-  border-radius: var(--radius-xl);
-  text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  z-index: 200;
-  transition: all var(--transition-fast);
-  box-shadow: var(--shadow-lg);
-}
-
-.back-link:hover {
-  background: rgba(0,0,0,0.95);
-  transform: translateY(-2px);
-}
-
-/* ANIMATIONS */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.product-card {
-  animation: fadeInUp var(--transition-slow) ease-out;
-  animation-fill-mode: both;
-}
-
-.product-card:nth-child(1) { animation-delay: 100ms; }
-.product-card:nth-child(2) { animation-delay: 200ms; }
-.product-card:nth-child(3) { animation-delay: 300ms; }
-.product-card:nth-child(4) { animation-delay: 400ms; }
-.product-card:nth-child(5) { animation-delay: 500ms; }
-
-/* REDUCED MOTION */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* RESPONSIVE */
-@media (max-width: 640px) {
-  body { padding: 1rem 0.5rem; }
-  .poster-header { padding: 2rem 1.5rem 1.5rem; }
-  .poster-title { font-size: 2.5rem; }
-  .category-nav { padding: 1rem 1rem; gap: 0.5rem; }
-  .category-tab { padding: 0.5rem 1rem; font-size: 0.8125rem; }
-  .section-header { padding: 1.5rem 1.5rem 0.75rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-  .section-title { font-size: 1.5rem; border-bottom: none; padding-bottom: 0; }
-  .product-list { padding: 0.75rem 1.5rem 1.5rem; }
-  .product-card, .product-card.reverse {
-    flex-direction: column;
-    text-align: center;
-    gap: 1.25rem;
-    padding: 1.25rem;
-  }
-  .product-card::before, .product-card.reverse::before {
-    width: 100%;
-    height: 4px;
-    top: 0;
-    right: 0;
-    left: 0;
-    transform: scaleX(0);
-  }
-  .product-card:hover::before {
-    transform: scaleX(1);
-  }
-  .product-image { width: 140px; height: 140px; }
-  .product-name { font-size: 1.25rem; }
-  .product-price { font-size: 2rem; }
-  .product-price-row { justify-content: center; }
-  .poster-footer { flex-direction: column; align-items: center; gap: 1rem; padding: 1.25rem; }
-}
-</style>
+    @media (max-width: 480px) {
+      .bakery-row { padding: 12px; gap: 12px; border-radius: 20px; }
+      .bakery-photo { width: 104px; height: 104px; flex: 0 0 104px; border-radius: 16px; }
+      .bakery-price { font-size: 1.3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
-
-<a href="index.html" class="back-link">← بازگشت به گالری</a>
-
 <div class="poster">
-  <!-- Header -->
   <header class="poster-header">
-    <div class="poster-logo">
-      <span class="poster-logo-icon">🥐</span>
+    <div class="crest-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0-6 6c0 4 6 11 6 11s6-7 6-11a6 6 0 0 0-6-6Z"/><circle cx="12" cy="9" r="2"/></svg>
+      <span class="restaurant-name">شیرینی‌سرای نبات</span>
     </div>
     <h1 class="poster-title">منو</h1>
-    <p class="poster-subtitle">شیرینی‌سرای تراتسی · از ۱۳۹۹</p>
-    <div class="poster-divider"></div>
+    <p class="poster-sub restaurant-tagline">کیک، کوکی و شیرینی‌های تازه و دست‌ساز روزانه</p>
   </header>
 
-  <!-- Category Navigation -->
-  <nav class="category-nav" role="tablist">
-    <button class="category-tab active" role="tab" data-category="pastry">شیرینی‌جات</button>
-    <button class="category-tab" role="tab" data-category="cake">کیک و دسر</button>
-    <button class="category-tab" role="tab" data-category="cookie">کوکی</button>
-    <button class="category-tab" role="tab" data-category="drink">نوشیدنی گرم</button>
-  </nav>
+  <div class="cat-pills" id="catPills"></div>
+  <main class="cards-stack" id="menuContent"></main>
 
-  <!-- Menu Content -->
-  <main id="menu-content"></main>
-
-  <!-- Footer -->
   <footer class="poster-footer">
     <div class="footer-item">
-      <span class="footer-icon">📱</span>
-      <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      <span id="phoneText" dir="ltr">۰۲۱-۸۸۷۷۴۴۵۵</span>
     </div>
     <div class="footer-item">
-      <span class="footer-icon">📸</span>
-      <span>@treatsy_ir</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      <span id="igText" dir="ltr">@nabat_pastry</span>
     </div>
   </footer>
 </div>
 
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
 <script>
-// Demo Data — تراتسی شیرینی‌سرا
-const menuData = {
-  pastry: {
-    title: 'شیرینی‌جات',
-    products: [
-      {
-        id: 1,
-        name: 'براونی شکلاتی',
-        description: 'براونی شکلاتی فاجی با طعم شکلات خالص و بافتی نرم که در دهان آب می‌شود. تهیه شده با شکلات بلژیکی ۷۰٪',
-        price: '۲۲٬۰۰۰',
-        unit: 'جعبه ۴ تایی',
-        image: 'images/chocolate-brownie-fudgy-stack-plate-over-1.jpg',
-        available: true,
-        featured: true,
-        reverse: false
-      },
-      {
-        id: 2,
-        name: 'کوکی شکلاتی',
-        description: 'کوکی شکلاتی جویدنی با عطر کره قهوه‌ای گرم و طعم غنی شکلات. تازه از فر بیرون آمده',
-        price: '۱۲٬۰۰۰',
-        unit: 'یک عدد',
-        image: 'images/chocolate-chip-cookies-stack-warm-baked-2.jpg',
-        available: true,
-        featured: false,
-        reverse: true
-      },
-      {
-        id: 3,
-        name: 'پاف توت‌فرنگی',
-        description: 'پف پاستری ترد با کاستارد پنیر و توت‌فرنگی تازه. ترکیبی از تردی و نرمی',
-        price: '۱۲٬۰۰۰',
-        unit: 'یک عدد',
-        image: 'images/pancake-stack-syrup-butter-breakfast-pla-2.jpg',
-        available: true,
-        featured: false,
-        reverse: false
-      },
-      {
-        id: 4,
-        name: 'تارت پنیری',
-        description: 'تارت پنیری نرم و خامه‌ای در ۴ طعم: اصلی، شکلاتی، لوتوس و بلوبری',
-        price: '۲۶٬۰۰۰',
-        unit: 'جعبه ۴ تایی',
-        image: 'images/artisan-croissant-bakery-warm-rustic-foo-1.jpg',
-        available: true,
-        featured: false,
-        reverse: true
-      },
-      {
-        id: 5,
-        name: 'کروسان شکلاتی',
-        description: 'کروسان تازه با مغز شکلات بلژیکی. لایه‌لایه و کره‌ای',
-        price: '۱۸٬۰۰۰',
-        unit: 'یک عدد',
-        image: 'images/artisan-croissant-bakery-warm-rustic-foo-2.jpg',
-        available: false,
-        featured: false,
-        reverse: false
-      }
-    ]
-  },
-  cake: {
-    title: 'کیک و دسر',
-    products: [
-      {
-        id: 101,
-        name: 'کیک شکلاتی خیس',
-        description: 'کیک شکلاتی مرطوب با روکش گاناش و توت‌فرنگی تازه',
-        price: '۳۵٬۰۰۰',
-        unit: 'یک برش',
-        image: 'images/chocolate-brownie-fudgy-stack-plate-over-2.jpg',
-        available: true,
-        featured: true,
-        reverse: false
-      },
-      {
-        id: 102,
-        name: 'چیزکیک نیویورکی',
-        description: 'چیزکیک کلاسیک با سس توت‌فرنگی خانگی',
-        price: '۳۸٬۰۰۰',
-        unit: 'یک برش',
-        image: 'images/ferni-persian-rice-pudding-milk-dessert--2.jpg',
-        available: true,
-        featured: false,
-        reverse: true
-      },
-      {
-        id: 103,
-        name: 'تیرامیسو',
-        description: 'دسر ایتالیایی با قهوه اسپرسو و ماسکارپونه',
-        price: '۴۲٬۰۰۰',
-        unit: 'یک پرس',
-        image: 'images/chocolate-chip-cookies-stack-warm-baked-3.jpg',
-        available: true,
-        featured: false,
-        reverse: false
-      },
-      {
-        id: 104,
-        name: 'رد ولوت',
-        description: 'کیک رد ولوت با frosting پنیر خامه‌ای',
-        price: '۴۰٬۰۰۰',
-        unit: 'یک برش',
-        image: 'images/chocolate-brownie-fudgy-stack-plate-over-3.jpg',
-        available: true,
-        featured: true,
-        reverse: true
-      }
-    ]
-  },
-  cookie: {
-    title: 'کوکی',
-    products: [
-      {
-        id: 201,
-        name: 'کوکی شکلاتی نرم',
-        description: 'کوکی شکلاتی نرم — کلاسیک، ساده و غیرقابل مقاومت',
-        price: '۱۳٬۰۰۰',
-        unit: 'یک عدد',
-        image: 'images/chocolate-chip-cookies-stack-warm-baked-4.jpg',
-        available: true,
-        featured: true,
-        reverse: false
-      },
-      {
-        id: 202,
-        name: 'کوکی جو دوسر',
-        description: 'کوکی سالم با جو دوسر و کشمش طلایی',
-        price: '۱۱٬۰۰۰',
-        unit: 'یک عدد',
-        image: 'images/chocolate-chip-cookies-stack-warm-baked-1.jpg',
-        available: true,
-        featured: false,
-        reverse: true
-      },
-      {
-        id: 203,
-        name: 'کوکی بادام‌زمینی',
-        description: 'کوکی با کره بادام‌زمینی و شکلات',
-        price: '۱۴٬۰۰۰',
-        unit: 'یک عدد',
-        image: 'images/chocolate-chip-cookies-stack-warm-baked-5.jpg',
-        available: true,
-        featured: false,
-        reverse: false
-      }
-    ]
-  },
-  drink: {
-    title: 'نوشیدنی گرم',
-    products: [
-      {
-        id: 301,
-        name: 'کاپوچینو',
-        description: 'نوشیدنی قهوه خامه‌ای با اسپرسو، شیر بخار و کف شیر',
-        price: '۱۵۰٬۰۰۰',
-        unit: 'یک فنجان',
-        image: 'images/specialty-coffee-latte-art-minimal-cafe--2.png',
-        available: true,
-        featured: true,
-        reverse: false
-      },
-      {
-        id: 302,
-        name: 'اسپرسو',
-        description: 'شات غلیظ قهوه با هل و شکر',
-        price: '۱۲۰٬۰۰۰',
-        unit: 'یک شات',
-        image: 'images/turkish-coffee-cup-saucer-traditional-3.jpg',
-        available: true,
-        featured: false,
-        reverse: true
-      },
-      {
-        id: 303,
-        name: 'لاته',
-        description: 'اسپرسو با شیر بخار داده و کف شیر',
-        price: '۱۵۰٬۰۰۰',
-        unit: 'یک فنجان',
-        image: 'images/iced-latte-coffee-cold-glass-layered-mil-1.jpg',
-        available: true,
-        featured: false,
-        reverse: false
-      },
-      {
-        id: 304,
-        name: 'هات چاکلت',
-        description: 'شکلات داغ غلیظ با خامه',
-        price: '۱۳۵٬۰۰۰',
-        unit: 'یک فنجان',
-        image: 'images/chocolate-brownie-fudgy-stack-plate-over-4.jpg',
-        available: false,
-        featured: false,
-        reverse: true
-      }
-    ]
+(function () {
+  function esc(v) {
+    if (v === null || v === undefined) return '';
+    return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-};
+  function faNum(n) {
+    var v = Number(n);
+    if (isNaN(v)) return '—';
+    return v.toLocaleString('fa-IR').replace(/,/g, '٬');
+  }
 
-let currentCategory = 'pastry';
+  const DEFAULT_DATA = {
+    restaurant: { name: 'شیرینی‌سرای نبات', description: 'کیک، کوکی و شیرینی‌های دست‌ساز روزانه با کره و شکلات خالص', phone: '۰۲۱-۸۸۷۷۴۴۵۵', instagram: '@nabat_pastry' },
+    categories: [
+      {
+        id: 'brownie-cake',
+        name: 'کیک و براونی',
+        products: [
+          { id: 1, name: 'براونی شکلاتی خالص', description: 'بافت نرم و متراکم با شکلات تلخ ۷۰ درصد بلژیکی و مغز گردو', price: 185000, image: 'images/chocolate-brownie-fudgy-stack-plate-over-1.webp', is_available: true, ingredients: ['شکلات تلخ ۷۰٪', 'کره حیوانی', 'گردو', 'تخم‌مرغ'] },
+          { id: 2, name: 'تارت و کیک شکلاتی', description: 'کیک لایه‌ای کاکائویی با گاناش نرم و توت تازه', price: 215000, image: 'images/chocolate-dessert-cake-fine-dining-plate-1.webp', is_available: true, ingredients: ['کاکائو خالص', 'خامه تازه', 'توت‌فرنگی'] },
+          { id: 3, name: 'پنکیک کره‌ای با عسل و توت', description: 'سه‌طبقه پنکیک تازه با کره محلی و عسل طبیعی', price: 225000, image: 'images/pancake-stack-syrup-butter-breakfast-pla-2.webp', is_available: true, ingredients: ['آرد گندم', 'شیر تازه', 'عسل طبیعی', 'کره'] }
+        ]
+      },
+      {
+        id: 'cookies',
+        name: 'کوکی و کراسان',
+        products: [
+          { id: 4, name: 'کوکی کره قهوه‌ای و شکلات', description: 'کوکی ترد و کشدار با عطر کره کاراملی و تکه‌های شکلات', price: 115000, image: 'images/chocolate-chip-cookies-stack-warm-baked-3.webp', is_available: true, ingredients: ['کره کاراملی', 'شکلات چیپسی', 'شکر قهوه‌ای'] },
+          { id: 5, name: 'کوکی کلاسیک شکلاتی', description: 'پخت تازه فر با بافت لطیف داخل و لبه ترد بیرون', price: 105000, image: 'images/chocolate-chip-cookies-stack-warm-baked-5.webp', is_available: true, ingredients: ['آرد', 'شکلات شیری', 'وانیل'] },
+          { id: 6, name: 'کراسان کره‌ای لایه‌ای', description: 'خمیر هزارلای فرانسوی با کره طبیعی و پخت صبحگاهی', price: 125000, image: 'images/artisan-croissant-bakery-warm-rustic-foo-1.webp', is_available: true, ingredients: ['کره حیوانی', 'آرد نانوایی', 'شیر'] }
+        ]
+      },
+      {
+        id: 'persian-sweets',
+        name: 'قنادی ایرانی و نوشیدنی',
+        products: [
+          { id: 7, name: 'باقلوای پسته اعلا', description: 'باقلوای سنتی با پسته تازه رفسنجان و عطر هل و گلاب', price: 240000, image: 'images/baklava-pistachio-layered-pastry-plate-1.webp', is_available: true, ingredients: ['پسته رفسنجان', 'گلاب کاشان', 'هل سبز'] },
+          { id: 8, name: 'چای زعفرانی و هل', description: 'دم‌نوش اصیل ایرانی در کنار شیرینی‌های تازه', price: 75000, image: 'images/saffron-tea-persian-glass-cup-1.webp', is_available: true, ingredients: ['چای سیاه', 'زعفران', 'هل'] },
+          { id: 9, name: 'لاته کره‌ای داغ', description: 'اسپرسو تازه با شیر بخارداده‌شده و کف مخملی', price: 145000, image: 'images/specialty-coffee-latte-art-minimal-cafe--1.webp', is_available: true, ingredients: ['اسپرسو عربیکا', 'شیر تازه'] }
+        ]
+      }
+    ]
+  };
 
-function renderMenu(category) {
-  currentCategory = category;
-  const data = menuData[category];
-  
-  let html = `
-    <div class="section-header">
-      <h2 class="section-title">${data.title}</h2>
-      <span class="section-count">${data.products.filter(p => p.available).length} مورد</span>
-    </div>
-    <div class="product-list">
-  `;
-  
-  data.products.forEach((product, index) => {
-    const badge = product.featured
-      ? '<div class="product-badge featured">پیشنهاد ویژه</div>'
-      : product.available
-        ? ''
-        : '<div class="product-badge unavailable">ناموجود</div>';
-    
-    html += `
-      <article class="product-card ${product.reverse ? 'reverse' : ''} ${!product.available ? 'unavailable' : ''}" 
-               onclick="showDetail(${product.id})"
-               style="animation-delay: ${index * 100}ms">
-        <div class="product-image">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
-        </div>
-        <div class="product-info">
-          <h3 class="product-name">${product.name}</h3>
-          ${badge}
-          <div class="product-price-row">
-            <span class="product-currency">تومان</span>
-            <span class="product-price">${product.price}</span>
-            <span class="product-unit">/ ${product.unit}</span>
+  const live = window.__MENU_DATA__;
+  const src = (live && live.restaurant) ? live : DEFAULT_DATA;
+  const r = src.restaurant || DEFAULT_DATA.restaurant;
+  const currency = (src.settings && src.settings.currency) || 'تومان';
+  const categories = Array.isArray(src.categories) ? src.categories : [];
+
+  document.title = (r.name || 'منوی دیجیتال') + ' — منو';
+  document.querySelector('.restaurant-name').textContent = r.name || 'شیرینی‌سرای نبات';
+  if (r.description) document.querySelector('.poster-sub').textContent = r.description;
+  if (r.phone) document.getElementById('phoneText').textContent = r.phone;
+  if (r.instagram) document.getElementById('igText').textContent = r.instagram;
+
+  let activeCat = 'all';
+
+  function renderPills() {
+    const pills = [{ id: 'all', name: 'همه شیرینی‌ها' }, ...categories.map(c => ({ id: String(c.id), name: c.name }))];
+    const box = document.getElementById('catPills');
+    box.innerHTML = pills.map(p => `<button type="button" class="cat-pill ${activeCat === p.id ? 'active' : ''}" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('');
+    box.querySelectorAll('.cat-pill').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.id; renderPills(); renderCards(); }));
+  }
+
+  function renderCards() {
+    const container = document.getElementById('menuContent');
+    let list = [];
+    categories.forEach(c => {
+      if (activeCat === 'all' || String(c.id) === activeCat) {
+        (c.products || []).forEach(p => list.push(p));
+      }
+    });
+    if (!list.length) {
+      container.innerHTML = '<div style="text-align:center;padding:48px 16px;color:var(--brown-soft)">محصولی در این بخش ثبت نشده است.</div>';
+      return;
+    }
+
+    container.innerHTML = list.map((p, idx) => {
+      const img = p.image || p.image_path || p.photo;
+      const avail = p.is_available !== false && p.is_available !== 0;
+      return `
+        <article class="bakery-row ${idx % 2 === 1 ? 'flip' : ''}" data-pid="${esc(p.id)}">
+          <div class="bakery-photo">
+            ${img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy">` : `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;color:var(--brown-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M9 12h6"/></svg><span>بدون تصویر</span></div>`}
           </div>
-          <p class="product-description">${product.description}</p>
+          <div class="bakery-info">
+            <h2 class="bakery-name">${esc(p.name)}</h2>
+            <div class="bakery-price-line">
+              <span class="bakery-price">${faNum(p.price)}</span>
+              <span class="bakery-currency">${esc(currency)}</span>
+            </div>
+            ${p.description ? `<p class="bakery-desc">${esc(p.description)}</p>` : ''}
+            ${!avail ? `<span class="sold-out">ناموجود</span>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    const rows = container.querySelectorAll('.bakery-row');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      rows.forEach(r => io.observe(r));
+    } else {
+      rows.forEach(r => r.classList.add('in'));
+    }
+    rows.forEach(el => el.addEventListener('click', () => openModal(el.dataset.pid, list)));
+  }
+
+  function openModal(pid, list) {
+    const p = list.find(x => String(x.id) === String(pid));
+    if (!p) return;
+    const img = p.image || p.image_path || p.photo;
+    const ing = Array.isArray(p.ingredients) ? p.ingredients : [];
+    document.getElementById('modalBox').innerHTML = `
+      ${img ? `<img class="modal-img" src="${esc(img)}" alt="${esc(p.name)}">` : ''}
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <h2 style="font-size:1.25rem;color:var(--brown-deep)">${esc(p.name)}</h2>
+            <div style="font-size:1.2rem;color:var(--brown);font-weight:700;margin-top:4px">${faNum(p.price)} ${esc(currency)}</div>
+          </div>
+          <button type="button" class="modal-close" id="closeModalBtn" aria-label="بستن">×</button>
         </div>
-      </article>
+        ${p.description ? `<p style="font-size:.9rem;color:var(--brown-soft)">${esc(p.description)}</p>` : ''}
+        ${ing.length ? `<div class="chips">${ing.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>` : ''}
+      </div>
     `;
-  });
-  
-  html += '</div>';
-  document.getElementById('menu-content').innerHTML = html;
-}
-
-function showDetail(id) {
-  let product = null;
-  for (let category in menuData) {
-    product = menuData[category].products.find(p => p.id === id);
-    if (product) break;
+    document.getElementById('modalBg').classList.add('open');
+    document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('modalBg').classList.remove('open'));
   }
-  
-  if (product) {
-    alert(
-      `${product.name}\n\n` +
-      `${product.description}\n\n` +
-      `قیمت: ${product.price} تومان / ${product.unit}\n\n` +
-      `وضعیت: ${product.available ? 'موجود' : 'ناموجود'}`
-    );
-  }
-}
 
-// Category Tab Handlers
-document.querySelectorAll('.category-tab').forEach(tab => {
-  tab.addEventListener('click', function() {
-    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
-    this.classList.add('active');
-    renderMenu(this.dataset.category);
-  });
-});
+  document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') document.getElementById('modalBg').classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modalBg').classList.remove('open'); });
 
-// Initial Render
-renderMenu('pastry');
+  renderPills();
+  renderCards();
+})();
 </script>
-
 </body>
 </html>

@@ -37,6 +37,36 @@ spl_autoload_register(function ($class) {
     }
 });
 
+// Load .env file from private BASE_PATH (for cPanel / shared hosts without SetEnv)
+$envFile = BASE_PATH . '/.env';
+if (is_file($envFile) && is_readable($envFile)) {
+    $lines = @file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if (is_array($lines)) {
+        foreach ($lines as $line) {
+            $trimmed = trim($line);
+            if ($trimmed === '' || str_starts_with($trimmed, '#')) {
+                continue;
+            }
+            $eqPos = strpos($trimmed, '=');
+            if ($eqPos === false) {
+                continue;
+            }
+            $key = trim(substr($trimmed, 0, $eqPos));
+            $val = trim(substr($trimmed, $eqPos + 1));
+            if ($key === '' || !preg_match('/^[A-Z0-9_]+$/i', $key)) {
+                continue;
+            }
+            if ((str_starts_with($val, '"') && str_ends_with($val, '"')) || (str_starts_with($val, "'") && str_ends_with($val, "'"))) {
+                $val = substr($val, 1, -1);
+            }
+            if (getenv($key) === false) {
+                putenv("{$key}={$val}");
+                $_ENV[$key] = $val;
+            }
+        }
+    }
+}
+
 // Load configuration
 $config = require CONFIG_PATH . '/app.php';
 
@@ -94,6 +124,9 @@ class App {
 }
 
 // Bootstrap the application
+if (!class_exists('App\\App')) {
+    class_alias('App', 'App\\App');
+}
 $app = App::getInstance();
 $app->instance('config', $config);
 

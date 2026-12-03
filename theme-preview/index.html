@@ -473,6 +473,9 @@
     .theme-card:nth-child(11) { animation-delay: 0.55s; }
     .theme-card:nth-child(12) { animation-delay: 0.6s; }
     .theme-card:nth-child(13) { animation-delay: 0.65s; }
+    .theme-card:nth-child(14) { animation-delay: 0.7s; }
+    .theme-card:nth-child(15) { animation-delay: 0.75s; }
+    .theme-card:nth-child(16) { animation-delay: 0.8s; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -489,30 +492,30 @@
     <div class="hero-inner">
       <div class="hero-badge">
         <span class="hero-badge-dot"></span>
-        <span>نسخه ۲.۰ — بازطراحی حرفه‌ای</span>
+        <span>نسخه ۳.۰ — ۱۶ قالب اختصاصی (شامل ۳ قالب سنتی ایرانی)</span>
       </div>
       <h1 class="hero-title">
         گالری <span class="hero-title-accent">پوسته‌های</span> منوی دیجیتال
       </h1>
       <p class="hero-subtitle">
-        ۱۳ قالب اختصاصی منوی دیجیتال با هویت بصری مستقل، طراحی‌شده برای رستوران‌ها و کافه‌های حرفه‌ای
+        ۱۶ قالب اختصاصی منوی دیجیتال نمایشی با هویت بصری مستقل، طراحی‌شده برای رستوران‌های سنتی ایرانی، کافه‌ها و رستوران‌های مدرن
       </p>
       <div class="hero-stats">
         <div class="hero-stat">
-          <span class="hero-stat-value">۱۳</span>
+          <span class="hero-stat-value">۱۶</span>
           <span class="hero-stat-label">پوسته طراحی‌شده</span>
         </div>
         <div class="hero-stat">
-          <span class="hero-stat-value">۱۶۳</span>
-          <span class="hero-stat-label">تصویر واقعی غذا</span>
+          <span class="hero-stat-value">۱۰۸+</span>
+          <span class="hero-stat-label">تصویر بهینه WebP</span>
         </div>
         <div class="hero-stat">
-          <span class="hero-stat-value">۱۰</span>
-          <span class="hero-stat-label">خانواده فونت فارسی</span>
+          <span class="hero-stat-value">Yekan Bakh</span>
+          <span class="hero-stat-label">تایپوگرافی استاندارد + Vazirmatn</span>
         </div>
         <div class="hero-stat">
           <span class="hero-stat-value">۱۰۰٪</span>
-          <span class="hero-stat-label">راست‌چین فارسی</span>
+          <span class="hero-stat-label">راست‌چین فارسی و نمایشی</span>
         </div>
       </div>
     </div>
@@ -523,6 +526,7 @@
     <span class="filter-label">دسته‌بندی:</span>
     <div class="filter-group">
       <button class="filter-btn active" data-filter="all">همه</button>
+      <button class="filter-btn" data-filter="persian">سنتی ایرانی</button>
       <button class="filter-btn" data-filter="cafe">کافه</button>
       <button class="filter-btn" data-filter="restaurant">رستوران</button>
       <button class="filter-btn" data-filter="luxury">لوکس</button>
@@ -590,12 +594,12 @@ const themes = [
   },
   {
     id: 5,
-    name: 'Dark Delivery',
-    brand: 'تحویل سریع — منوی تیره',
-    category: 'modern',
-    tags: ['تیره', 'مدرن', 'پرش Contrast'],
-    font: 'Kalameh + Vazirmatn',
-    desc: 'رابط تیره با عکس‌های غذایی دراماتیک و گرید دو ستونه',
+    name: 'گریل و کافه شبانه',
+    brand: 'Night Grill — استیک‌هاوس، برگر ذغالی و لانژ شبانه',
+    category: 'luxury',
+    tags: ['ذغالی و مس', 'استیک و برگر', '۴۰ آیتم'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'منوی تاریک ذغالی با گرمای مس سوخته، بخش برش‌های امضای سرآشپز و ۴۰ آیتم در ۸ دسته‌بندی',
     status: 'complete'
   },
   {
@@ -610,14 +614,12 @@ const themes = [
   },
   {
     id: 7,
-    name: 'Bands',
-    brand: 'رنگین‌کمان غذا',
-    category: 'modern',
-    tags: ['رنگارنگ', 'هنری', 'پرانرژی'],
-    font: 'Lalezar + Sahel',
-    tags: ['رنگارنگ', 'هنری', 'پرانرژی'],
-    font: 'Lalezar + Sahel',
-    desc: 'نوارهای رنگی افقی با تصاویر تمام‌عرض و تناوب چپ و راست',
+    name: 'رنگین‌نوار جهانی',
+    brand: 'کافه و رستوران بین‌المللی — سفر طعم‌ها',
+    category: 'restaurant',
+    tags: ['بین‌المللی', 'کد رنگی ۴ قاره', '۴۲ آیتم'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'چیدمان مجله‌ای عاجی گرم با کدگذاری رنگی آشپزی ایتالیا، مدیترانه، آسیا و برانچ',
     status: 'complete'
   },
   {
@@ -626,7 +628,7 @@ const themes = [
     brand: 'نوشیدنی سبز — بار نوشیدنی',
     category: 'cafe',
     tags: ['تازه', 'سالم', 'گیاهی'],
-    font: 'Tanha + Vazirmatn',
+    font: 'YekanBakhFaNum + Vazirmatn',
     desc: 'اپ نوشیدنی با سبز طبیعی، سایدبار عمودی و کارت‌های حبابی',
     status: 'complete'
   },
@@ -636,7 +638,7 @@ const themes = [
     brand: 'رستوران لوکس — منوی ادیتوریال',
     category: 'luxury',
     tags: ['لوکس', 'سینمایی', 'تیره'],
-    font: 'Parastoo + Vazirmatn',
+    font: 'YekanBakhFaNum + Vazirmatn',
     desc: 'منوی ادیتوریال تیره با حلقه‌های طلایی و خطوط منحنی',
     status: 'complete'
   },
@@ -646,66 +648,89 @@ const themes = [
     brand: 'ماتنادانگ — کافه کره‌ای',
     category: 'cafe',
     tags: ['کره‌ای', 'مینیمال', 'منظم'],
-    font: 'Gandom + Vazirmatn',
+    font: 'YekanBakhFaNum + Vazirmatn',
     desc: 'گرید پنج ستونه با شماره‌گذاری و هویت کره‌ای',
     status: 'complete'
   },
   {
     id: 11,
     name: 'Luxury Editorial',
-    brand: 'لومیر — رستوران اروپایی',
+    brand: 'لاروش — آشپزخانه فرنگی',
     category: 'luxury',
-    tags: ['فوق لوکس', 'ادیتوریال', 'ظریف'],
-    font: 'Estedad + Parastoo',
-    desc: 'تایپوگرافی Script با چیدمان نامتقارن و حاشیه‌های ظریف',
+    tags: ['ادیتوریال', 'زیگزاگ بشقاب', 'بی‌کادر'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'پوستر ادیتوریال با ردیف‌های زیگزاگ بشقاب، حلقه قلم‌زده و مُهر پایین صفحه',
     status: 'complete'
   },
   {
     id: 12,
-    name: 'Meal Grid',
-    brand: 'YumGo — غذای روز',
-    category: 'restaurant',
-    tags: ['سالم', 'منظم', 'مدرن'],
-    font: 'Sahel + Lalezar',
-    desc: 'گرید سه ستونه با هدر قرمز و دکمه‌های افزودن',
+    name: 'گریل‌خانه مدرن بلو',
+    brand: 'تغذیه ورزشی و فیتنس — ماکروهای شفاف',
+    category: 'modern',
+    tags: ['تغذیه ورزشی', 'آبی نفتی و سبز', '۴۰ آیتم'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'پالت سرمه‌ای نفتی و سفید روشن با نمایش مشروط و شفاف کالری و ماکروها برای ۴۰ وعده سالم',
     status: 'complete'
   },
   {
     id: 13,
     name: 'Wavy Split',
-    brand: 'کافه موج — دسر و قهوه',
+    brand: 'کافه موج کاکائو — دسر و قهوه',
     category: 'cafe',
-    tags: ['هنری', 'موج‌دار', 'دو مفهومی'],
-    font: 'Shabnam + Estedad',
-    desc: 'تقسیم موج‌دار S-curve بین دسرها و منوی قهوه',
+    tags: ['موج S-curve', 'دوستونه', 'کاکائو و کرم'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'پوستر تمام‌قد دو‌رنگ با مرز موجی S-curve و برچسب‌های منحنی روی موج',
+    status: 'complete'
+  },
+  {
+    id: 14,
+    name: 'خانه ایرانی',
+    brand: 'خانه ایرانی — مطبخ و عمارت سنتی',
+    category: 'persian',
+    tags: ['سنتی ایرانی', 'ارسی و گچ‌بری', 'آفتابی'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'عمارت روشن با قاب ارسی، ستون شاخص چسبان، پیشکش سرآشپز و کارت‌های طاق‌دار',
+    status: 'complete'
+  },
+  {
+    id: 15,
+    name: 'ایوان فیروزه‌ای',
+    brand: 'ایوان فیروزه‌ای — عمارت شبانه',
+    category: 'persian',
+    tags: ['سنتی ایرانی', 'فیروزه و لاجورد', 'شربت‌خانه حوض'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'فضای لاجوردی با قوس دوپله عمارت، نوار کاشی هندسی و شربت‌خانه حوض',
+    status: 'complete'
+  },
+  {
+    id: 16,
+    name: 'سفره‌خانه اصیل',
+    brand: 'سفره‌خانه اصیل — کاروانسرا و سماور',
+    category: 'persian',
+    tags: ['سنتی ایرانی', 'ترمه و مس', 'سماورخانه'],
+    font: 'YekanBakhFaNum + Vazirmatn',
+    desc: 'سفره‌نامه دوقسمتی چوب گردو و کاغذ گرم با مدالیون‌های مسی و سایدبار سماورخانه',
     status: 'complete'
   }
 ];
 
-// Generate themed preview images using CSS gradients and patterns
 function getPreviewImage(theme) {
-  // Themes 1-10 have real preview images; 11-13 use gradient fallbacks until next turn
-  const fallbacks = {
-    11: 'linear-gradient(135deg, #FAFAF8 0%, #F0EDE5 100%)',
-    12: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F4 100%)',
-    13: 'linear-gradient(135deg, #4A3728 0%, #F5EDE0 100%)'
-  };
-  if (theme.id <= 10) return `url('previews/theme-${String(theme.id).padStart(2, '0')}.jpg') center/cover`;
-  return fallbacks[theme.id] || '#F5F5F4';
+  if (theme.id === 5) return `url('images/hero-night-grill-flames.webp') center/cover`;
+  if (theme.id === 7) return `url('images/hero-rangin-world-table.webp') center/cover`;
+  if (theme.id === 12) return `url('images/hero-modern-blue-bowls.webp') center/cover`;
+  if (theme.id === 14) return `url('images/hero-khaneh-irani.webp') center/cover`;
+  if (theme.id === 15) return `url('images/hero-eyvan-firoozeh.webp') center/cover`;
+  if (theme.id === 16) return `url('images/hero-sofrehkhaneh-asil.webp') center/cover`;
+  return `url('previews/theme-${String(theme.id).padStart(2, '0')}.jpg') center/cover`;
 }
 
 function getPreviewBg(theme) {
-  if (theme.id <= 10) return 'transparent';
-  const fallbacks = {
-    11: 'linear-gradient(135deg, #FAFAF8 0%, #F0EDE5 100%)',
-    12: 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F4 100%)',
-    13: 'linear-gradient(135deg, #4A3728 0%, #F5EDE0 100%)'
-  };
-  return fallbacks[theme.id] || '#F5F5F4';
+  return '#EAE5DD';
 }
 
 function getCategoryLabel(cat) {
   const labels = {
+    persian: 'سنتی ایرانی',
     cafe: 'کافه',
     restaurant: 'رستوران',
     luxury: 'لوکس',
@@ -721,7 +746,7 @@ function renderThemes(filter = 'all') {
 
   grid.innerHTML = filtered.map(theme => `
     <a href="theme-${String(theme.id).padStart(2, '0')}.html" class="theme-card" data-category="${theme.category}">
-      <div class="card-preview" style="background: ${getPreviewBg(theme)}; ${theme.id <= 10 ? 'background-image:' + getPreviewImage(theme) : ''}">
+      <div class="card-preview" style="background: ${getPreviewBg(theme)}; background-image: ${getPreviewImage(theme)};">
         <div class="card-number">${theme.id}</div>
         <div class="card-status ${theme.status}">
           ${theme.status === 'complete' ? 'آماده' : 'در حال تکمیل'}

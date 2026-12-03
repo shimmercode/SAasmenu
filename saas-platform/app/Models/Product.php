@@ -7,7 +7,7 @@ class Product extends Model {
     protected string $table = 'products';
     protected array $fillable = [
         'tenant_id', 'category_id', 'name', 'description', 'price', 'image_path',
-        'ingredients', 'allergens', 'sort_order', 'is_visible', 'is_available', 'is_featured',
+        'ingredients', 'allergens', 'nutrition_info', 'sort_order', 'is_visible', 'is_available', 'is_featured',
     ];
     
     public function category(): ?Category {
@@ -31,7 +31,7 @@ class Product extends Model {
         $results = static::db()->fetchAll($sql, $params);
         
         return array_map(function($row) {
-            return new static((array) $row);
+            return static::hydrate((array) $row);
         }, $results);
     }
 }

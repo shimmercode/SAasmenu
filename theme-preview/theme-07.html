@@ -1,81 +1,1036 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;color:#2C3E50;overflow-x:hidden}
-img{max-width:100%;display:block}
-.app{max-width:100%;margin:0 auto}
-.tnav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:#fff;z-index:50;border-bottom:1px solid #eee}
-.tnav .mb{width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
-.tnav .mb svg{width:24px;height:24px;color:#2C3E50}
-.tnav .lg{font-size:18px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-.tnav .sb{width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
-.tnav .sb svg{width:22px;height:22px;color:#2C3E50}
-.band{min-height:180px;display:flex;align-items:center;position:relative;overflow:hidden;cursor:pointer}
-.bi{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:500px;margin:0 auto;padding:24px 20px}
-.band.rv{flex-direction:row-reverse}
-.bt{text-align:center;flex:1}
-.bt h2{font-size:26px;font-weight:900;letter-spacing:4px;text-transform:uppercase;line-height:1.4}
-.bt p{font-size:11px;opacity:.5;margin-top:4px;letter-spacing:1px}
-.bim{width:140px;height:140px;border-radius:50%;overflow:hidden;flex:0 0 140px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.15);border:4px solid rgba(255,255,255,.8)}
-.bim .mi{width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:0 0 140px;font-size:10px;font-weight:700;color:rgba(0,0,0,.4);text-align:center;padding:8px}
-.b1{background:#3E4F5E;color:#fff}.b1 .bt{color:#fff}.b1 .bt p{color:rgba(255,255,255,.6)}
-.b2{background:#F5CBA7}.b3{background:#FDFEFE}.b3 .bt h2{color:#2C3E50}
-.b4{background:#E8945A;color:#fff}.b4 .bt{color:#fff}.b4 .bt p{color:rgba(255,255,255,.6)}
-.b5{background:#F0ECE3}.b6{background:#82C9A8;color:#fff}.b6 .bt{color:#fff}.b6 .bt p{color:rgba(255,255,255,.6)}
-.b7{background:#2C3E50;color:#fff}.b7 .bt{color:#fff}.b7 .bt p{color:rgba(255,255,255,.6)}
-.bp{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bc{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
-.bc:active{transform:scale(.96)}
-.bc-i{width:100%;aspect-ratio:1.2;background:#f0f0f0;position:relative}
-.bc-i img{width:100%;height:100%;object-fit:cover}
-.bc-i .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0f0f0;color:#999;font-size:9px;font-weight:600;text-align:center;padding:4px}
-.bc-b{padding:8px}
-.bc-n{font-size:12px;font-weight:700;color:#2C3E50;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bc-p{font-size:11px;font-weight:800;color:#E8945A}
-.detail{position:fixed;inset:0;z-index:200;background:#fff;overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
-.detail.open{transform:translateY(0)}
-.dh{height:220px;position:relative}
-.dh img{width:100%;height:100%;object-fit:cover}
-.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0f0f0;color:#999;font-size:11px;font-weight:600}
-.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.dbk svg{width:20px;height:20px;color:#2C3E50}
-.dbo{padding:20px 16px 80px}
-.dt{font-size:22px;font-weight:800;margin-bottom:6px}
-.dd{font-size:13px;color:#888;margin-bottom:14px;line-height:1.6}
-.dp{font-size:22px;font-weight:800;color:#E8945A;margin-bottom:18px}
-.ds{margin-bottom:16px}
-.ds h4{font-size:13px;font-weight:700;margin-bottom:8px}
-.ch{display:flex;flex-wrap:wrap;gap:6px}
-.chi{padding:6px 12px;border-radius:10px;background:#f5f5f5;font-size:11px;color:#666}
-.chi.w{background:#FFF3E0;color:#E67E22}
-@media(min-width:768px){body{display:grid;place-items:center;min-height:100vh;background:#eee}.app{max-width:430px;box-shadow:0 8px 40px rgba(0,0,0,.15);border-radius:32px;overflow:hidden}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کافه و رستوران بین‌المللی رنگین‌نوار — منوی دیجیتال</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    @layer reset, tokens, base, layout, components, motion;
+
+    @layer tokens {
+      :root {
+        --rn-font: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+        --rn-bg: #FAF6EE;
+        --rn-surface: #FFFFFF;
+        --rn-surface-soft: #F3ECE0;
+        --rn-ink: #1D1B18;
+        --rn-ink-soft: #615A50;
+        --rn-border: #E8DFCE;
+        --rn-terra: #D64E33;
+        --rn-emerald: #236B58;
+        --rn-saffron: #C9821E;
+        --rn-cobalt: #274D78;
+        --rn-shadow: 0 16px 36px -14px rgba(29, 27, 24, 0.14);
+        --rn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      img { display: block; max-width: 100%; }
+      button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+    }
+
+    @layer base {
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: var(--rn-font);
+        font-synthesis: none;
+        direction: rtl;
+        background:
+          radial-gradient(circle at 92% 6%, rgba(214, 78, 51, 0.06), transparent 36%),
+          radial-gradient(circle at 8% 30%, rgba(35, 107, 88, 0.06), transparent 38%),
+          var(--rn-bg);
+        color: var(--rn-ink);
+        min-height: 100vh;
+        line-height: 1.72;
+        overflow-x: hidden;
+      }
+    }
+
+    @layer layout {
+      /* 4-Color World Ribbon Signature */
+      .rn-top-ribbon {
+        height: 5px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .rn-top-ribbon span:nth-child(1) { background: var(--rn-terra); }
+      .rn-top-ribbon span:nth-child(2) { background: var(--rn-saffron); }
+      .rn-top-ribbon span:nth-child(3) { background: var(--rn-emerald); }
+      .rn-top-ribbon span:nth-child(4) { background: var(--rn-cobalt); }
+
+      .rn-shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(16px, 3vw, 32px);
+      }
+
+      /* Editorial Split Magazine Hero */
+      .rn-hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: clamp(20px, 4vw, 44px);
+        align-items: center;
+        background: var(--rn-surface);
+        border: 1px solid var(--rn-border);
+        border-radius: 30px;
+        padding: clamp(22px, 4vw, 42px);
+        box-shadow: var(--rn-shadow);
+        margin-bottom: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .rn-hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: var(--rn-surface-soft);
+        border: 1px solid var(--rn-border);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--rn-terra);
+        margin-bottom: 14px;
+      }
+      .rn-kicker-dots {
+        display: inline-flex;
+        gap: 4px;
+      }
+      .rn-kicker-dots i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: block;
+      }
+      .rn-title {
+        font-size: clamp(1.85rem, 3.8vw, 2.95rem);
+        font-weight: 900;
+        line-height: 1.22;
+        color: var(--rn-ink);
+        margin-bottom: 10px;
+      }
+      .rn-tagline {
+        font-size: clamp(0.92rem, 1.45vw, 1.04rem);
+        color: var(--rn-ink-soft);
+        max-width: 540px;
+        margin-bottom: 18px;
+      }
+      .rn-cuisine-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .rn-cuisine-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--rn-bg);
+        border: 1px solid var(--rn-border);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--rn-ink);
+        transition: transform 0.25s var(--rn-ease), box-shadow 0.25s var(--rn-ease);
+      }
+      .rn-cuisine-chip:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+      }
+      .rn-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+      .rn-meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 0.8rem;
+        color: var(--rn-ink-soft);
+      }
+
+      .rn-hero-visual {
+        position: relative;
+      }
+      .rn-hero-frame {
+        border-radius: 24px;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--rn-border);
+        box-shadow: 0 20px 44px -16px rgba(29, 27, 24, 0.25);
+        background: var(--rn-surface-soft);
+      }
+      .rn-hero-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .rn-hero-float {
+        position: absolute;
+        bottom: 14px;
+        right: 14px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--rn-border);
+        border-radius: 16px;
+        padding: 10px 14px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      }
+      .rn-hero-float strong {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--rn-ink);
+      }
+      .rn-hero-float span {
+        font-size: 0.74rem;
+        color: var(--rn-ink-soft);
+      }
+
+      /* Sticky Color-Coded Nav */
+      .rn-nav-wrap {
+        position: sticky;
+        top: 10px;
+        z-index: 30;
+        margin-bottom: 28px;
+      }
+      .rn-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 12px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--rn-border);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 26px rgba(29, 27, 24, 0.08);
+        scrollbar-width: none;
+      }
+      .rn-nav::-webkit-scrollbar { display: none; }
+      .rn-nav-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--rn-ink-soft);
+        background: transparent;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        transition: all 0.25s var(--rn-ease);
+      }
+      .rn-nav-btn:hover {
+        background: var(--rn-surface-soft);
+        color: var(--rn-ink);
+      }
+      .rn-nav-btn.is-active {
+        color: #FFFFFF;
+        background: var(--cat-accent, var(--rn-terra));
+      }
+      .rn-nav-count {
+        font-size: 0.72rem;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.08);
+      }
+      .rn-nav-btn.is-active .rn-nav-count {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      /* World Signature Row */
+      .rn-section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--rn-border);
+      }
+      .rn-section-title-box {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .rn-band-pill {
+        width: 10px;
+        height: 28px;
+        border-radius: 999px;
+        background: var(--cat-accent, var(--rn-terra));
+        flex-shrink: 0;
+      }
+      .rn-section-title {
+        font-size: clamp(1.18rem, 2vw, 1.5rem);
+        font-weight: 800;
+        color: var(--rn-ink);
+      }
+      .rn-section-desc {
+        font-size: 0.8rem;
+        color: var(--rn-ink-soft);
+      }
+
+      .rn-world-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 38px;
+      }
+      .rn-spot-card {
+        background: var(--rn-surface);
+        border: 1px solid var(--rn-border);
+        border-top: 4px solid var(--cat-accent, var(--rn-terra));
+        border-radius: 22px;
+        overflow: hidden;
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 24px -14px rgba(29, 27, 24, 0.15);
+        transition: transform 0.35s var(--rn-ease), box-shadow 0.35s var(--rn-ease);
+      }
+      .rn-spot-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 36px -16px rgba(29, 27, 24, 0.22);
+      }
+      .rn-spot-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        background: var(--rn-surface-soft);
+        overflow: hidden;
+      }
+      .rn-spot-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s var(--rn-ease);
+      }
+      .rn-spot-card:hover .rn-spot-media img { transform: scale(1.06); }
+      .rn-origin-tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--rn-ink);
+        font-size: 0.72rem;
+        font-weight: 700;
+        border: 1px solid var(--rn-border);
+      }
+      .rn-spot-body {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .rn-spot-name {
+        font-size: 1.03rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .rn-spot-desc {
+        font-size: 0.81rem;
+        color: var(--rn-ink-soft);
+        line-height: 1.65;
+        margin-bottom: 14px;
+        flex: 1;
+      }
+      .rn-card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid var(--rn-border);
+      }
+      .rn-price {
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: var(--cat-accent, var(--rn-terra));
+      }
+      .rn-price small {
+        font-size: 0.73rem;
+        font-weight: 600;
+        color: var(--rn-ink-soft);
+        margin-right: 4px;
+      }
+
+      /* Category Sections */
+      .rn-cat-section {
+        margin-bottom: 38px;
+        scroll-margin-top: 86px;
+      }
+      .rn-items-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .rn-item-card {
+        display: grid;
+        grid-template-columns: 118px minmax(0, 1fr);
+        gap: 14px;
+        padding: 12px;
+        border-radius: 20px;
+        background: var(--rn-surface);
+        border: 1px solid var(--rn-border);
+        border-right: 4px solid var(--cat-accent, var(--rn-terra));
+        text-align: right;
+        transition: transform 0.28s var(--rn-ease), box-shadow 0.28s var(--rn-ease);
+      }
+      .rn-item-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px -14px rgba(29, 27, 24, 0.2);
+      }
+      .rn-item-card.is-unavailable { opacity: 0.56; }
+      .rn-item-thumb {
+        width: 118px;
+        height: 110px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--rn-surface-soft);
+        flex-shrink: 0;
+      }
+      .rn-item-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s var(--rn-ease);
+      }
+      .rn-item-card:hover .rn-item-thumb img { transform: scale(1.06); }
+      .rn-item-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+      .rn-item-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .rn-item-name {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--rn-ink);
+        line-height: 1.4;
+      }
+      .rn-origin-pill {
+        flex-shrink: 0;
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--rn-surface-soft);
+        color: var(--cat-accent, var(--rn-terra));
+      }
+      .rn-item-desc {
+        font-size: 0.78rem;
+        color: var(--rn-ink-soft);
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .rn-item-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .rn-badge-out {
+        font-size: 0.69rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #FEE2E2;
+        color: #991B1B;
+      }
+
+      .rn-footer {
+        margin-top: 40px;
+        padding: 22px 26px;
+        border-radius: 22px;
+        background: var(--rn-surface);
+        border: 1px solid var(--rn-border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font-size: 0.82rem;
+        color: var(--rn-ink-soft);
+      }
+      .rn-footer strong { color: var(--rn-ink); }
+      .rn-empty {
+        padding: 36px;
+        text-align: center;
+        border-radius: 18px;
+        background: var(--rn-surface);
+        border: 1px dashed var(--rn-border);
+        color: var(--rn-ink-soft);
+      }
+    }
+
+    @layer components {
+      .rn-modal-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(29, 27, 24, 0.56);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .rn-modal-bg.is-open { display: flex; }
+      .rn-modal {
+        width: 100%;
+        max-width: 520px;
+        background: var(--rn-surface);
+        border: 1px solid var(--rn-border);
+        border-top: 5px solid var(--rn-terra);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+        position: relative;
+        animation: rnPop 0.28s var(--rn-ease);
+      }
+      @keyframes rnPop {
+        from { opacity: 0; transform: scale(0.95) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      .rn-modal-x {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 4;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--rn-border);
+        color: var(--rn-ink);
+        font-size: 1.25rem;
+        display: grid;
+        place-items: center;
+      }
+      .rn-modal-media {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: var(--rn-surface-soft);
+        overflow: hidden;
+      }
+      .rn-modal-media img { width: 100%; height: 100%; object-fit: cover; }
+      .rn-modal-body { padding: 20px 22px 24px; }
+      .rn-modal-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .rn-modal-title { font-size: 1.2rem; font-weight: 800; }
+      .rn-modal-desc {
+        font-size: 0.87rem;
+        color: var(--rn-ink-soft);
+        line-height: 1.75;
+        margin-bottom: 14px;
+      }
+      .rn-modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+      .rn-tag {
+        font-size: 0.74rem;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--rn-surface-soft);
+        color: var(--rn-ink);
+      }
+      .rn-tag.is-al {
+        background: #FEF3C7;
+        color: #92400E;
+      }
+      .rn-modal-note {
+        font-size: 0.76rem;
+        color: var(--rn-ink-soft);
+        padding-top: 10px;
+        border-top: 1px solid var(--rn-border);
+      }
+
+      @media (max-width: 960px) {
+        .rn-hero { grid-template-columns: 1fr; }
+        .rn-world-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 720px) {
+        .rn-world-grid { grid-template-columns: 1fr; }
+        .rn-items-grid { grid-template-columns: 1fr; }
+        .rn-item-card { grid-template-columns: 100px minmax(0, 1fr); }
+        .rn-item-thumb { width: 100px; height: 96px; }
+      }
+    }
+
+    @layer motion {
+      .rn-reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.42s var(--rn-ease), transform 0.42s var(--rn-ease);
+      }
+      .rn-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .rn-reveal, .rn-spot-card, .rn-item-card, .rn-spot-media img, .rn-item-thumb img, .rn-modal {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-  <div class="tnav"><div class="mb"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="lg">ATELIER</div><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
-  <div id="bands"></div>
-  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
-</div>
-<script src="data/products.js"></script>
-<script>
-const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-const BD=[{id:'hot-coffee',n:'HOT COFFEE',f:'قهوه گرم',c:'b1',im:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},{id:'breakfast',n:'BREAKFAST',f:'صبحانه',c:'b2',im:'images/avocado-toast-brunch-minimal-food-photog-1.jpg'},{id:'iced-coffee',n:'ICED COFFEE',f:'قهوه سرد',c:'b3',im:'images/iced-latte-coffee-cold-glass-layered-mil-1.jpg'},{id:'tea',n:'TEA',f:'چای',c:'b4',im:'images/saffron-tea-persian-glass-cup-1.jpg'},{id:'smoothies',n:'SMOOTHIES',f:'اسموتی',c:'b5',im:'images/fresh-juice-smoothie-colorful-glass-phot-1.jpg'},{id:'desserts',n:'DESSERTS',f:'دسر',c:'b6',im:'images/chocolate-brownie-fudgy-stack-plate-over-1.jpg'}];
-function rb(){document.getElementById('bands').innerHTML=BD.map((b,i)=>{const ps=PRODUCTS.filter(p=>p.category_id===b.id&&p.available).slice(0,4);const rv=i%2===1?'rv':'';
-return `<div class="band ${b.c}" id="band-${b.id}"><div class="bi ${rv}"><div class="bt"><h2>${b.n}</h2><p>${b.f}</p></div>${b.im?`<img class="bim" src="${b.im}" loading="lazy">`:`<div class="bim mi">عکس در انتظار تأمین</div>`}</div></div><div class="bp">${ps.map(p=>`<div class="bc" onclick="od('${p.id}')"><div class="bc-i">${p.photo?`<img src="${p.photo}" loading="lazy">`:`<div class="mi">عکس در انتظار تأمین</div>`}</div><div class="bc-b"><div class="bc-n">${p.name}</div><div class="bc-p">${fpr(p.price)}</div></div></div>`).join('')}</div>`}).join('');}
-function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
-document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:#888;font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:#888;font-size:11px">ندارد</span>'}</div></div>`;
-document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
-function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
-function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
-rb();
-</script>
+  <div class="rn-top-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <div class="rn-shell">
+    <header class="rn-hero">
+      <div>
+        <div class="rn-hero-kicker">
+          <span class="rn-kicker-dots" aria-hidden="true">
+            <i style="background:#D64E33"></i><i style="background:#C9821E"></i><i style="background:#236B58"></i><i style="background:#274D78"></i>
+          </span>
+          <span>آشپزخانه بین‌المللی و کافه ملل</span>
+        </div>
+        <h1 class="rn-title" id="rnBrandName">کافه و رستوران رنگین‌نوار</h1>
+        <p class="rn-tagline" id="rnBrandTagline">سفر طعم‌ها در یک منو: از پیتزای ناپلی و مدیترانه‌ای تا نودل آسیایی، برانچ صبحگاهی و شیرینی‌های دست‌ساز</p>
+
+        <div class="rn-cuisine-chips">
+          <button type="button" class="rn-cuisine-chip" data-jump="rn-cat-italian"><span class="rn-dot" style="background:#D64E33"></span>ایتالیایی و پیتزا</button>
+          <button type="button" class="rn-cuisine-chip" data-jump="rn-cat-mediterranean"><span class="rn-dot" style="background:#236B58"></span>مدیترانه‌ای و آسیایی</button>
+          <button type="button" class="rn-cuisine-chip" data-jump="rn-cat-brunch"><span class="rn-dot" style="background:#C9821E"></span>برانچ و شیرینی</button>
+          <button type="button" class="rn-cuisine-chip" data-jump="rn-cat-bowls"><span class="rn-dot" style="background:#274D78"></span>کاسه‌های جهان و بار</button>
+        </div>
+
+        <div class="rn-meta-line" id="rnMetaLine"></div>
+      </div>
+
+      <div class="rn-hero-visual">
+        <div class="rn-hero-frame">
+          <img src="images/hero-rangin-world-table.webp" alt="میز رنگارنگ غذاهای بین‌المللی کافه و رستوران رنگین‌نوار" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+        <div class="rn-hero-float">
+          <strong id="rnFloatCount">۴۲ طعم اصیل از ۵ قاره</strong>
+          <span>دسته‌بندی‌شده با کد رنگی آشپزی جهان</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="rn-nav-wrap">
+      <nav class="rn-nav" id="rnNav" aria-label="بخش‌های منوی رنگین‌نوار"></nav>
+    </div>
+
+    <section id="rnSpotlightSection" aria-labelledby="rnSpotHeading">
+      <div class="rn-section-header">
+        <div class="rn-section-title-box">
+          <span class="rn-band-pill" style="background:linear-gradient(180deg,var(--rn-terra),var(--rn-saffron))"></span>
+          <div>
+            <h2 class="rn-section-title" id="rnSpotHeading">منتخب سرآشپز جهان</h2>
+            <p class="rn-section-desc">پرمخاطب‌ترین غذاهای پنج قاره در رنگین‌نوار</p>
+          </div>
+        </div>
+      </div>
+      <div class="rn-world-grid" id="rnSpotGrid"></div>
+    </section>
+
+    <main id="rnMenuRoot" aria-live="polite"></main>
+
+    <footer class="rn-footer" id="rnFooter"></footer>
+  </div>
+
+  <div class="rn-modal-bg" id="rnModal" role="dialog" aria-modal="true" aria-labelledby="rnModalTitle">
+    <div class="rn-modal" id="rnModalBox">
+      <button type="button" class="rn-modal-x" id="rnModalClose" aria-label="بستن">×</button>
+      <div class="rn-modal-media" id="rnModalMedia"></div>
+      <div class="rn-modal-body">
+        <div class="rn-modal-top">
+          <h2 class="rn-modal-title" id="rnModalTitle"></h2>
+          <div class="rn-price" id="rnModalPrice"></div>
+        </div>
+        <p class="rn-modal-desc" id="rnModalDesc"></p>
+        <div class="rn-modal-tags" id="rnModalTags"></div>
+        <div class="rn-modal-note" id="rnModalNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function faNum(n) { return Number(n || 0).toLocaleString('fa-IR'); }
+
+      function noImgSvg(label) {
+        return '<svg viewBox="0 0 160 120" width="100%" height="100%" role="img" aria-label="' + esc(label || 'بدون تصویر') + '" style="background:#F3ECE0;">' +
+          '<rect x="12" y="12" width="136" height="96" rx="12" fill="none" stroke="#C9821E" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+          '<text x="80" y="64" text-anchor="middle" font-size="11" fill="#615A50">بدون تصویر</text></svg>';
+      }
+
+      var ACCENT_MAP = {
+        italian: '#D64E33',
+        mediterranean: '#236B58',
+        asian: '#236B58',
+        brunch: '#C9821E',
+        bowls: '#274D78',
+        desserts: '#C9821E',
+        drinks: '#274D78'
+      };
+      var CYCLE_ACCENTS = ['#D64E33', '#236B58', '#C9821E', '#274D78'];
+
+      var defaultData = {
+        restaurant: {
+          name: 'کافه و رستوران رنگین‌نوار',
+          tagline: 'سفر طعم‌ها در یک منو: آشپزخانه ایتالیایی، مزه‌های مدیترانه‌ای، نودل‌های آسیایی، برانچ و کافه ملل',
+          hours: 'هر روز ۰۸:۳۰ تا ۲۳:۳۰',
+          phone: '۰۲۱-۸۸۷۷۴۳۲۱',
+          address: 'تهران، شهرک غرب، بلوار دادمان، پلاک ۵۶',
+          currency: 'تومان'
+        },
+        categories: [
+          { id: 'italian', name: 'آشپزخانه ایتالیایی', description: 'پیتزای ناپلی تنوری و پاستاهای تازه دست‌ساز' },
+          { id: 'mediterranean', name: 'طعم‌های مدیترانه‌ای', description: 'مزه‌های تازه لبنان، یونان و سواحل مدیترانه' },
+          { id: 'asian', name: 'آسیایی و فیوژن', description: 'پَد تای، سوشی، رامن و کاسه‌های معطر خاور دور' },
+          { id: 'brunch', name: 'برانچ و آمریکایی', description: 'صبحانه‌های گرم، وافل بلژیکی و برگر کلاسیک' },
+          { id: 'bowls', name: 'بشقاب‌ها و کاسه‌های جهانی', description: 'بشقاب‌های کامل و ترکیبی برای ناهار و شام' },
+          { id: 'desserts', name: 'شیرینی و دسرهای جهان', description: 'ماکارون فرانسوی، تیرامیسو و کیک‌های روز' },
+          { id: 'drinks', name: 'بار قهوه و نوشیدنی‌های ملل', description: 'ماچا، قهوه تخصصی، ترک و اسموتی‌های میوه‌ای' }
+        ],
+        products: [
+          // 1. Italian (7)
+          { id: 'rn-01', category_id: 'italian', origin: 'ناپل، ایتالیا', name: 'پیتزا مارگریتا ناپلی با ریحان تازه', description: 'خمیر تخمیر ۴۸ ساعته، سس گوجه سان مارزانو، موزارلای بوفالو و برگ ریحان معطر', price: 415000, is_featured: true, is_available: true, image: 'images/neapolitan-margherita-pizza.webp', ingredients: ['خمیر ناپلی', 'گوجه سان مارزانو', 'موزارلا تازه'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'rn-02', category_id: 'italian', origin: 'رم، ایتالیا', name: 'پیتزا بیف و موزارلای تنوری', description: 'فیله گوساله گریل، فلفل دلمه‌ای کبابی، قارچ تازه و پنیر موزارلای کشدار', price: 545000, is_available: true, image: 'images/beef-pizza-overhead-photography-melted-c-2.webp', ingredients: ['گوشت گوساله', 'موزارلا', 'قارچ'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'rn-03', category_id: 'italian', origin: 'بولونیا، ایتالیا', name: 'لازانیای کلاسیک گوشت و بشامل', description: 'ورقه‌های پاستای تازه با راگوی گوشت، سس بشامل خامه‌ای و پارمسان برشته', price: 465000, is_available: true, image: 'images/italian-beef-lasagna.webp', ingredients: ['پاستا لازانیا', 'راگوی گوشت', 'پارمسان'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'rn-04', category_id: 'italian', origin: 'توسکانی، ایتالیا', name: 'پنه آرابیاتا تند با گوجه گیلاسی', description: 'پاستای پنه با سس گوجه تند، سیر بوداده، آویشن و ریحان تازه', price: 345000, is_available: true, image: 'images/penne-arrabbiata-basil.webp', ingredients: ['پنه', 'فلفل چیلی', 'گوجه گیلاسی'], allergens: ['گلوتن'] },
+          { id: 'rn-05', category_id: 'italian', origin: 'بولونیا، ایتالیا', name: 'اسپاگتی بولونز اصیل', description: 'اسپاگتی آلدنته با سس گوشت پخته‌شده آرام و پنیر پارمسان کهنه', price: 410000, is_available: true, image: 'images/spaghetti-bolognese-meat-sauce-overhead--1.webp', ingredients: ['اسپاگتی', 'گوشت گوساله', 'گوجه'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'rn-06', category_id: 'italian', origin: 'میلان، ایتالیا', name: 'ریزوتوی سبز ریحان و سبزیجات', description: 'برنج آربوریو با سس پستوی ریحان، نخودفرنگی و پارمسان رنده‌شده', price: 390000, is_available: true, image: 'images/green-risotto-overhead.webp', ingredients: ['برنج آربوریو', 'ریحان', 'پارمسان'], allergens: ['لبنیات', 'مغزها'] },
+          { id: 'rn-07', category_id: 'italian', origin: 'فلورانس، ایتالیا', name: 'بروشتای گوجه و روغن زیتون', description: 'نان تست خمیرترش با گوجه تازه، ریحان، سیر و سرکه بالزامیک', price: 215000, is_available: true, image: 'images/bruschetta-tomato-basil-olive-oil-crosti-1.webp', ingredients: ['نان خمیرترش', 'گوجه', 'روغن زیتون'], allergens: ['گلوتن'] },
+
+          // 2. Mediterranean (6)
+          { id: 'rn-08', category_id: 'mediterranean', origin: 'آتن، یونان', name: 'سالاد یونانی اصیل با پنیر فتا و زیتون', description: 'خیار ترد، گوجه تازه، پیاز قرمز حلقه‌ای، زیتون سبز و پنیر فتا با سس لیمو و آویشن', price: 295000, is_available: true, image: 'images/greek-feta-olive-salad.webp', ingredients: ['پنیر فتا', 'زیتون یونانی', 'سبزیجات تازه'], allergens: ['لبنیات'] },
+          { id: 'rn-09', category_id: 'mediterranean', origin: 'بیروت، لبنان', name: 'حمص خامه‌ای با نان پیتای گرم', description: 'پوره نخود و ارده کنجد، روغن زیتون فرابکر و پاپریکا با نان پیتای تنوری', price: 235000, is_available: true, image: 'images/hummus-pita-mezze.webp', ingredients: ['نخود', 'ارده', 'نان پیتا'], allergens: ['کنجد', 'گلوتن'] },
+          { id: 'rn-10', category_id: 'mediterranean', origin: 'شامات، مدیترانه', name: 'بشقاب فلافل سبزی‌دار و سس ارده', description: 'کوکوهای ترد نخود و گشنیز همراه با نان پیتای گرم، گوجه، جعفری و سس تاهینی', price: 255000, is_available: true, image: 'images/falafel-tahini-pita.webp', ingredients: ['نخود تازه', 'جعفری و گشنیز', 'سس ارده'], allergens: ['کنجد', 'گلوتن'] },
+          { id: 'rn-11', category_id: 'mediterranean', origin: 'سواحل مدیترانه', name: 'هشت‌پای گریل‌شده با لیمو و سیب‌زمینی', description: 'هشت‌پای کبابی لطیف با روغن زیتون، فلفل دودی و سیب‌زمینی تنوری', price: 890000, is_available: true, image: 'images/grilled-octopus-plate.webp', ingredients: ['هشت‌پا', 'روغن زیتون', 'لیمو'], allergens: ['نرم‌تنان'] },
+          { id: 'rn-12', category_id: 'mediterranean', origin: 'ونیز، ایتالیا', name: 'کارپاچو گوشت گوساله با روکولا', description: 'ورقه‌های نازک فیله گوساله همراه با پنیر پارمسان و سس لیمو زیتون', price: 410000, is_available: true, image: 'images/beef-carpaccio-plate.webp', ingredients: ['فیله گوساله', 'روکولا', 'پارمسان'], allergens: ['لبنیات'] },
+          { id: 'rn-13', category_id: 'mediterranean', origin: 'کلاسیک', name: 'سالاد سزار مدیترانه‌ای با مرغ گریل', description: 'کاهوی رسمی، مرغ گریل‌شده معطر، کروتان نان و سس سزار خانگی', price: 345000, is_available: true, image: 'images/caesar-salad-overhead-photography-white--1.webp', ingredients: ['کاهو', 'مرغ گریل', 'پارمسان'], allergens: ['گلوتن', 'لبنیات'] },
+
+          // 3. Asian & Fusion (6)
+          { id: 'rn-14', category_id: 'asian', origin: 'بانکوک، تایلند', name: 'نودل پَد تای میگو با بادام‌زمینی و لیمو', description: 'نودل برنج تفت‌داده‌شده در ووک با میگوی تازه، جوانه ماش، سس تمرهندی و بادام‌زمینی خردشده', price: 515000, is_featured: true, is_available: true, image: 'images/pad-thai-shrimp-lime.webp', ingredients: ['نودل برنج', 'میگو', 'تمرهندی', 'بادام‌زمینی'], allergens: ['سخت‌پوستان', 'بادام‌زمینی'] },
+          { id: 'rn-15', category_id: 'asian', origin: 'توکیو، ژاپن', name: 'پلاتر سوشی نگیری و ماکی سالمون', description: 'ترکیب نگیری سالمون تازه، رول ماکی سالمون و رول کنجدی همراه با زنجبیل و واسابی', price: 780000, is_available: true, image: 'images/salmon-sushi-platter.webp', ingredients: ['سالمون تازه', 'برنج سوشی', 'جلبک نوری'], allergens: ['ماهی', 'کنجد'] },
+          { id: 'rn-16', category_id: 'asian', origin: 'کیوتو، ژاپن', name: 'کاسه مرغ تریاکی و برنج یاسمین', description: 'فیله مرغ گلیز‌شده با سس تریاکی شیرین-شور، کنجد برشته و پیازچه تازه', price: 425000, is_available: true, image: 'images/teriyaki-chicken-bowl.webp', ingredients: ['مرغ تریاکی', 'برنج یاسمین', 'پیازچه', 'کنجد'], allergens: ['سویا', 'کنجد'] },
+          { id: 'rn-17', category_id: 'asian', origin: 'سئول و توکیو', name: 'رامن گرم نودل و تخم‌مرغ مزه‌دار', description: 'عصاره آرام‌پز استخوان و میسو با نودل گندم، تخم‌مرغ عسلی و سبزیجات آسیایی', price: 470000, is_available: true, image: 'images/ramen-bowl-overhead-photography-toppings-5.webp', ingredients: ['نودل رامن', 'عصاره میسو', 'تخم‌مرغ'], allergens: ['گلوتن', 'سویا', 'تخم‌مرغ'] },
+          { id: 'rn-18', category_id: 'asian', origin: 'هاوایی / فیوژن', name: 'کاسه پوکه سالمون، انبه و آووکادو', description: 'مکعب‌های سالمون تازه، آووکادو، انبه، خیار و سس کنجد روی برنج یاسمین', price: 620000, is_available: true, image: 'images/salmon-poke-avocado-bowl.webp', ingredients: ['سالمون', 'آووکادو', 'انبه', 'کنجد سیاه'], allergens: ['ماهی', 'کنجد'] },
+          { id: 'rn-19', category_id: 'asian', origin: 'فیوژن سبز', name: 'سوپ کرمی آووکادو و گشنیز', description: 'سوپ گرم و لطیف آووکادو با آب لیموی تازه، گشنیز و دانه‌های ترد', price: 245000, is_available: false, image: 'images/avocado-soup-overhead.webp', ingredients: ['آووکادو', 'گشنیز', 'لیموترش'], allergens: [] },
+
+          // 4. Brunch & American (6)
+          { id: 'rn-20', category_id: 'brunch', origin: 'ملبورن / برانچ', name: 'تست آووکادو و تخم‌مرغ پوچ‌شده', description: 'نان خمیرترش برشته با پوره آووکادو لیمویی، تخم‌مرغ پوچ‌شده و فلفل سیاه', price: 295000, is_available: true, image: 'images/avocado-toast-egg-poached-sourdough-plat-1.webp', ingredients: ['نان خمیرترش', 'آووکادو', 'تخم‌مرغ'], allergens: ['گلوتن', 'تخم‌مرغ'] },
+          { id: 'rn-21', category_id: 'brunch', origin: 'بروکسل، بلژیک', name: 'وافل بلژیکی ترد با توت‌های تازه', description: 'وافل داغ سبک بروکسل با توت‌فرنگی، بلوبری و شربت عسل طبیعی', price: 275000, is_available: true, image: 'images/belgian-waffle-berries.webp', ingredients: ['وافل تازه', 'توت‌های فصل', 'عسل'], allergens: ['گلوتن', 'تخم‌مرغ', 'لبنیات'] },
+          { id: 'rn-22', category_id: 'brunch', origin: 'کانادا و آمریکا', name: 'استک پنکیک کلاسیک با کره و شربت افرا', description: 'سه لایه پنکیک پفکی طلایی با کره نرم و شربت افرای اصیل', price: 255000, is_available: true, image: 'images/pancake-stack-syrup-butter-breakfast-pla-1.webp', ingredients: ['پنکیک', 'شربت افرا', 'کره'], allergens: ['گلوتن', 'تخم‌مرغ', 'لبنیات'] },
+          { id: 'rn-23', category_id: 'brunch', origin: 'کالیفرنیا، آمریکا', name: 'دبل اسمَش برگر آمریکایی با چدار', description: 'دو لایه گوشت تازه گریل، پنیر چدار ذوب‌شده و سس کارامل-بیکن در نان بریوش', price: 485000, is_available: true, image: 'images/double-smash-burger-dark.webp', ingredients: ['گوشت گوساله', 'پنیر چدار', 'نان بریوش'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'rn-24', category_id: 'brunch', origin: 'نیویورک', name: 'رپ مرغ گریل‌شده و سبزیجات تازه', description: 'تورتیلای برشته‌شده پر از سینه مرغ گریل، اسفناج و سس خردل سبک', price: 325000, is_available: true, image: 'images/grilled-chicken-fitness-wrap.webp', ingredients: ['نان تورتیلا', 'مرغ گریل', 'سبزیجات'], allergens: ['گلوتن'] },
+          { id: 'rn-25', category_id: 'brunch', origin: 'آمریکا', name: 'ودج سیب‌زمینی تنوری با رزماری', description: 'قاچ‌های سیب‌زمینی برشته با پوست، نمک دریایی و سس دیپ سیر', price: 225000, is_available: true, image: 'images/rosemary-potato-wedges.webp', ingredients: ['سیب‌زمینی', 'رزماری', 'سس سیر'], allergens: [] },
+
+          // 5. World Bowls & Mains (5)
+          { id: 'rn-26', category_id: 'bowls', origin: 'سراسر جهان', name: 'کاسه کینوا، مرغ گریل و آووکادو', description: 'کینوای سه‌رنگ، فیله مرغ زعفرانی-لیمویی، گوجه گیلاسی، آووکادو و هویج تازه', price: 410000, is_featured: true, is_available: true, image: 'images/chicken-quinoa-protein-bowl.webp', ingredients: ['کینوا', 'فیله مرغ', 'آووکادو', 'گوجه گیلاسی'], allergens: [] },
+          { id: 'rn-27', category_id: 'bowls', origin: 'نروژ', name: 'فیله سالمون گریل‌شده با مارچوبه', description: 'سالمون گریل با پوست برشته، مارچوبه سبز و لیموی تازه', price: 860000, is_available: true, image: 'images/grilled-salmon-asparagus.webp', ingredients: ['فیله سالمون', 'مارچوبه', 'لیمو'], allergens: ['ماهی'] },
+          { id: 'rn-28', category_id: 'bowls', origin: 'کلاسیک باریستا', name: 'استیک سینه مرغ با سبزیجات تنوری', description: 'سینه مرغ مرینیت‌شده با رزماری و بشقاب کامل سبزیجات گریل', price: 435000, is_available: true, image: 'images/chicken-steak-grilled-plate-vegetables-1.webp', ingredients: ['سینه مرغ', 'سبزیجات کبابی'], allergens: [] },
+          { id: 'rn-29', category_id: 'bowls', origin: 'شمال اروپا', name: 'کاسه ماست یونانی، چیا و توت', description: 'پودینگ چیا و ماست یونانی با مغز بادام بوداده و توت‌های قرمز', price: 245000, is_available: true, image: 'images/chia-berry-yogurt-bowl.webp', ingredients: ['ماست یونانی', 'دانه چیا', 'توت', 'بادام'], allergens: ['لبنیات', 'مغزها'] },
+          { id: 'rn-30', category_id: 'bowls', origin: 'آمریکا', name: 'بشقاب برگر کلاسیک و آنیون رینگ', description: 'برگر گوشت ذغالی با حلقه‌های پیاز سوخاری ترد و سیب‌زمینی سرخ‌کرده', price: 515000, is_available: true, image: 'images/burger-onion-rings-feast.webp', ingredients: ['گوشت گوساله', 'حلقه‌های پیاز', 'سیب‌زمینی'], allergens: ['گلوتن', 'لبنیات'] },
+
+          // 6. World Desserts (6)
+          { id: 'rn-31', category_id: 'desserts', origin: 'پاریس، فرانسه', name: 'بشقاب ماکارون‌های رنگارنگ فرانسوی', description: '۶ عدد ماکارون ترد و نرم با طعم‌های پسته، کارامل نمکی، تمشک، وانیل و بلوبری', price: 285000, is_available: true, image: 'images/french-macarons-plate.webp', ingredients: ['آرد بادام', 'سفیده تخم‌مرغ', 'گاناش طعم‌دار'], allergens: ['مغزها', 'تخم‌مرغ', 'لبنیات'] },
+          { id: 'rn-32', category_id: 'desserts', origin: 'ترویزو، ایتالیا', name: 'تیرامیسوی اصیل ایتالیایی', description: 'بیسکویت لیدی‌فینگر، اسپرسوی تازه و کرم لطیف ماسکارپونه با پودر کاکائو', price: 245000, is_available: true, image: 'images/tiramisu-italian-dessert-slice-cocoa-pla-1.webp', ingredients: ['ماسکارپونه', 'اسپرسو', 'پودر کاکائو'], allergens: ['گلوتن', 'لبنیات', 'تخم‌مرغ'] },
+          { id: 'rn-33', category_id: 'desserts', origin: 'لندن / کافه', name: 'کیک هویج و گردو با کرم چیز', description: 'اسلایس کیک مرطوب هویج و دارچین با روکش پنیر خامه‌ای و گردو', price: 215000, is_available: true, image: 'images/carrot-cake-slice-cream-frosting-cafe-pl-2.webp', ingredients: ['هویج', 'گردو', 'دارچین', 'کرم چیز'], allergens: ['گلوتن', 'مغزها', 'لبنیات'] },
+          { id: 'rn-34', category_id: 'desserts', origin: 'جنوب آمریکا', name: 'کیک ردولوت مخملی', description: 'اسلایس کیک مخمل قرمز با لایه‌های کرم پنیری سبک وانیلی', price: 235000, is_available: true, image: 'images/red-velvet-cake-slice-cream-cheese-frost-2.webp', ingredients: ['کاکائو سبک', 'باترمیلک', 'کرم چیز'], allergens: ['گلوتن', 'لبنیات', 'تخم‌مرغ'] },
+          { id: 'rn-35', category_id: 'desserts', origin: 'مدیترانه شرقی', name: 'باقلوای پسته دست‌پیچ عسلی', description: 'خمیر فیلو لایه‌لایه و ترد با مغز پسته آسیاب‌شده و شهد گلاب', price: 240000, is_available: true, image: 'images/baklava-pistachio-layered-pastry-plate-1.webp', ingredients: ['خمیر فیلو', 'پسته', 'گلاب'], allergens: ['گلوتن', 'مغزها'] },
+          { id: 'rn-36', category_id: 'desserts', origin: 'اسکاندیناوی', name: 'سینامون رول تازه با لعاب وانیلی', description: 'رول دارچینی نرم و گرم پخت روز با گلیز وانیل و شکر قهوه‌ای', price: 185000, is_available: true, image: 'images/cinnamon-roll-pastry-glaze-cafe-plate-ph-1.webp', ingredients: ['دارچین', 'کره', 'وانیل'], allergens: ['گلوتن', 'لبنیات'] },
+
+          // 7. World Drinks & Coffee (6)
+          { id: 'rn-37', category_id: 'drinks', origin: 'اوجی، ژاپن', name: 'ماچا لاته دست‌ساز ژاپنی', description: 'پودر ماچای سبز مراسمی ژاپن با شیر بخارداده‌شده مخملی', price: 175000, is_available: true, image: 'images/matcha-latte-cup-pexels-stockcake-2.webp', ingredients: ['ماچای ژاپنی', 'شیر تازه'], allergens: ['لبنیات'] },
+          { id: 'rn-38', category_id: 'drinks', origin: 'ایتالیا / سرد', name: 'آیس لاته کارامل سه‌لایه', description: 'اسپرسو دبل شات، شیر سرد، یخ و لایه‌بندی کارامل ملایم', price: 165000, is_available: true, image: 'images/iced-latte-coffee-cold-glass-layered-mil-1.webp', ingredients: ['اسپرسو', 'شیر سرد'], allergens: ['لبنیات'] },
+          { id: 'rn-39', category_id: 'drinks', origin: 'استانبول، ترکیه', name: 'قهوه ترک اصیل در فنجان سنتی', description: 'قهوه ریزآسیاب‌شده دم‌کشیده در جذوه مسی با کف غلیظ و راحت‌الحلقوم', price: 135000, is_available: true, image: 'images/turkish-coffee-cup-saucer-traditional-1.webp', ingredients: ['قهوه ترک', 'هل اختیاری'], allergens: [] },
+          { id: 'rn-40', category_id: 'drinks', origin: 'کافه تخصصی', name: 'لاته آرت اسپشیالتی عربیکا', description: 'دانه تک‌خاستگاه اتیوپی با عطر گل و فندق در شیر ابریشمی', price: 145000, is_available: true, image: 'images/specialty-coffee-latte-art-minimal-cafe--1.webp', ingredients: ['قهوه تخصصی', 'شیر'], allergens: ['لبنیات'] },
+          { id: 'rn-41', category_id: 'drinks', origin: 'فصل تازه', name: 'آب پرتقال تازه فشارسرد', description: 'آب‌پرتقال ۱۰۰٪ طبیعی بدون شکر و مواد افزودنی', price: 155000, is_available: true, image: 'images/fresh-orange-juice-glass.webp', ingredients: ['پرتقال تازه'], allergens: [] },
+          { id: 'rn-42', category_id: 'drinks', origin: 'بار استوایی', name: 'اسموتی میوه‌های تازه استوایی', description: 'ترکیب انبه، توت‌فرنگی، موز و آب‌میوه تازه فصل', price: 185000, is_available: true, image: 'images/fresh-juice-smoothie-colorful-glass-phot-1.webp', ingredients: ['انبه', 'توت‌فرنگی', 'موز'], allergens: [] }
+        ]
+      };
+
+      function normalize(raw) {
+        var src = (raw && typeof raw === 'object') ? raw : defaultData;
+        var rest = src.restaurant || defaultData.restaurant;
+        var rawCats = Array.isArray(src.categories) ? src.categories : [];
+        var rawProds = Array.isArray(src.products) ? src.products : null;
+        var categories = [];
+        var products = [];
+
+        if (rawCats.length && rawCats.some(function (c) { return Array.isArray(c.products); })) {
+          rawCats.forEach(function (c, i) {
+            var cid = c.id !== undefined ? c.id : ('cat-' + i);
+            categories.push({ id: cid, name: c.name || 'دسته‌بندی', description: c.description || '' });
+            (c.products || []).forEach(function (p) {
+              products.push(Object.assign({}, p, { category_id: cid }));
+            });
+          });
+        } else {
+          categories = rawCats.length ? rawCats : defaultData.categories;
+          products = rawProds || defaultData.products;
+        }
+        return {
+          restaurant: {
+            name: rest.name || defaultData.restaurant.name,
+            tagline: rest.tagline || rest.description || defaultData.restaurant.tagline,
+            hours: rest.hours || rest.working_hours || defaultData.restaurant.hours,
+            phone: rest.phone || defaultData.restaurant.phone,
+            address: rest.address || defaultData.restaurant.address,
+            currency: rest.currency || 'تومان'
+          },
+          categories: categories,
+          products: products
+        };
+      }
+
+      var data = normalize(window.__MENU_DATA__);
+      var currency = data.restaurant.currency || 'تومان';
+      var byId = Object.create(null);
+      data.products.forEach(function (p) { byId[String(p.id)] = p; });
+
+      function getAccent(catId, idx) {
+        return ACCENT_MAP[String(catId)] || CYCLE_ACCENTS[idx % CYCLE_ACCENTS.length];
+      }
+      var catAccentMap = Object.create(null);
+      data.categories.forEach(function (c, i) { catAccentMap[String(c.id)] = getAccent(c.id, i); });
+
+      document.title = data.restaurant.name + ' — منوی دیجیتال';
+      document.getElementById('rnBrandName').textContent = data.restaurant.name;
+      document.getElementById('rnBrandTagline').textContent = data.restaurant.tagline;
+      document.getElementById('rnFloatCount').textContent = faNum(data.products.length) + ' طعم اصیل در یک منو';
+
+      var metas = [];
+      if (data.restaurant.hours) metas.push('<span>ساعت سرو: ' + esc(data.restaurant.hours) + '</span>');
+      if (data.restaurant.phone) metas.push('<span>تلفن: ' + esc(data.restaurant.phone) + '</span>');
+      if (data.restaurant.address) metas.push('<span>' + esc(data.restaurant.address) + '</span>');
+      document.getElementById('rnMetaLine').innerHTML = metas.join('');
+
+      // Spotlight
+      var featured = data.products.filter(function (p) { return p.is_featured || p.featured; });
+      if (!featured.length) featured = data.products.slice(0, 3);
+      featured = featured.slice(0, 3);
+
+      var spotSec = document.getElementById('rnSpotlightSection');
+      var spotGrid = document.getElementById('rnSpotGrid');
+      if (!featured.length) {
+        spotSec.style.display = 'none';
+      } else {
+        spotGrid.innerHTML = featured.map(function (item) {
+          var avail = item.is_available !== false && item.available !== false;
+          var acc = catAccentMap[String(item.category_id)] || '#D64E33';
+          var media = item.image
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="eager" decoding="async">'
+            : noImgSvg(item.name);
+          var badgeText = item.origin ? esc(item.origin) : (avail ? 'منتخب سرآشپز' : 'ناموجود');
+          return '<button type="button" class="rn-spot-card rn-reveal' + (avail ? '' : ' is-unavailable') + '" style="--cat-accent:' + acc + '" data-item-id="' + esc(item.id) + '">' +
+            '<div class="rn-spot-media">' + media + '<span class="rn-origin-tag">' + badgeText + '</span></div>' +
+            '<div class="rn-spot-body">' +
+              '<h3 class="rn-spot-name">' + esc(item.name) + '</h3>' +
+              '<p class="rn-spot-desc">' + esc(item.description || '') + '</p>' +
+              '<div class="rn-card-foot">' +
+                '<span class="rn-price">' + faNum(item.price) + '<small>' + esc(currency) + '</small></span>' +
+                '<span style="font-size:0.74rem;color:var(--rn-ink-soft)">جزئیات ←</span>' +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      // Nav & Categories
+      var navEl = document.getElementById('rnNav');
+      var rootEl = document.getElementById('rnMenuRoot');
+      var navArr = [];
+      var secArr = [];
+
+      data.categories.forEach(function (cat, idx) {
+        var items = data.products.filter(function (p) { return String(p.category_id) === String(cat.id); });
+        if (!items.length) return;
+        var acc = getAccent(cat.id, idx);
+        var secId = 'rn-cat-' + esc(cat.id);
+
+        navArr.push(
+          '<button type="button" class="rn-nav-btn' + (navArr.length === 0 ? ' is-active' : '') + '" style="--cat-accent:' + acc + '" data-target="' + secId + '">' +
+            '<span class="rn-dot" style="background:' + acc + '"></span>' +
+            '<span>' + esc(cat.name) + '</span>' +
+            '<span class="rn-nav-count">' + faNum(items.length) + '</span>' +
+          '</button>'
+        );
+
+        var cards = items.map(function (item) {
+          var avail = item.is_available !== false && item.available !== false;
+          var img = item.image
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" decoding="async">'
+            : noImgSvg(item.name);
+          return '<button type="button" class="rn-item-card rn-reveal' + (avail ? '' : ' is-unavailable') + '" style="--cat-accent:' + acc + '" data-item-id="' + esc(item.id) + '">' +
+            '<div class="rn-item-thumb">' + img + '</div>' +
+            '<div class="rn-item-body">' +
+              '<div>' +
+                '<div class="rn-item-head">' +
+                  '<h3 class="rn-item-name">' + esc(item.name) + '</h3>' +
+                  (item.origin ? '<span class="rn-origin-pill">' + esc(item.origin) + '</span>' : '') +
+                '</div>' +
+                '<p class="rn-item-desc">' + esc(item.description || '') + '</p>' +
+              '</div>' +
+              '<div class="rn-item-foot">' +
+                '<span class="rn-price">' + faNum(item.price) + '<small>' + esc(currency) + '</small></span>' +
+                (!avail ? '<span class="rn-badge-out">ناموجود</span>' : '<span style="font-size:0.72rem;color:var(--rn-ink-soft)">مشاهده ←</span>') +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        secArr.push(
+          '<section class="rn-cat-section" id="' + secId + '" style="--cat-accent:' + acc + '">' +
+            '<div class="rn-section-header">' +
+              '<div class="rn-section-title-box">' +
+                '<span class="rn-band-pill"></span>' +
+                '<div>' +
+                  '<h2 class="rn-section-title">' + esc(cat.name) + '</h2>' +
+                  (cat.description ? '<p class="rn-section-desc">' + esc(cat.description) + '</p>' : '') +
+                '</div>' +
+              '</div>' +
+              '<span class="rn-section-desc">' + faNum(items.length) + ' غذا</span>' +
+            '</div>' +
+            '<div class="rn-items-grid">' + cards + '</div>' +
+          '</section>'
+        );
+      });
+
+      if (!secArr.length) {
+        rootEl.innerHTML = '<div class="rn-empty">در حال حاضر موردی در منو ثبت نشده است.</div>';
+      } else {
+        navEl.innerHTML = navArr.join('');
+        rootEl.innerHTML = secArr.join('');
+      }
+
+      document.getElementById('rnFooter').innerHTML =
+        '<div><strong>' + esc(data.restaurant.name) + '</strong> — منوی دیجیتال نمایشی</div>' +
+        '<div>' + esc(data.restaurant.address || '') + (data.restaurant.phone ? ' | ' + esc(data.restaurant.phone) : '') + '</div>';
+
+      // Nav & Hero chips scroll
+      navEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.rn-nav-btn');
+        if (!btn) return;
+        navEl.querySelectorAll('.rn-nav-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var sec = document.getElementById(btn.getAttribute('data-target'));
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.querySelectorAll('[data-jump]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var target = document.getElementById(chip.getAttribute('data-jump'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Reveal observer
+      var reveals = document.querySelectorAll('.rn-reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el, i) {
+          el.style.transitionDelay = Math.min((i % 8) * 32, 190) + 'ms';
+          io.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Modal
+      var modal = document.getElementById('rnModal');
+      var modalBox = document.getElementById('rnModalBox');
+      var modalMedia = document.getElementById('rnModalMedia');
+      var modalTitle = document.getElementById('rnModalTitle');
+      var modalPrice = document.getElementById('rnModalPrice');
+      var modalDesc = document.getElementById('rnModalDesc');
+      var modalTags = document.getElementById('rnModalTags');
+      var modalNote = document.getElementById('rnModalNote');
+
+      function openModal(item) {
+        if (!item) return;
+        var avail = item.is_available !== false && item.available !== false;
+        var acc = catAccentMap[String(item.category_id)] || '#D64E33';
+        modalBox.style.borderTopColor = acc;
+        modalPrice.style.color = acc;
+
+        modalMedia.innerHTML = item.image
+          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '">'
+          : noImgSvg(item.name);
+        modalTitle.textContent = item.name || '';
+        modalPrice.innerHTML = faNum(item.price) + '<small>' + esc(currency) + '</small>';
+        modalDesc.textContent = item.description || '';
+
+        var tags = [];
+        if (item.origin) tags.push('<span class="rn-tag">خاستگاه: ' + esc(item.origin) + '</span>');
+        if (!avail) tags.push('<span class="rn-badge-out">ناموجود</span>');
+        if (Array.isArray(item.ingredients)) {
+          item.ingredients.forEach(function (ing) { tags.push('<span class="rn-tag">' + esc(ing) + '</span>'); });
+        }
+        if (Array.isArray(item.allergens)) {
+          item.allergens.forEach(function (al) { tags.push('<span class="rn-tag is-al">حساسیت‌زا: ' + esc(al) + '</span>'); });
+        }
+        modalTags.innerHTML = tags.join('');
+        modalNote.textContent = avail
+          ? 'این صفحه صرفاً برای مشاهده منو در رستوران و انتخاب حضوری طراحی شده است.'
+          : 'این محصول در حال حاضر موجود نیست.';
+        modal.classList.add('is-open');
+      }
+
+      function closeModal() { modal.classList.remove('is-open'); }
+
+      document.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-item-id]');
+        if (card) openModal(byId[card.getAttribute('data-item-id')]);
+      });
+      document.getElementById('rnModalClose').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -1,3 +1,47 @@
+(function(){
+  function esc(v){
+    if(v===null||v===undefined)return '';
+    return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  window.__THEME_ESC__ = esc;
+  if (window.__MENU_DATA__ && window.__MENU_DATA__.restaurant) {
+    var d = window.__MENU_DATA__;
+    var r = d.restaurant || {};
+    var cats = Array.isArray(d.categories) ? d.categories : [];
+    var settings = d.settings || {};
+    window.RESTAURANT = {
+      name: r.name || 'منوی دیجیتال',
+      tagline: r.description || '',
+      phone: r.phone || '',
+      hours: typeof r.working_hours === 'string' ? r.working_hours : (r.hours || ''),
+      address: r.address || '',
+      instagram: r.instagram || '',
+      currency: settings.currency || 'تومان'
+    };
+    window.CATEGORIES = cats.map(function(c){
+      return { id: String(c.id), name: esc(c.name || ''), description: esc(c.description || ''), icon: 'grid', image: c.image ? esc(c.image) : null };
+    });
+    var list = [];
+    cats.forEach(function(c){
+      (c.products || []).forEach(function(p){
+        list.push({
+          id: String(p.id),
+          category_id: String(c.id),
+          name: esc(p.name || ''),
+          description: esc(p.description || ''),
+          price: Number(p.price || 0),
+          available: p.is_available !== undefined ? Boolean(Number(p.is_available)) : true,
+          featured: Boolean(Number(p.is_featured || 0)),
+          photo: p.image ? esc(p.image) : null,
+          ingredients: Array.isArray(p.ingredients) ? p.ingredients.map(esc) : [],
+          allergens: Array.isArray(p.allergens) ? p.allergens.map(esc) : []
+        });
+      });
+    });
+    window.PRODUCTS = list;
+  }
+})();
+
 /**
  * Standard Product Data Contract
  * ==========================================
@@ -10,8 +54,8 @@
  * - restaurant: اطلاعات رستوران
  */
 
-const RESTAURANT = {
-  name: 'کافه آتلیه',
+var RESTAURANT = window.RESTAURANT || {
+  name: 'کافه رستوران نوبهار',
   tagline: 'قهوه تخصصی از بهترین دانه‌ها',
   phone: '۰۲۱-۱۲۳۴۵۶۷۸',
   hours: 'هر روز ۸:۰۰ تا ۲۳:۰۰',
@@ -20,7 +64,7 @@ const RESTAURANT = {
   currency: 'تومان'
 };
 
-const CATEGORIES = [
+var CATEGORIES = window.CATEGORIES || [
   { id: 'hot-coffee', name: 'قهوه گرم', icon: 'coffee' },
   { id: 'iced-coffee', name: 'قهوه سرد', icon: 'iced-coffee' },
   { id: 'tea', name: 'چای و دمنوش', icon: 'tea' },
@@ -47,11 +91,11 @@ const CATEGORIES = [
 
 /**
  * @typedef {Object} Variant
- * @property {string} label - نام تغییر (مثلاً 'Large')
+ * @property {string} label - نام تغییر (مثلاً 'سایز بزرگ')
  * @property {number} price_delta - تفاوت قیمت (می‌تواند منفی باشد)
  */
 
-const PRODUCTS = [
+var PRODUCTS = window.PRODUCTS || [
   // ===== قهوه گرم (12 محصول) =====
   {
     id: 'espresso',
@@ -87,7 +131,7 @@ const PRODUCTS = [
     price: 110000,
     available: true,
     featured: true,
-    photo: 'images/turkish-coffee-cup-saucer-traditional-3.jpg',
+    photo: 'images/turkish-coffee-cup-saucer-traditional-1.webp',
     photo_verdict: 'close',
     ingredients: ['دانه قهوه عربیکا', 'آب'],
     allergens: []
@@ -100,7 +144,7 @@ const PRODUCTS = [
     price: 150000,
     available: true,
     featured: true,
-    photo: 'images/specialty-coffee-latte-art-minimal-cafe--1.jpg',
+    photo: 'images/specialty-coffee-latte-art-minimal-cafe--1.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر'],
     allergens: ['milk']
@@ -113,7 +157,7 @@ const PRODUCTS = [
     price: 150000,
     available: true,
     featured: false,
-    photo: 'images/specialty-coffee-latte-art-minimal-cafe--2.png',
+    photo: 'images/cappuccino-art-cafe.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر'],
     allergens: ['milk']
@@ -126,7 +170,7 @@ const PRODUCTS = [
     price: 155000,
     available: true,
     featured: false,
-    photo: 'images/specialty-coffee-latte-art-minimal-cafe--3.jpg',
+    photo: 'images/specialty-coffee-latte-art-minimal-cafe--3.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر'],
     allergens: ['milk']
@@ -139,7 +183,7 @@ const PRODUCTS = [
     price: 170000,
     available: true,
     featured: false,
-    photo: 'images/specialty-coffee-latte-art-minimal-cafe--4.jpg',
+    photo: 'images/specialty-coffee-latte-art-minimal-cafe--4.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر', 'شکلات'],
     allergens: ['milk']
@@ -152,7 +196,7 @@ const PRODUCTS = [
     price: 175000,
     available: true,
     featured: true,
-    photo: 'images/specialty-coffee-latte-art-minimal-cafe--5.jpg',
+    photo: 'images/specialty-coffee-latte-art-minimal-cafe--5.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر', 'وانیل', 'کارامل'],
     allergens: ['milk']
@@ -165,7 +209,7 @@ const PRODUCTS = [
     price: 165000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/specialty-coffee-latte-art-minimal-cafe--3.webp',
     photo_verdict: 'missing',
     ingredients: ['دانه قهوه', 'شیر', 'وانیل'],
     allergens: ['milk']
@@ -178,7 +222,7 @@ const PRODUCTS = [
     price: 120000,
     available: true,
     featured: false,
-    photo: 'images/turkish-coffee-cup-saucer-traditional-4.jpg',
+    photo: 'images/turkish-coffee-cup-saucer-traditional-4.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'آب', 'هل'],
     allergens: []
@@ -191,7 +235,7 @@ const PRODUCTS = [
     price: 140000,
     available: true,
     featured: false,
-    photo: 'images/turkish-coffee-cup-saucer-traditional-5.jpg',
+    photo: 'images/turkish-coffee-cup-saucer-traditional-4.webp',
     photo_verdict: 'close',
     ingredients: ['دانه قهوه', 'آب'],
     allergens: []
@@ -204,7 +248,7 @@ const PRODUCTS = [
     price: 155000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/hot-chocolate-mug-whipped-cream-cocoa-ca-1.webp',
     photo_verdict: 'missing',
     ingredients: ['شکلات', 'شیر', 'خامه'],
     allergens: ['milk']
@@ -219,7 +263,7 @@ const PRODUCTS = [
     price: 130000,
     available: true,
     featured: true,
-    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-1.jpg',
+    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-1.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'آب', 'یخ'],
     allergens: []
@@ -232,7 +276,7 @@ const PRODUCTS = [
     price: 160000,
     available: true,
     featured: true,
-    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-2.jpg',
+    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-2.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر', 'یخ'],
     allergens: ['milk']
@@ -245,7 +289,7 @@ const PRODUCTS = [
     price: 180000,
     available: true,
     featured: false,
-    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-3.jpg',
+    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-3.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر', 'شکلات', 'یخ'],
     allergens: ['milk']
@@ -258,7 +302,7 @@ const PRODUCTS = [
     price: 185000,
     available: true,
     featured: true,
-    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-4.jpg',
+    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-5.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر', 'کارامل', 'یخ'],
     allergens: ['milk']
@@ -271,7 +315,7 @@ const PRODUCTS = [
     price: 165000,
     available: true,
     featured: false,
-    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-5.jpg',
+    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-5.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'آب'],
     allergens: []
@@ -284,7 +328,7 @@ const PRODUCTS = [
     price: 170000,
     available: true,
     featured: false,
-    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg',
+    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-1.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر', 'یخ', 'خامه'],
     allergens: ['milk']
@@ -297,7 +341,7 @@ const PRODUCTS = [
     price: 175000,
     available: true,
     featured: false,
-    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-2.jpg',
+    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-2.webp',
     photo_verdict: 'exact',
     ingredients: ['دانه قهوه', 'شیر', 'وانیل', 'یخ'],
     allergens: ['milk']
@@ -310,7 +354,7 @@ const PRODUCTS = [
     price: 175000,
     available: true,
     featured: false,
-    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-3.jpg',
+    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-3.webp',
     photo_verdict: 'close',
     ingredients: ['دانه قهوه', 'آب تونیک', 'یخ'],
     allergens: []
@@ -323,7 +367,7 @@ const PRODUCTS = [
     price: 185000,
     available: true,
     featured: false,
-    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-5.jpg',
+    photo: 'images/iced-mocha-coffee-drink-whipped-cream-pl-5.webp',
     photo_verdict: 'close',
     ingredients: ['دانه قهوه', 'بستنی وانیل'],
     allergens: ['milk', 'egg']
@@ -336,7 +380,7 @@ const PRODUCTS = [
     price: 195000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/iced-latte-coffee-cold-glass-layered-mil-2.webp',
     photo_verdict: 'missing',
     ingredients: ['دانه قهوه', 'آب'],
     allergens: []
@@ -351,7 +395,7 @@ const PRODUCTS = [
     price: 65000,
     available: true,
     featured: false,
-    photo: 'images/saffron-tea-persian-glass-cup-1.jpg',
+    photo: 'images/saffron-tea-persian-glass-cup-1.webp',
     photo_verdict: 'close',
     ingredients: ['چای سیاه', 'آب'],
     allergens: []
@@ -364,7 +408,7 @@ const PRODUCTS = [
     price: 75000,
     available: true,
     featured: false,
-    photo: 'images/saffron-tea-persian-glass-cup-2.jpg',
+    photo: 'images/saffron-tea-persian-glass-cup-2.webp',
     photo_verdict: 'close',
     ingredients: ['چای سبز', 'آب'],
     allergens: []
@@ -377,7 +421,7 @@ const PRODUCTS = [
     price: 95000,
     available: true,
     featured: true,
-    photo: 'images/saffron-tea-persian-glass-cup-3.jpg',
+    photo: 'images/saffron-tea-persian-glass-cup-4.webp',
     photo_verdict: 'close',
     ingredients: ['چای سیاه', 'شیر', 'زنجبیل', 'دارچین'],
     allergens: ['milk']
@@ -390,7 +434,7 @@ const PRODUCTS = [
     price: 70000,
     available: true,
     featured: false,
-    photo: 'images/saffron-tea-persian-glass-cup-4.jpg',
+    photo: 'images/saffron-tea-persian-glass-cup-4.webp',
     photo_verdict: 'close',
     ingredients: ['بابونه', 'آب'],
     allergens: []
@@ -403,7 +447,7 @@ const PRODUCTS = [
     price: 70000,
     available: true,
     featured: false,
-    photo: 'images/saffron-tea-persian-glass-cup-5.jpg',
+    photo: 'images/saffron-tea-persian-glass-cup-5.webp',
     photo_verdict: 'close',
     ingredients: ['به‌لیمو', 'آب'],
     allergens: []
@@ -416,7 +460,7 @@ const PRODUCTS = [
     price: 75000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/saffron-tea-persian-glass-cup-2.webp',
     photo_verdict: 'missing',
     ingredients: ['چای', 'نعنا'],
     allergens: []
@@ -429,7 +473,7 @@ const PRODUCTS = [
     price: 120000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/matcha-latte-cup-pexels-stockcake-2.webp',
     photo_verdict: 'missing',
     ingredients: ['ماچا', 'شیر'],
     allergens: ['milk']
@@ -442,7 +486,7 @@ const PRODUCTS = [
     price: 125000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/matcha-latte-cup-pexels-stockcake-3.webp',
     photo_verdict: 'missing',
     ingredients: ['ماچا', 'شیر', 'یخ'],
     allergens: ['milk']
@@ -455,7 +499,7 @@ const PRODUCTS = [
     price: 85000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/fresh-mint-lemonade-glass.webp',
     photo_verdict: 'missing',
     ingredients: ['چای', 'لیمو', 'یخ'],
     allergens: []
@@ -468,7 +512,7 @@ const PRODUCTS = [
     price: 90000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/saffron-tea-persian-glass-cup-5.webp',
     photo_verdict: 'missing',
     ingredients: ['چای', 'هلو', 'یخ'],
     allergens: []
@@ -483,7 +527,7 @@ const PRODUCTS = [
     price: 110000,
     available: true,
     featured: true,
-    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-1.jpg',
+    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-3.webp',
     photo_verdict: 'exact',
     ingredients: ['توت‌فرنگی', 'ماست', 'عسل'],
     allergens: ['milk']
@@ -496,7 +540,7 @@ const PRODUCTS = [
     price: 115000,
     available: true,
     featured: false,
-    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-2.jpg',
+    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-5.webp',
     photo_verdict: 'exact',
     ingredients: ['انبه', 'شیر نارگیل'],
     allergens: []
@@ -509,7 +553,7 @@ const PRODUCTS = [
     price: 120000,
     available: true,
     featured: false,
-    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-3.jpg',
+    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-3.webp',
     photo_verdict: 'exact',
     ingredients: ['موز', 'کره بادام‌زمینی', 'شیر'],
     allergens: ['peanut', 'milk']
@@ -522,7 +566,7 @@ const PRODUCTS = [
     price: 115000,
     available: true,
     featured: false,
-    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-4.jpg',
+    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-4.webp',
     photo_verdict: 'exact',
     ingredients: ['توت‌فرنگی', 'بلوبری', 'ماست'],
     allergens: ['milk']
@@ -535,7 +579,7 @@ const PRODUCTS = [
     price: 125000,
     available: true,
     featured: false,
-    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-5.jpg',
+    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-5.webp',
     photo_verdict: 'close',
     ingredients: ['بستنی شکلات', 'شیر'],
     allergens: ['milk']
@@ -548,7 +592,7 @@ const PRODUCTS = [
     price: 120000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/vanilla-milkshake-whipped-cream-pexels-s-2.webp',
     photo_verdict: 'missing',
     ingredients: ['بستنی وانیل', 'شیر'],
     allergens: ['milk']
@@ -561,7 +605,7 @@ const PRODUCTS = [
     price: 120000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/fresh-juice-smoothie-colorful-glass-phot-3.webp',
     photo_verdict: 'missing',
     ingredients: ['بستنی توت‌فرنگی', 'شیر'],
     allergens: ['milk']
@@ -574,8 +618,8 @@ const PRODUCTS = [
     price: 85000,
     available: true,
     featured: false,
-    photo: null,
-    photo_verdict: 'missing',
+    photo: 'images/fresh-orange-juice-glass.webp',
+    photo_verdict: 'exact',
     ingredients: ['پرتقال'],
     allergens: []
   },
@@ -587,8 +631,8 @@ const PRODUCTS = [
     price: 95000,
     available: true,
     featured: false,
-    photo: null,
-    photo_verdict: 'missing',
+    photo: 'images/fresh-pomegranate-juice-glass.webp',
+    photo_verdict: 'exact',
     ingredients: ['انار'],
     allergens: []
   },
@@ -600,8 +644,8 @@ const PRODUCTS = [
     price: 75000,
     available: true,
     featured: false,
-    photo: null,
-    photo_verdict: 'missing',
+    photo: 'images/fresh-mint-lemonade-glass.webp',
+    photo_verdict: 'exact',
     ingredients: ['لیمو', 'نعنا', 'شکر'],
     allergens: []
   },
@@ -613,7 +657,7 @@ const PRODUCTS = [
     price: 95000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/mojito-lime-mint-drink-glass-cafe-photog-1.webp',
     photo_verdict: 'missing',
     ingredients: ['لیمو', 'نعنا', 'سودا'],
     allergens: []
@@ -628,7 +672,7 @@ const PRODUCTS = [
     price: 245000,
     available: true,
     featured: true,
-    photo: 'images/avocado-toast-egg-poached-sourdough-plat-1.jpg',
+    photo: 'images/avocado-toast-egg-poached-sourdough-plat-1.webp',
     photo_verdict: 'exact',
     ingredients: ['تخم‌مرغ', 'بیکن', 'لوبیا', 'نان', 'گوجه'],
     allergens: ['gluten', 'egg']
@@ -641,7 +685,7 @@ const PRODUCTS = [
     price: 135000,
     available: true,
     featured: false,
-    photo: 'images/avocado-toast-egg-poached-sourdough-plat-2.png',
+    photo: 'images/avocado-toast-egg-poached-sourdough-plat-2.webp',
     photo_verdict: 'exact',
     ingredients: ['تخم‌مرغ', 'گوجه', 'پیاز'],
     allergens: ['egg']
@@ -654,7 +698,7 @@ const PRODUCTS = [
     price: 145000,
     available: true,
     featured: false,
-    photo: 'images/avocado-toast-egg-poached-sourdough-plat-3.jpg',
+    photo: 'images/avocado-toast-egg-poached-sourdough-plat-3.webp',
     photo_verdict: 'exact',
     ingredients: ['تخم‌مرغ', 'قارچ', 'پنیر'],
     allergens: ['egg', 'milk']
@@ -667,7 +711,7 @@ const PRODUCTS = [
     price: 95000,
     available: true,
     featured: false,
-    photo: 'images/avocado-toast-egg-poached-sourdough-plat-4.jpg',
+    photo: 'images/avocado-toast-egg-poached-sourdough-plat-4.webp',
     photo_verdict: 'exact',
     ingredients: ['تخم‌مرغ', 'نان', 'کره'],
     allergens: ['egg', 'gluten']
@@ -680,7 +724,7 @@ const PRODUCTS = [
     price: 195000,
     available: true,
     featured: true,
-    photo: 'images/avocado-toast-egg-poached-sourdough-plat-5.jpg',
+    photo: 'images/avocado-toast-egg-poached-sourdough-plat-5.webp',
     photo_verdict: 'exact',
     ingredients: ['تخم‌مرغ', 'ژامبون', 'سس هلندز', 'نان انگلیسی'],
     allergens: ['egg', 'gluten', 'milk']
@@ -693,7 +737,7 @@ const PRODUCTS = [
     price: 145000,
     available: true,
     featured: true,
-    photo: 'images/pancake-stack-syrup-butter-breakfast-pla-1.jpg',
+    photo: 'images/pancake-stack-syrup-butter-breakfast-pla-2.webp',
     photo_verdict: 'exact',
     ingredients: ['آرد', 'شیر', 'تخم‌مرغ', 'کره', 'شربت افرا'],
     allergens: ['gluten', 'egg', 'milk']
@@ -706,8 +750,8 @@ const PRODUCTS = [
     price: 155000,
     available: true,
     featured: false,
-    photo: 'images/pancake-stack-syrup-butter-breakfast-pla-2.jpg',
-    photo_verdict: 'close',
+    photo: 'images/belgian-waffle-berries.webp',
+    photo_verdict: 'exact',
     ingredients: ['آرد', 'شیر', 'تخم‌مرغ', 'توت', 'خامه'],
     allergens: ['gluten', 'egg', 'milk']
   },
@@ -719,7 +763,7 @@ const PRODUCTS = [
     price: 135000,
     available: true,
     featured: false,
-    photo: 'images/pancake-stack-syrup-butter-breakfast-pla-3.jpg',
+    photo: 'images/pancake-stack-syrup-butter-breakfast-pla-3.webp',
     photo_verdict: 'close',
     ingredients: ['نان', 'تخم‌مرغ', 'شیر', 'دارچین'],
     allergens: ['gluten', 'egg', 'milk']
@@ -732,7 +776,7 @@ const PRODUCTS = [
     price: 85000,
     available: true,
     featured: false,
-    photo: 'images/artisan-croissant-bakery-warm-rustic-foo-1.jpg',
+    photo: 'images/artisan-croissant-bakery-warm-rustic-foo-1.webp',
     photo_verdict: 'exact',
     ingredients: ['آرد', 'کره', 'مخمر'],
     allergens: ['gluten', 'milk']
@@ -745,7 +789,7 @@ const PRODUCTS = [
     price: 175000,
     available: true,
     featured: true,
-    photo: 'images/avocado-toast-brunch-minimal-food-photog-1.jpg',
+    photo: 'images/avocado-toast-brunch-minimal-food-photog-1.webp',
     photo_verdict: 'exact',
     ingredients: ['نان', 'آووکادو', 'تخم‌مرغ', 'لیمو'],
     allergens: ['gluten', 'egg']
@@ -758,7 +802,7 @@ const PRODUCTS = [
     price: 125000,
     available: true,
     featured: false,
-    photo: 'images/avocado-toast-brunch-minimal-food-photog-2.jpg',
+    photo: 'images/avocado-toast-brunch-minimal-food-photog-2.webp',
     photo_verdict: 'close',
     ingredients: ['نان', 'تخم‌مرغ', 'کاهو', 'گوجه'],
     allergens: ['gluten', 'egg']
@@ -771,7 +815,7 @@ const PRODUCTS = [
     price: 135000,
     available: true,
     featured: false,
-    photo: 'images/avocado-toast-brunch-minimal-food-photog-3.jpg',
+    photo: 'images/avocado-toast-brunch-minimal-food-photog-3.webp',
     photo_verdict: 'close',
     ingredients: ['نان', 'پنیر', 'قارچ'],
     allergens: ['gluten', 'milk']
@@ -786,7 +830,7 @@ const PRODUCTS = [
     price: 165000,
     available: true,
     featured: true,
-    photo: null,
+    photo: 'images/new-york-cheesecake-slice-cafe-plate-pho-2.webp',
     photo_verdict: 'missing',
     ingredients: ['پنیر خامه‌ای', 'بیسکوییت', 'کره', 'تخم‌مرغ', 'شکر'],
     allergens: ['milk', 'egg', 'gluten']
@@ -799,7 +843,7 @@ const PRODUCTS = [
     price: 175000,
     available: true,
     featured: true,
-    photo: null,
+    photo: 'images/tiramisu-italian-dessert-slice-cocoa-pla-1.webp',
     photo_verdict: 'missing',
     ingredients: ['ماسکارپونه', 'قهوه', 'بیسکویت', 'پودر کاکائو', 'شکر'],
     allergens: ['milk', 'egg', 'gluten']
@@ -812,7 +856,7 @@ const PRODUCTS = [
     price: 120000,
     available: true,
     featured: false,
-    photo: 'images/chocolate-brownie-fudgy-stack-plate-over-1.jpg',
+    photo: 'images/chocolate-brownie-fudgy-stack-plate-over-1.webp',
     photo_verdict: 'exact',
     ingredients: ['شکلات', 'آرد', 'تخم‌مرغ', 'کره', 'شکر'],
     allergens: ['gluten', 'egg', 'milk']
@@ -825,7 +869,7 @@ const PRODUCTS = [
     price: 165000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/red-velvet-cake-slice-cream-cheese-frost-2.webp',
     photo_verdict: 'missing',
     ingredients: ['آرد', 'کاکائو', 'پنیر خامه‌ای', 'تخم‌مرغ'],
     allergens: ['gluten', 'egg', 'milk']
@@ -838,7 +882,7 @@ const PRODUCTS = [
     price: 155000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/carrot-cake-slice-cream-frosting-cafe-pl-2.webp',
     photo_verdict: 'missing',
     ingredients: ['هویج', 'گردو', 'آرد', 'تخم‌مرغ', 'دارچین'],
     allergens: ['gluten', 'egg', 'nuts']
@@ -851,7 +895,7 @@ const PRODUCTS = [
     price: 170000,
     available: true,
     featured: false,
-    photo: 'images/chocolate-brownie-fudgy-stack-plate-over-2.jpg',
+    photo: 'images/chocolate-brownie-fudgy-stack-plate-over-2.webp',
     photo_verdict: 'close',
     ingredients: ['شکلات', 'آرد', 'تخم‌مرغ', 'کره'],
     allergens: ['gluten', 'egg', 'milk']
@@ -864,7 +908,7 @@ const PRODUCTS = [
     price: 145000,
     available: true,
     featured: false,
-    photo: 'images/chocolate-dessert-cake-fine-dining-plate-1.jpg',
+    photo: 'images/chocolate-dessert-cake-fine-dining-plate-1.webp',
     photo_verdict: 'exact',
     ingredients: ['آرد', 'کره', 'کاستارد', 'میوه تازه'],
     allergens: ['gluten', 'egg', 'milk']
@@ -877,7 +921,7 @@ const PRODUCTS = [
     price: 75000,
     available: true,
     featured: false,
-    photo: 'images/chocolate-chip-cookies-stack-warm-baked-1.png',
+    photo: 'images/chocolate-chip-cookies-stack-warm-baked-3.webp',
     photo_verdict: 'exact',
     ingredients: ['آرد', 'شکلات', 'کره', 'تخم‌مرغ'],
     allergens: ['gluten', 'egg', 'milk']
@@ -890,7 +934,7 @@ const PRODUCTS = [
     price: 65000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/glazed-donut-bakery-cafe-photography-1.webp',
     photo_verdict: 'missing',
     ingredients: ['آرد', 'شکر', 'تخم‌مرغ', 'روغن'],
     allergens: ['gluten', 'egg']
@@ -903,7 +947,7 @@ const PRODUCTS = [
     price: 95000,
     available: true,
     featured: false,
-    photo: null,
+    photo: 'images/cinnamon-roll-pastry-glaze-cafe-plate-ph-1.webp',
     photo_verdict: 'missing',
     ingredients: ['آرد', 'دارچین', 'پنیر خامه‌ای', 'کره'],
     allergens: ['gluten', 'milk']
@@ -916,7 +960,7 @@ const PRODUCTS = [
     price: 135000,
     available: true,
     featured: false,
-    photo: 'images/chocolate-dessert-cake-fine-dining-plate-2.jpg',
+    photo: 'images/chocolate-dessert-cake-fine-dining-plate-2.webp',
     photo_verdict: 'exact',
     ingredients: ['خامه', 'شیر', 'ژلاتین', 'وانیل'],
     allergens: ['milk']
@@ -929,7 +973,7 @@ const PRODUCTS = [
     price: 145000,
     available: true,
     featured: false,
-    photo: 'images/chocolate-dessert-cake-fine-dining-plate-3.jpg',
+    photo: 'images/chocolate-dessert-cake-fine-dining-plate-3.webp',
     photo_verdict: 'exact',
     ingredients: ['خامه', 'تخم‌مرغ', 'وانیل', 'شکر'],
     allergens: ['milk', 'egg']

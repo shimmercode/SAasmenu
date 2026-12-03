@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ایوان فیروزه‌ای — منوی دیجیتال عمارت سنتی</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    @layer reset, tokens, base, layout, components, motion;
+
+    @layer tokens {
+      :root {
+        --font-main: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+        --bg-lapis: #091922;
+        --bg-surface: #0F2633;
+        --bg-elevated: #143242;
+        --turquoise: #16A0B8;
+        --turquoise-glow: #3ED8EB;
+        --gold: #DBA847;
+        --ivory: #F4F7F6;
+        --mist: #9DB7BE;
+        --tile-border: rgba(62, 216, 235, 0.24);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    }
+
+    @layer base {
+      body {
+        font-family: var(--font-main);
+        font-synthesis: none;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(22, 160, 184, 0.16), transparent 45%),
+          radial-gradient(circle at 85% 95%, rgba(219, 168, 71, 0.1), transparent 40%),
+          var(--bg-lapis);
+        color: var(--ivory);
+        direction: rtl;
+        min-height: 100vh;
+        line-height: 1.72;
+      }
+    }
+
+    @layer layout {
+      .eyvan-wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: clamp(16px, 3vw, 32px);
+      }
+
+      /* Geometric Turquoise Tile Border Strip (Pure CSS, Zero External Image) */
+      .kashi-band {
+        height: 12px;
+        border-radius: 999px;
+        background:
+          repeating-linear-gradient(
+            135deg,
+            rgba(22, 160, 184, 0.9) 0px,
+            rgba(22, 160, 184, 0.9) 10px,
+            rgba(219, 168, 71, 0.85) 10px,
+            rgba(219, 168, 71, 0.85) 14px,
+            rgba(9, 25, 34, 0.95) 14px,
+            rgba(9, 25, 34, 0.95) 22px
+          );
+        margin-bottom: 22px;
+        opacity: 0.9;
+      }
+
+      /* Split Twin-Arch Courtyard Header */
+      .eyvan-hero {
+        position: relative;
+        background: linear-gradient(145deg, rgba(15, 38, 51, 0.96), rgba(9, 25, 34, 0.98));
+        border: 1px solid var(--tile-border);
+        border-radius: 26px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        align-items: stretch;
+        box-shadow: 0 26px 64px rgba(0, 0, 0, 0.42);
+        margin-bottom: 24px;
+      }
+      .hero-copy {
+        padding: clamp(24px, 4vw, 44px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .hero-visual {
+        position: relative;
+        min-height: 290px;
+        padding: 18px;
+        display: grid;
+        place-items: center;
+      }
+      .twin-arch-pic {
+        width: 100%;
+        height: 100%;
+        min-height: 260px;
+        border-radius: 140px 140px 18px 18px;
+        overflow: hidden;
+        border: 2px solid rgba(219, 168, 71, 0.45);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+      }
+      .twin-arch-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    }
+
+    @layer components {
+      .eyvan-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-start;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(22, 160, 184, 0.16);
+        border: 1px solid rgba(62, 216, 235, 0.35);
+        color: var(--turquoise-glow);
+        font-size: 0.78rem;
+        margin-bottom: 12px;
+      }
+      .hero-title {
+        font-size: clamp(1.85rem, 4vw, 2.75rem);
+        color: var(--ivory);
+        line-height: 1.25;
+        margin-bottom: 10px;
+      }
+      .hero-title span { color: var(--gold); }
+      .hero-desc {
+        font-size: 0.92rem;
+        color: var(--mist);
+        margin-bottom: 20px;
+      }
+      .info-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 10px;
+      }
+      .info-chip {
+        background: rgba(20, 50, 66, 0.7);
+        border: 1px solid rgba(62, 216, 235, 0.2);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 0.78rem;
+        color: var(--mist);
+      }
+      .info-chip strong { color: var(--gold); font-weight: 400; display: block; margin-bottom: 2px; }
+
+      /* Turquoise Tile Tabs */
+      .tile-tabs {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 4px 0 18px;
+      }
+      .tile-tabs::-webkit-scrollbar { display: none; }
+      .tile-tab {
+        flex-shrink: 0;
+        padding: 9px 18px;
+        border-radius: 14px 4px 14px 4px;
+        border: 1px solid var(--tile-border);
+        background: var(--bg-surface);
+        color: var(--mist);
+        font-family: inherit;
+        font-size: 0.86rem;
+        cursor: pointer;
+        transition: all 0.25s var(--ease);
+      }
+      .tile-tab:hover { border-color: var(--turquoise-glow); color: var(--ivory); }
+      .tile-tab.active {
+        background: linear-gradient(135deg, var(--turquoise), #0D7A8E);
+        color: #fff;
+        border-color: var(--gold);
+        box-shadow: 0 8px 22px rgba(22, 160, 184, 0.34);
+      }
+
+      /* Dotted Leader Horizontal Dish Cards */
+      .dish-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 34px;
+      }
+      .tile-card {
+        background: linear-gradient(160deg, var(--bg-surface), #0C1E28);
+        border: 1px solid var(--tile-border);
+        border-radius: 20px;
+        padding: 14px;
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+        container-type: inline-size;
+      }
+      .tile-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(219, 168, 71, 0.55);
+      }
+      .tile-card.is-unavailable { opacity: 0.58; }
+      .tile-pic {
+        width: 104px;
+        height: 104px;
+        border-radius: 50% 50% 14px 50%;
+        overflow: hidden;
+        border: 2px solid rgba(219, 168, 71, 0.45);
+        background: var(--bg-elevated);
+      }
+      .tile-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease); }
+      .tile-card:hover .tile-pic img { transform: scale(1.06); }
+      .tile-card.is-unavailable .tile-pic img { filter: grayscale(0.7); }
+
+      .tile-head {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .tile-name {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ivory);
+      }
+      .leader-dots {
+        flex: 1;
+        border-bottom: 1px dotted rgba(219, 168, 71, 0.4);
+        min-width: 16px;
+      }
+      .tile-price {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--gold);
+        white-space: nowrap;
+      }
+      .tile-desc {
+        font-size: 0.79rem;
+        color: var(--mist);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .tile-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+      .pill-turquoise {
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: rgba(22, 160, 184, 0.2);
+        color: var(--turquoise-glow);
+        font-size: 0.7rem;
+      }
+      .pill-sold {
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: rgba(239, 68, 68, 0.2);
+        color: #FCA5A5;
+        font-size: 0.7rem;
+      }
+
+      /* Glass Courtyard Sharbat-Khaneh Section */
+      .pool-bar {
+        background: linear-gradient(135deg, rgba(22, 160, 184, 0.16), rgba(15, 38, 51, 0.85));
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(62, 216, 235, 0.34);
+        border-radius: 24px;
+        padding: clamp(18px, 3vw, 28px);
+        margin-bottom: 30px;
+      }
+      .pool-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .pool-header h2 { font-size: 1.2rem; color: var(--turquoise-glow); }
+      .pool-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .pool-card {
+        background: rgba(9, 25, 34, 0.72);
+        border: 1px solid rgba(62, 216, 235, 0.22);
+        border-radius: 16px;
+        padding: 12px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        cursor: pointer;
+        transition: border-color 0.25s var(--ease);
+      }
+      .pool-card:hover { border-color: var(--gold); }
+      .pool-thumb {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 2px solid rgba(62, 216, 235, 0.45);
+      }
+      .pool-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+      .eyvan-footer {
+        border-top: 1px solid var(--tile-border);
+        padding: 18px 4px 8px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: var(--mist);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px 16px;
+        background: var(--bg-surface);
+        border-radius: 18px;
+        border: 1px dashed var(--tile-border);
+        color: var(--mist);
+      }
+
+      /* View-Only Modal */
+      .modal-bg {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 12, 18, 0.78);
+        backdrop-filter: blur(5px);
+        z-index: 70;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .modal-bg.open { display: flex; }
+      .modal-card {
+        background: var(--bg-surface);
+        border: 1px solid rgba(219, 168, 71, 0.45);
+        border-radius: 24px;
+        max-width: 440px;
+        width: 100%;
+        padding: 22px;
+        position: relative;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      }
+      .modal-x {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--tile-border);
+        background: var(--bg-lapis);
+        color: var(--ivory);
+        cursor: pointer;
+        font-size: 1.1rem;
+      }
+      .modal-pic {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 14px;
+        border: 1px solid var(--tile-border);
+      }
+      .modal-pic img { width: 100%; height: 100%; object-fit: cover; }
+      .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .chip {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--mist);
+        font-size: 0.74rem;
+      }
+
+      @media (max-width: 900px) {
+        .eyvan-hero { grid-template-columns: 1fr; }
+        .pool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 680px) {
+        .dish-grid, .pool-grid { grid-template-columns: 1fr; }
+      }
+    }
+
+    @layer motion {
+      .tile-card {
+        opacity: 0;
+        transform: translateY(10px);
+        animation: tileIn 0.45s var(--ease) forwards;
+      }
+      @keyframes tileIn { to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        .tile-card, .tile-pic img {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="eyvan-wrap">
+    <div class="kashi-band" aria-hidden="true"></div>
+
+    <header class="eyvan-hero">
+      <div class="hero-copy">
+        <div class="eyvan-badge">عمارت شبانه و حوض کاشی فیروزه‌ای</div>
+        <h1 class="hero-title" id="brandName">ایوان <span>فیروزه‌ای</span></h1>
+        <p class="hero-desc" id="brandTagline">ضیافت شامگاهی در کنار حوض فیروزه‌کار با کباب‌های مجلسی، پلوهای زعفرانی و شربت‌های خوش‌عطر ایرانی</p>
+        <div class="info-cards" id="infoCards"></div>
+      </div>
+      <div class="hero-visual">
+        <div class="twin-arch-pic">
+          <img src="images/hero-eyvan-firoozeh.webp" alt="ایوان فیروزه‌ای با حوض آب و کاشی‌کاری ایرانی">
+        </div>
+      </div>
+    </header>
+
+    <nav class="tile-tabs" id="tileTabs" aria-label="دسته‌های منوی ایوان فیروزه‌ای"></nav>
+
+    <main id="dishContainer" aria-live="polite"></main>
+
+    <section class="pool-bar" id="poolSection">
+      <div class="pool-header">
+        <h2>شربت‌خانه و دم‌نوش حوض</h2>
+        <span style="font-size:0.8rem;color:var(--mist);">عرقیات کاشان، شربت‌های خنک و دسرهای عمارت</span>
+      </div>
+      <div class="pool-grid" id="poolGrid"></div>
+    </section>
+
+    <footer class="eyvan-footer" id="eyvanFooter"></footer>
+  </div>
+
+  <div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="mClose" aria-label="بستن">×</button>
+      <div class="modal-pic" id="mImg"></div>
+      <h2 id="mTitle" style="font-size:1.2rem;margin-bottom:4px;color:var(--ivory);"></h2>
+      <div id="mPrice" style="font-weight:700;color:var(--gold);margin-bottom:8px;"></div>
+      <p id="mDesc" style="font-size:0.86rem;color:var(--mist);line-height:1.8;"></p>
+      <div class="chip-row" id="mChips"></div>
+      <div id="mAvail" style="font-size:0.78rem;color:#FCA5A5;margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      function esc(v){
+        if(v===null||v===undefined)return '';
+        return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      }
+      function fa(n){ return Number(n||0).toLocaleString('fa-IR'); }
+      function noPhotoSvg(label){
+        return '<svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="'+esc(label||'بدون تصویر')+'" style="background:#143242;"><polygon points="60,18 96,42 96,78 60,102 24,78 24,42" fill="none" stroke="#3ED8EB" stroke-width="1.5"/><text x="60" y="64" text-anchor="middle" font-size="10" fill="#9DB7BE">بدون تصویر</text></svg>';
+      }
+
+      var defaultData = {
+        restaurant: {
+          name: 'ایوان فیروزه‌ای',
+          tagline: 'ضیافت شامگاهی در کنار حوض فیروزه‌کار اصفهان با خوراک‌های اصیل ایرانی و شربت‌های خوش‌عطر',
+          phone: '۰۳۱-۳۲۲۴۸۸۰۰',
+          hours: 'هر روز ۱۲:۰۰ تا ۲۴:۰۰',
+          address: 'اصفهان، میدان نقش جهان، سرای فیروزه، عمارت ۷',
+          currency: 'تومان'
+        },
+        categories: [
+          { id: 'mazeh', name: 'مزه و پیش‌غذا' },
+          { id: 'kebabs', name: 'کباب‌های عمارت' },
+          { id: 'polo-stew', name: 'پلو و خورشت‌های شاهانه' },
+          { id: 'traditional', name: 'خوراک‌های کاسه‌ای' },
+          { id: 'sharbat', name: 'شربت‌خانه حوض' },
+          { id: 'sweets', name: 'دسر و شیرینی سنتی' }
+        ],
+        products: [
+          { id: 'zeytoon-parvardeh', category_id: 'mazeh', name: 'زیتون پرورده گیلانی', description: 'زیتون بی‌هسته رودبار در سس انار ترش، گردوی ساییده، گلپر و سبزی معطر چوچاق', price: 165000, available: true, featured: true, photo: 'images/zeytoon-parvardeh-persian.webp', ingredients: ['زیتون سبز', 'رب انار', 'گردو', 'چوچاق'], allergens: ['مغزها'] },
+          { id: 'borani-esfenaj', category_id: 'mazeh', name: 'بورانی اسفناج و گردو', description: 'اسفناج تازه بخارپز مخلوط با ماست چکیده، سیر تفت‌داده، گردوی خردشده و گل‌محمدی', price: 155000, available: true, featured: false, photo: 'images/borani-esfenaj-persian.webp', ingredients: ['اسفناج', 'ماست چکیده', 'گردو', 'سیر'], allergens: ['لبنیات', 'مغزها'] },
+          { id: 'sabzi-khordan', category_id: 'mazeh', name: 'سبزی خوردن و پنیر تبریز', description: 'سینی سبزی تازه روز همراه با تربچه قرمز، گردو و پنیر لیقوان اصل', price: 145000, available: true, featured: false, photo: 'images/sabzi-khordan-persian.webp', ingredients: ['سبزی تازه', 'پنیر لیقوان', 'گردو'], allergens: ['لبنیات', 'مغزها'] },
+          { id: 'kashke-eyvan', category_id: 'mazeh', name: 'کشک بادمجان ایوان', description: 'بادمجان کبابی خوش‌طعم با پیازداغ کاراملی، کشک غلیظ زعفرانی و مغز گردو', price: 250000, available: true, featured: false, photo: 'images/kashke-bademjan-persian.webp', ingredients: ['بادمجان', 'کشک', 'گردو', 'نعنا'], allergens: ['لبنیات', 'مغزها'] },
+
+          { id: 'shishlik-shandiz', category_id: 'kebabs', name: 'شیشلیک دنده شاندیز', description: 'دنده بره تازه مزه‌دارشده با پیاز و فلفل سیاه و گریل‌شده روی ذغال در کنار برنج زعفرانی', price: 880000, available: true, featured: true, photo: 'images/shishlik-lamb-chops.webp', ingredients: ['شیشلیک بره', 'زعفران', 'برنج ایرانی'], allergens: [] },
+          { id: 'soltani-eyvan', category_id: 'kebabs', name: 'سینی کباب مجلسی ایوان', description: 'ترکیب فیله گوساله زعفرانی، جوجه کباب و کباب کوبیده با برنج دم‌کرده، سالاد شیرازی و ماست', price: 820000, available: true, featured: true, photo: 'images/kabab-bakhtiari-platter.webp', ingredients: ['فیله گوساله', 'جوجه زعفرانی', 'برنج هاشمی'], allergens: ['لبنیات'] },
+          { id: 'kabab-barg-eyvan', category_id: 'kebabs', name: 'چلوکباب برگ زعفرانی', description: 'ورقه کامل راسته گوساله چکش‌خورده و کباب‌شده با کره حیوانی و گوجه ذغالی', price: 710000, available: true, featured: false, photo: 'images/kabab-barg-persian.webp', ingredients: ['راسته گوساله', 'کره حیوانی', 'زعفران'], allergens: ['لبنیات'] },
+          { id: 'joojeh-eyvan', category_id: 'kebabs', name: 'چلو جوجه‌کباب زعفرانی', description: 'جوجه کباب آبدار مرینیت‌شده با زعفران و آب‌لیمو تازه کنار برنج ایرانی', price: 430000, available: true, featured: false, photo: 'images/joojeh-kebab-chicken-saffron-persian-gri-1.webp', ingredients: ['فیله مرغ', 'زعفران', 'برنج ایرانی'], allergens: [] },
+
+          { id: 'albaloo-polo', category_id: 'polo-stew', name: 'آلبالوپلو با کوفته‌قلقلی', description: 'برنج زعفرانی لایه‌چین با آلبالوی ترش‌وشیرین و کوفته‌قلقلی‌های معطر به همراه خلال پسته', price: 495000, available: true, featured: true, photo: 'images/albaloo-polo-persian.webp', ingredients: ['برنج ایرانی', 'آلبالو تازه', 'گوشت چرخ‌کرده', 'پسته'], allergens: ['مغزها'] },
+          { id: 'loobia-polo', category_id: 'polo-stew', name: 'لوبیاپلو با گوشت تکه‌ای', description: 'پلو مخلوط لوبیاسبز و رب گوجه خانگی با گوشت گوسفندی تکه‌ای و ادویه دارچین و هل', price: 440000, available: true, featured: false, photo: 'images/loobia-polo-persian.webp', ingredients: ['برنج', 'لوبیاسبز', 'گوشت گوسفندی', 'دارچین'], allergens: [] },
+          { id: 'mahicheh-eyvan', category_id: 'polo-stew', name: 'باقالی‌پلو با ماهیچه عمارت', description: 'ماهیچه بره ۶ ساعته آرام‌پز در پیاز و زعفران روی بستر باقالی‌پلو معطر به شوید', price: 810000, available: true, featured: true, photo: 'images/baghali-polo-mahicheh.webp', ingredients: ['ماهیچه گوسفندی', 'باقالی', 'شوید', 'زعفران'], allergens: [] },
+          { id: 'gheymeh-nesar', category_id: 'polo-stew', name: 'قیمه‌نثار قزوینی', description: 'برنج زعفرانی با گوشت گوسفندی آرام‌پز، خلال پسته، خلال بادام، پوست پرتقال و زرشک', price: 530000, available: false, featured: false, photo: 'images/gheymeh-persian-stew.webp', ingredients: ['گوشت گوسفندی', 'خلال بادام و پسته', 'پوست پرتقال', 'زعفران'], allergens: ['مغزها'] },
+
+          { id: 'koofteh-tabrizi', category_id: 'traditional', name: 'کوفته تبریزی مغزدار', description: 'کوفته بزرگ سنتی با سبزی معطر، لپه و مغز آلو و گردو در سس غلیظ زعفران و زرشک', price: 395000, available: true, featured: true, photo: 'images/koofteh-tabrizi-persian.webp', ingredients: ['گوشت چرخ‌کرده', 'لپه', 'سبزی معطر', 'گردو و آلو'], allergens: ['مغزها'] },
+          { id: 'dizi-eyvan', category_id: 'traditional', name: 'دیزی سنگی ایوان', description: 'آبگوشت دیزی ذغالی با گوشت گوسفندی، حبوبات و ترشی مخلوط خانگی', price: 450000, available: true, featured: false, photo: 'images/dizi-abgoosht-persian.webp', ingredients: ['گوشت گوسفندی', 'نخود و لوبیا', 'سنگک'], allergens: ['گلوتن'] },
+
+          { id: 'sharbat-zaferan', category_id: 'sharbat', name: 'شربت زعفران و گلاب دوآتشه', description: 'نوشیدنی خنک زعفرانی با تخم‌شربتی و عطر گلاب اصیل کاشان', price: 120000, available: true, featured: true, photo: 'images/sharbat-zaferan-persian.webp', ingredients: ['زعفران', 'گلاب کاشان', 'تخم‌شربتی'], allergens: [] },
+          { id: 'sharbat-khakshir', category_id: 'sharbat', name: 'شربت خاکشیر و سکنجبین', description: 'خنک‌کننده سنتی حیاط با خاکشیر، تخم‌شربتی و عرق نعنا', price: 110000, available: true, featured: false, photo: 'images/sharbat-khakshir-persian.webp', ingredients: ['خاکشیر', 'سکنجبین', 'لیمو'], allergens: [] },
+          { id: 'doogh-eyvan', category_id: 'sharbat', name: 'دوغ چکیده و گل‌محمدی', description: 'دوغ سنتی کوزه‌ای با نعنای کوهی و گل‌محمدی خردشده', price: 90000, available: true, featured: false, photo: 'images/doogh-persian-yogurt-drink-mint-glass-3.webp', ingredients: ['ماست محلی', 'نعنا', 'گل‌محمدی'], allergens: ['لبنیات'] },
+
+          { id: 'faloodeh-shirazi', category_id: 'sweets', name: 'فالوده شیرازی و لیمو', description: 'رشته نشاسته‌ای یخ‌زده در شربت گلاب به همراه آب‌لیمو ترش تازه و شربت آلبالو', price: 155000, available: true, featured: true, photo: 'images/faloodeh-shirazi-persian.webp', ingredients: ['رشته فالوده', 'گلاب', 'آب‌لیمو ترش'], allergens: [] },
+          { id: 'ranginak', category_id: 'sweets', name: 'رنگینک خرما و گردو', description: 'خرمای رطب تفت‌داده با آرد برشته کره‌ای، دارچین، هل و مغز گردو و پسته', price: 165000, available: true, featured: false, photo: 'images/ranginak-persian-dessert.webp', ingredients: ['خرما', 'گردو', 'دارچین', 'کره'], allergens: ['گلوتن', 'مغزها', 'لبنیات'] },
+          { id: 'baklava-yazd', category_id: 'sweets', name: 'باقلوای پسته و هل یزد', description: 'شیرینی سنتی لایه‌ای با مغز پسته آسیاب‌شده، هل سبز و شهد گلاب', price: 185000, available: true, featured: false, photo: 'images/baklava-pistachio-layered-pastry-plate-1.webp', ingredients: ['پسته', 'آرد', 'گلاب', 'هل'], allergens: ['گلوتن', 'مغزها'] }
+        ]
+      };
+
+      var activeData = defaultData;
+      if (window.__MENU_DATA__ && window.__MENU_DATA__.restaurant) {
+        var md = window.__MENU_DATA__;
+        var mr = md.restaurant || {};
+        var ms = md.settings || {};
+        var mCats = Array.isArray(md.categories) ? md.categories : [];
+        var list = [];
+        mCats.forEach(function(c){
+          (c.products || []).forEach(function(p){
+            list.push({
+              id: String(p.id),
+              category_id: String(c.id),
+              name: p.name || '',
+              description: p.description || '',
+              price: Number(p.price || 0),
+              available: p.is_available !== undefined ? Boolean(Number(p.is_available)) : true,
+              featured: Boolean(Number(p.is_featured || 0)),
+              photo: p.image || null,
+              ingredients: Array.isArray(p.ingredients) ? p.ingredients : [],
+              allergens: Array.isArray(p.allergens) ? p.allergens : []
+            });
+          });
+        });
+        activeData = {
+          restaurant: {
+            name: mr.name || 'منوی دیجیتال',
+            tagline: mr.description || '',
+            phone: mr.phone || '',
+            hours: typeof mr.working_hours === 'string' ? mr.working_hours : '',
+            address: mr.address || '',
+            currency: ms.currency || 'تومان'
+          },
+          categories: mCats.map(function(c){ return { id: String(c.id), name: c.name || '' }; }),
+          products: list
+        };
+      }
+
+      var rest = activeData.restaurant;
+      var cats = activeData.categories;
+      var prods = activeData.products;
+
+      var titleParts = (rest.name || 'ایوان فیروزه‌ای').split(' ');
+      if (titleParts.length > 1) {
+        document.getElementById('brandName').innerHTML = esc(titleParts[0]) + ' <span>' + esc(titleParts.slice(1).join(' ')) + '</span>';
+      } else {
+        document.getElementById('brandName').textContent = rest.name;
+      }
+      if (rest.tagline) document.getElementById('brandTagline').textContent = rest.tagline;
+
+      var cardsHtml = [];
+      if (rest.hours) cardsHtml.push('<div class="info-chip"><strong>ساعات پذیرایی</strong>'+esc(rest.hours)+'</div>');
+      if (rest.phone) cardsHtml.push('<div class="info-chip"><strong>تلفن رزرو</strong>'+esc(rest.phone)+'</div>');
+      if (rest.address) cardsHtml.push('<div class="info-chip"><strong>نشانی عمارت</strong>'+esc(rest.address)+'</div>');
+      document.getElementById('infoCards').innerHTML = cardsHtml.join('');
+      document.getElementById('eyvanFooter').innerHTML = '<span>'+esc(rest.name)+' — منوی نمایشی دیجیتال</span><span>'+esc(rest.phone || '')+'</span>';
+
+      var activeCat = 'all';
+
+      function renderTabs(){
+        var el = document.getElementById('tileTabs');
+        var html = ['<button type="button" class="tile-tab'+(activeCat==='all'?' active':'')+'" data-cat="all">همه خوراک‌ها ('+fa(prods.length)+')</button>'];
+        cats.forEach(function(c){
+          var cnt = prods.filter(function(p){ return p.category_id === c.id; }).length;
+          html.push('<button type="button" class="tile-tab'+(activeCat===c.id?' active':'')+'" data-cat="'+esc(c.id)+'">'+esc(c.name)+' ('+fa(cnt)+')</button>');
+        });
+        el.innerHTML = html.join('');
+        el.querySelectorAll('.tile-tab').forEach(function(btn){
+          btn.addEventListener('click', function(){
+            activeCat = btn.getAttribute('data-cat');
+            renderTabs();
+            renderDishes();
+          });
+        });
+      }
+
+      function renderDishes(){
+        var el = document.getElementById('dishContainer');
+        var list = activeCat === 'all' ? prods : prods.filter(function(p){ return p.category_id === activeCat; });
+        if (!list.length) {
+          el.innerHTML = '<div class="empty-state">در این دسته خوراکی ثبت نشده است.</div>';
+        } else {
+          el.innerHTML = '<div class="dish-grid">' + list.map(function(p, idx){
+            var media = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">' : noPhotoSvg(p.name);
+            return '<article class="tile-card'+(p.available?'':' is-unavailable')+'" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(idx*0.035,0.28)+'s">' +
+              '<div class="tile-pic">'+media+'</div>' +
+              '<div>' +
+                '<div class="tile-head">' +
+                  '<span class="tile-name">'+esc(p.name)+'</span>' +
+                  '<span class="leader-dots"></span>' +
+                  '<span class="tile-price">'+fa(p.price)+' '+esc(rest.currency||'تومان')+'</span>' +
+                '</div>' +
+                '<p class="tile-desc">'+esc(p.description)+'</p>' +
+                '<div class="tile-badges">' +
+                  (!p.available ? '<span class="pill-sold">ناموجود</span>' : (p.featured ? '<span class="pill-turquoise">نشان ایوان</span>' : '')) +
+                '</div>' +
+              '</div>' +
+            '</article>';
+          }).join('') + '</div>';
+        }
+
+        // Pool Glass Bar: Drinks & Desserts highlight
+        var poolItems = prods.filter(function(p){
+          return /sharbat|drink|tea|sweet|dessert/i.test(p.category_id) || p.category_id === 'sharbat' || p.category_id === 'sweets';
+        }).slice(0, 6);
+        if (!poolItems.length) {
+          document.getElementById('poolSection').style.display = 'none';
+        } else {
+          document.getElementById('poolGrid').innerHTML = poolItems.map(function(p){
+            var media = p.photo ? '<img src="'+esc(p.photo)+'" alt="'+esc(p.name)+'" loading="lazy">' : noPhotoSvg(p.name);
+            return '<article class="pool-card" data-id="'+esc(p.id)+'">' +
+              '<div class="pool-thumb">'+media+'</div>' +
+              '<div>' +
+                '<div style="font-size:0.92rem;font-weight:700;color:var(--ivory);">'+esc(p.name)+'</div>' +
+                '<div style="font-size:0.82rem;color:var(--gold);">'+fa(p.price)+' '+esc(rest.currency||'تومان')+'</div>' +
+              '</div>' +
+            '</article>';
+          }).join('');
+        }
+
+        document.querySelectorAll('[data-id]').forEach(function(card){
+          card.addEventListener('click', function(){
+            var item = prods.find(function(x){ return x.id === card.getAttribute('data-id'); });
+            if (item) openModal(item);
+          });
+        });
+      }
+
+      function openModal(item){
+        var m = document.getElementById('detailModal');
+        document.getElementById('mImg').innerHTML = item.photo ? '<img src="'+esc(item.photo)+'" alt="'+esc(item.name)+'">' : noPhotoSvg(item.name);
+        document.getElementById('mTitle').textContent = item.name;
+        document.getElementById('mPrice').textContent = fa(item.price) + ' ' + (rest.currency || 'تومان');
+        document.getElementById('mDesc').textContent = item.description || '';
+        var chips = [];
+        (item.ingredients || []).forEach(function(i){ chips.push('<span class="chip">'+esc(i)+'</span>'); });
+        (item.allergens || []).forEach(function(a){ chips.push('<span class="chip" style="background:rgba(239,68,68,0.2);color:#FCA5A5;">آلرژن: '+esc(a)+'</span>'); });
+        document.getElementById('mChips').innerHTML = chips.join('');
+        document.getElementById('mAvail').textContent = item.available ? '' : 'این مورد در حال حاضر ناموجود است.';
+        m.classList.add('open');
+      }
+
+      document.getElementById('mClose').addEventListener('click', function(){ document.getElementById('detailModal').classList.remove('open'); });
+      document.getElementById('detailModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('open'); });
+
+      renderTabs();
+      renderDishes();
+    })();
+  </script>
+</body>
+</html>

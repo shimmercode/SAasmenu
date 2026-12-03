@@ -1,207 +1,1030 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>بلک‌استون — منوی دیجیتال</title>
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#1A1D24;--card:#242830;--text:#fff;--tm:#8E8E93;--gold:#F5A623;--search:#2C3038}
-html{scroll-behavior:smooth}
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;padding-bottom:80px}
-img{max-width:100%;display:block}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گریل و کافه شبانه — منوی دیجیتال</title>
+  <link rel="preload" href="fonts/YekanBakhFaNum.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles/menu-tokens.css">
+  <style>
+    @layer reset, tokens, base, layout, components, motion;
 
-/* Header */
-.hdr{padding:20px 16px 10px;display:flex;justify-content:space-between;align-items:center}
-.hdr-title{font-size:20px;font-weight:900}
-.hdr-sub{font-size:11px;color:var(--tm);margin-top:2px}
-.hdr-ic{width:38px;height:38px;border-radius:12px;background:var(--card);display:grid;place-items:center;cursor:pointer}
-.hdr-ic svg{width:18px;height:18px;color:var(--gold)}
+    @layer tokens {
+      :root {
+        --ng-font: 'YekanBakhFaNum', 'Vazirmatn', system-ui, sans-serif;
+        --ng-bg: #0C0B0A;
+        --ng-surface: #161311;
+        --ng-surface-elevated: #201B17;
+        --ng-surface-soft: #1B1714;
+        --ng-ink: #F4EDE2;
+        --ng-ink-muted: #B6AA9B;
+        --ng-ink-faint: #7E7468;
+        --ng-copper: #D47234;
+        --ng-amber: #E89B54;
+        --ng-ember: #8E371E;
+        --ng-border: rgba(232, 155, 84, 0.16);
+        --ng-border-strong: rgba(232, 155, 84, 0.34);
+        --ng-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+        --ng-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
 
-/* Banner */
-.banner{margin:12px 16px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#2C3038,#1A1D24);padding:16px;position:relative}
-.banner-text{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px}
-.banner-sub{font-size:11px;color:var(--tm)}
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      img { display: block; max-width: 100%; }
+      button { font: inherit; color: inherit; cursor: pointer; background: none; border: none; }
+    }
 
-/* Category Circles */
-.cats{display:flex;gap:14px;overflow-x:auto;padding:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.cats::-webkit-scrollbar{display:none}
-.cat{flex:0 0 auto;text-align:center;cursor:pointer;transition:transform .2s}
-.cat:active{transform:scale(.93)}
-.cc{width:64px;height:64px;border-radius:50%;background:var(--card);overflow:hidden;margin:0 auto 6px;border:2.5px solid transparent;transition:all .25s}
-.cat.active .cc{border-color:var(--gold);box-shadow:0 0 12px rgba(245,166,35,.3)}
-.cc img{width:100%;height:100%;object-fit:cover}
-.cc .ci{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:7px;color:var(--tm);font-weight:700;text-align:center;padding:4px}
-.cn{font-size:10px;font-weight:700;color:var(--tm);white-space:nowrap}
-.cat.active .cn{color:var(--gold)}
+    @layer base {
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: var(--ng-font);
+        font-synthesis: none;
+        direction: rtl;
+        background:
+          radial-gradient(ellipse 90% 50% at 80% -10%, rgba(212, 114, 52, 0.15), transparent 60%),
+          radial-gradient(ellipse 60% 40% at 10% 35%, rgba(142, 55, 30, 0.12), transparent 55%),
+          var(--ng-bg);
+        color: var(--ng-ink);
+        min-height: 100vh;
+        line-height: 1.72;
+        overflow-x: hidden;
+      }
+    }
 
-/* Product Grid */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}
-.cd{background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s}
-.cd:active{transform:scale(.97)}
-.cd-img{width:100%;aspect-ratio:1;overflow:hidden;background:#1e2028;position:relative}
-.cd-img img{width:100%;height:100%;object-fit:cover}
-.cd-img .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:9px;color:var(--tm);font-weight:700;text-align:center;padding:8px}
-.cd-info{padding:10px 12px}
-.cd-name{font-size:12px;font-weight:800;margin-bottom:4px;line-height:1.4}
-.cd-rest{font-size:10px;color:var(--tm);margin-bottom:4px}
-.cd-stars{display:flex;gap:2px;margin-bottom:6px}
-.cd-stars svg{width:12px;height:12px}
-.cd-meta{display:flex;justify-content:space-between;align-items:center}
-.cd-time{font-size:10px;color:var(--tm);display:flex;align-items:center;gap:3px}
-.cd-time svg{width:12px;height:12px}
-.cd-price{font-size:13px;font-weight:900;color:var(--gold)}
+    @layer layout {
+      .ng-shell {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: clamp(14px, 2.6vw, 28px);
+      }
 
-/* Section Title */
-.sec-t{padding:16px 16px 8px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
-.sec-t::before{content:'';width:4px;height:18px;background:var(--gold);border-radius:2px}
+      /* Cinematic Charcoal & Copper Hero */
+      .ng-hero {
+        position: relative;
+        border-radius: 28px;
+        overflow: hidden;
+        min-height: clamp(380px, 52vh, 500px);
+        display: flex;
+        align-items: flex-end;
+        background: #120F0D;
+        border: 1px solid var(--ng-border-strong);
+        box-shadow: var(--ng-shadow);
+        margin-bottom: 24px;
+      }
+      .ng-hero-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(1.06) contrast(1.04);
+      }
+      .ng-hero-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(265deg, rgba(12, 11, 10, 0.94) 12%, rgba(12, 11, 10, 0.72) 52%, rgba(12, 11, 10, 0.34) 100%),
+          linear-gradient(0deg, rgba(12, 11, 10, 0.95) 0%, rgba(12, 11, 10, 0.15) 55%);
+      }
+      .ng-hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: clamp(24px, 4.5vw, 48px);
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: end;
+      }
+      .ng-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(212, 114, 52, 0.16);
+        border: 1px solid rgba(232, 155, 84, 0.36);
+        color: var(--ng-amber);
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+        backdrop-filter: blur(8px);
+      }
+      .ng-badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ng-amber);
+        box-shadow: 0 0 12px var(--ng-amber);
+      }
+      .ng-title {
+        font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+        font-weight: 900;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: #FFF9F0;
+        margin-bottom: 10px;
+      }
+      .ng-tagline {
+        color: #DDD2C3;
+        font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+        max-width: 560px;
+        margin-bottom: 18px;
+      }
+      .ng-meta-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .ng-meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 12px;
+        background: rgba(22, 19, 17, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.78rem;
+        color: var(--ng-ink-muted);
+      }
+      .ng-hero-aside {
+        justify-self: end;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(84px, 1fr));
+        gap: 10px;
+        width: 100%;
+        max-width: 360px;
+      }
+      .ng-stat-box {
+        background: rgba(22, 19, 17, 0.84);
+        border: 1px solid var(--ng-border);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 12px 10px;
+        text-align: center;
+      }
+      .ng-stat-val {
+        display: block;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--ng-amber);
+        line-height: 1.3;
+      }
+      .ng-stat-lbl {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--ng-ink-muted);
+        margin-top: 2px;
+      }
 
-/* Detail Overlay */
-.detail{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
-.detail.open{transform:translateY(0)}
-.dh{height:220px;position:relative}
-.dh img{width:100%;height:100%;object-fit:cover}
-.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:var(--card);color:var(--gold);font-size:11px;font-weight:700}
-.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;border:none}
-.dbk svg{width:20px;height:20px;color:#fff}
-.dbo{padding:20px 16px 100px}
-.dt{font-size:22px;font-weight:900;margin-bottom:6px}
-.dd{font-size:13px;color:var(--tm);line-height:1.8;margin-bottom:16px}
-.dp{font-size:24px;font-weight:900;color:var(--gold);margin-bottom:20px}
-.ds{margin-bottom:18px}
-.ds h4{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.ds h4 svg{width:16px;height:16px;color:var(--gold)}
-.chi{padding:6px 12px;border-radius:8px;background:var(--card);font-size:11px;color:var(--tm)}
-.ch{display:flex;flex-wrap:wrap;gap:6px}
-.all{padding:6px 12px;border-radius:8px;background:rgba(245,166,35,.15);color:var(--gold);font-size:11px;font-weight:600}
-.unavail{padding:8px 16px;background:rgba(231,76,60,.15);color:#E74C3C;border-radius:10px;font-size:12px;font-weight:700;text-align:center;margin-top:12px}
+      /* Sticky Category Nav */
+      .ng-nav-wrap {
+        position: sticky;
+        top: 10px;
+        z-index: 30;
+        margin-bottom: 28px;
+      }
+      .ng-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 12px;
+        border-radius: 18px;
+        background: rgba(22, 19, 17, 0.9);
+        border: 1px solid var(--ng-border);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+        scrollbar-width: none;
+      }
+      .ng-nav::-webkit-scrollbar { display: none; }
+      .ng-nav-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ng-ink-muted);
+        border: 1px solid transparent;
+        transition: background-color 0.25s var(--ng-ease), color 0.25s var(--ng-ease), border-color 0.25s var(--ng-ease);
+        white-space: nowrap;
+      }
+      .ng-nav-btn:hover {
+        color: var(--ng-ink);
+        background: rgba(232, 155, 84, 0.08);
+      }
+      .ng-nav-btn.is-active {
+        background: linear-gradient(135deg, var(--ng-copper), #B85722);
+        color: #FFF9F0;
+        border-color: rgba(255, 224, 194, 0.28);
+      }
+      .ng-nav-count {
+        font-size: 0.72rem;
+        opacity: 0.82;
+        background: rgba(0, 0, 0, 0.24);
+        padding: 1px 7px;
+        border-radius: 999px;
+      }
 
-/* Lightbox */
-.lightbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);display:none;place-items:center;cursor:zoom-out}
-.lightbox.open{display:grid}
-.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px}
+      /* Editorial Signature Cuts Spotlight */
+      .ng-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .ng-section-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .ng-copper-bar {
+        width: 5px;
+        height: 26px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--ng-amber), var(--ng-ember));
+      }
+      .ng-section-title {
+        font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+        font-weight: 800;
+        color: #FFF8EE;
+      }
+      .ng-section-sub {
+        font-size: 0.8rem;
+        color: var(--ng-ink-muted);
+      }
 
-/* Bottom Nav */
-.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:430px;width:100%;background:#12151A;border-top:1px solid #242830;padding:10px 0 16px;display:flex;justify-content:space-around;z-index:100}
-.bn{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--tm);transition:color .2s;padding:4px 12px}
-.bn svg{width:22px;height:22px}
-.bn span{font-size:9px;font-weight:700}
-.bn.ac{color:var(--gold)}
+      .ng-signature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .ng-sig-card {
+        background: linear-gradient(180deg, var(--ng-surface-elevated), var(--ng-surface));
+        border: 1px solid var(--ng-border-strong);
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+        transition: transform 0.35s var(--ng-ease), border-color 0.35s var(--ng-ease), box-shadow 0.35s var(--ng-ease);
+      }
+      .ng-sig-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--ng-amber);
+        box-shadow: 0 18px 36px rgba(212, 114, 52, 0.14);
+      }
+      .ng-sig-thumb {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #1A1613;
+      }
+      .ng-sig-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s var(--ng-ease);
+      }
+      .ng-sig-card:hover .ng-sig-thumb img { transform: scale(1.06); }
+      .ng-sig-tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(12, 11, 10, 0.82);
+        border: 1px solid rgba(232, 155, 84, 0.44);
+        color: var(--ng-amber);
+        font-size: 0.72rem;
+        font-weight: 700;
+        backdrop-filter: blur(6px);
+      }
+      .ng-sig-body {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .ng-sig-name {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #FFF7EC;
+        margin-bottom: 6px;
+      }
+      .ng-sig-desc {
+        font-size: 0.82rem;
+        color: var(--ng-ink-muted);
+        line-height: 1.65;
+        margin-bottom: 14px;
+        flex: 1;
+      }
+      .ng-sig-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .ng-price {
+        font-size: 0.98rem;
+        font-weight: 800;
+        color: var(--ng-amber);
+      }
+      .ng-price small {
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: var(--ng-ink-muted);
+        margin-right: 4px;
+      }
+      .ng-inspect-hint {
+        font-size: 0.74rem;
+        color: var(--ng-ink-faint);
+      }
 
-/* Animations */
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes goldPulse{0%,100%{box-shadow:0 0 8px rgba(245,166,35,.2)}50%{box-shadow:0 0 16px rgba(245,166,35,.4)}}
-.cd{animation:fadeUp .4s ease both}
-.cat.active .cc{animation:goldPulse 2s ease infinite}
+      /* Category Sections & 2-Column Horizontal Cards */
+      .ng-cat-section {
+        margin-bottom: 38px;
+        scroll-margin-top: 86px;
+      }
+      .ng-cat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .ng-item-card {
+        display: grid;
+        grid-template-columns: 122px minmax(0, 1fr);
+        gap: 14px;
+        padding: 12px;
+        border-radius: 18px;
+        background: var(--ng-surface);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        text-align: right;
+        align-items: stretch;
+        transition: transform 0.3s var(--ng-ease), border-color 0.3s var(--ng-ease), background-color 0.3s var(--ng-ease);
+      }
+      .ng-item-card:hover {
+        transform: translateY(-2px);
+        background: var(--ng-surface-soft);
+        border-color: var(--ng-border-strong);
+      }
+      .ng-item-card.is-unavailable {
+        opacity: 0.56;
+      }
+      .ng-item-thumb {
+        width: 122px;
+        height: 112px;
+        border-radius: 13px;
+        overflow: hidden;
+        background: #1C1814;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .ng-item-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s var(--ng-ease);
+      }
+      .ng-item-card:hover .ng-item-thumb img { transform: scale(1.06); }
+      .ng-item-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+      }
+      .ng-item-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .ng-item-name {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: #FFF7EB;
+        line-height: 1.4;
+      }
+      .ng-item-desc {
+        font-size: 0.78rem;
+        color: var(--ng-ink-muted);
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .ng-item-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .ng-chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .ng-chip {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(232, 155, 84, 0.11);
+        border: 1px solid rgba(232, 155, 84, 0.24);
+        color: #F0B67D;
+      }
+      .ng-chip.is-out {
+        background: rgba(185, 28, 28, 0.18);
+        border-color: rgba(248, 113, 113, 0.35);
+        color: #FCA5A5;
+      }
 
-/* Responsive */
-@media(min-width:768px){body{display:grid;place-items:center;min-height:100vh;background:#000}.app{box-shadow:0 8px 40px rgba(0,0,0,.5);border-radius:32px;overflow:hidden;min-height:auto;max-height:90vh}}
-@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
-</style>
+      /* Footer */
+      .ng-footer {
+        margin-top: 44px;
+        padding: 24px 28px;
+        border-radius: 22px;
+        background: var(--ng-surface);
+        border: 1px solid var(--ng-border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.82rem;
+        color: var(--ng-ink-muted);
+      }
+      .ng-footer strong { color: var(--ng-ink); }
+
+      .ng-empty {
+        padding: 36px;
+        text-align: center;
+        border-radius: 18px;
+        background: var(--ng-surface);
+        border: 1px dashed var(--ng-border);
+        color: var(--ng-ink-muted);
+      }
+    }
+
+    @layer components {
+      /* View-Only Detail Modal */
+      .ng-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(6, 5, 4, 0.78);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .ng-modal-backdrop.is-open { display: flex; }
+      .ng-modal {
+        width: 100%;
+        max-width: 520px;
+        background: #181411;
+        border: 1px solid var(--ng-border-strong);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+        position: relative;
+        animation: ngModalPop 0.28s var(--ng-ease);
+      }
+      @keyframes ngModalPop {
+        from { opacity: 0; transform: scale(0.95) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      .ng-modal-close {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 4;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(12, 11, 10, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #FFF;
+        font-size: 1.25rem;
+        display: grid;
+        place-items: center;
+      }
+      .ng-modal-media {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: #120F0D;
+        overflow: hidden;
+      }
+      .ng-modal-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .ng-modal-body {
+        padding: 20px 22px 24px;
+      }
+      .ng-modal-title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .ng-modal-title {
+        font-size: 1.24rem;
+        font-weight: 800;
+        color: #FFF8EE;
+      }
+      .ng-modal-desc {
+        font-size: 0.88rem;
+        color: var(--ng-ink-muted);
+        line-height: 1.75;
+        margin-bottom: 14px;
+      }
+      .ng-modal-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .ng-modal-tag {
+        font-size: 0.74rem;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--ng-ink);
+      }
+      .ng-modal-tag.is-allergen {
+        background: rgba(212, 114, 52, 0.14);
+        border-color: rgba(232, 155, 84, 0.34);
+        color: #F4BA83;
+      }
+      .ng-modal-note {
+        font-size: 0.76rem;
+        color: var(--ng-ink-faint);
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      @media (max-width: 960px) {
+        .ng-hero-content { grid-template-columns: 1fr; }
+        .ng-hero-aside { justify-self: start; max-width: 100%; }
+        .ng-signature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 720px) {
+        .ng-signature-grid { grid-template-columns: 1fr; }
+        .ng-cat-grid { grid-template-columns: 1fr; }
+        .ng-item-card { grid-template-columns: 100px minmax(0, 1fr); }
+        .ng-item-thumb { width: 100px; height: 96px; }
+      }
+    }
+
+    @layer motion {
+      .ng-reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.45s var(--ng-ease), transform 0.45s var(--ng-ease);
+      }
+      .ng-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .ng-reveal, .ng-sig-card, .ng-item-card, .ng-sig-thumb img, .ng-item-thumb img, .ng-modal {
+          animation: none !important;
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-  <div class="hdr">
-    <div><div class="hdr-title">بلک‌استون گریل</div><div class="hdr-sub">برگر و استیک</div></div>
-    <div class="hdr-ic" onclick="showInfo()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v-4M12 8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-  </div>
-
-  <div class="banner">
-    <div class="banner-text">◆ منوی دیجیتال بلک‌استون</div>
-    <div class="banner-sub">کیفیت برتر، طعم بی‌نظیر</div>
-  </div>
-
-  <div class="cats" id="cats"></div>
-  <div class="sec-t" id="sec-title">همه محصولات</div>
-  <div class="grid" id="grid"></div>
-
-  <div class="detail" id="dtl">
-    <div class="dh"><img id="di" src="" onclick="openLightbox()"><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-    <div class="dbo" id="db"></div>
-  </div>
-
-  <div class="lightbox" id="lb" onclick="closeLightbox()"><img id="lb-img" src=""></div>
-
-  <nav class="bnav">
-    <div class="bn ac" onclick="scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="currentColor"/></svg><span>خانه</span></div>
-    <div class="bn" onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>دسته‌ها</span></div>
-    <div class="bn" onclick="showInfo()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v-4M12 8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>اطلاعات</span></div>
-  </nav>
-</div>
-<script src="data/products.js"></script>
-<script>
-const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-const CATS=[
-  {id:'all',n:'همه',im:null},
-  {id:'hot-coffee',n:'قهوه گرم',im:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},
-  {id:'iced-coffee',n:'قهوه سرد',im:'images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg'},
-  {id:'tea',n:'چای',im:'images/persian-tea-traditional-iranian-chai-1.jpg'},
-  {id:'smoothies',n:'اسموتی',im:'images/tropical-smoothie-bowl-fresh-fruit-1.jpg'},
-  {id:'breakfast',n:'صبحانه',im:'images/avocado-toast-brunch-minimal-food-photog-1.jpg'},
-  {id:'desserts',n:'دسر',im:'images/tiramisu-classic-italian-dessert-duste-1.jpg'}
-];
-let cur='all';
-
-function fpr(p){if(typeof p!=='number'||isNaN(p))return'—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان'}
-function starSvg(f){return `<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="${f?'var(--gold)':'#3a3a3a'}" stroke="none"/></svg>`}
-
-function rc(){
-  document.getElementById('cats').innerHTML=CATS.map(c=>{
-    const act=cur===c.id?'ac':'';
-    const inner=c.im?`<img src="${c.im}">`:`<div class="ci">همه</div>`;
-    return `<div class="cat ${act}" onclick="sc('${c.id}')"><div class="cc">${inner}</div><div class="cn">${c.n}</div></div>`;
-  }).join('');
-}
-
-function rg(){
-  let items=PRODUCTS;
-  if(cur!=='all')items=items.filter(p=>p.category_id===cur);
-  const catName=CATS.find(c=>c.id===cur)?.n||'همه';
-  document.getElementById('sec-title').textContent=catName;
-  document.getElementById('grid').innerHTML=items.map((p,i)=>{
-    const stars=Array.from({length:5},(_, j)=>starSvg(j<4)).join('');
-    const ts=['۱۵','۲۰','۲۵','۳۰','۳۵'];
-    return `<div class="cd" style="animation-delay:${i*0.05}s" onclick="od('${p.id}')">
-      <div class="cd-img">${p.photo?`<img src="${p.photo}" loading="lazy">`:'<div class="mi">عکس در انتظار تأمین</div>'}</div>
-      <div class="cd-info">
-        <div class="cd-name">${p.name}</div>
-        <div class="cd-rest">بلک‌استون</div>
-        <div class="cd-stars">${stars}</div>
-        <div class="cd-meta">
-          <div class="cd-time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${ts[i%ts.length]} دقیقه</div>
-          <div class="cd-price">${fpr(p.price)}</div>
+  <div class="ng-shell">
+    <header class="ng-hero">
+      <img class="ng-hero-media" src="images/hero-night-grill-flames.webp" alt="استیک گریل‌شده روی شعله ذغال در گریل و کافه شبانه" loading="eager" fetchpriority="high" decoding="async">
+      <div class="ng-hero-scrim" aria-hidden="true"></div>
+      <div class="ng-hero-content">
+        <div>
+          <div class="ng-badge">
+            <span class="ng-badge-dot" aria-hidden="true"></span>
+            <span id="ngHeroBadge">استیک‌هاوس، برگر ذغالی و لانژ شبانه</span>
+          </div>
+          <h1 class="ng-title" id="ngBrandName">گریل و کافه شبانه</h1>
+          <p class="ng-tagline" id="ngBrandTagline">برش‌های واکس‌ایج گوشت، برگرهای دست‌ساز روی آتش باز و بار نوشیدنی شبانه در فضایی آرام و گرم</p>
+          <div class="ng-meta-pills" id="ngMetaPills"></div>
+        </div>
+        <div class="ng-hero-aside" aria-label="شاخص‌های منو">
+          <div class="ng-stat-box">
+            <span class="ng-stat-val" id="ngTotalDishes">۴۰</span>
+            <span class="ng-stat-lbl">آیتم منو</span>
+          </div>
+          <div class="ng-stat-box">
+            <span class="ng-stat-val">۳۸۰°</span>
+            <span class="ng-stat-lbl">دمای گریل زغال</span>
+          </div>
+          <div class="ng-stat-box">
+            <span class="ng-stat-val">۲۱ روز</span>
+            <span class="ng-stat-lbl">عمل‌آوری گوشت</span>
+          </div>
         </div>
       </div>
-    </div>`;
-  }).join('');
-}
+    </header>
 
-function sc(id){cur=id;rc();rg()}
+    <div class="ng-nav-wrap">
+      <nav class="ng-nav" id="ngCategoryNav" aria-label="دسته‌بندی‌های گریل و کافه شبانه"></nav>
+    </div>
 
-function od(pid){
-  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  const i=document.getElementById('di'),m=document.getElementById('dm');
-  if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}
-  else{i.style.display='none';m.style.display='flex';}
-  document.getElementById('db').innerHTML=`
-    <h2 class="dt">${p.name}</h2>
-    <p class="dd">${p.description||''}</p>
-    <div class="dp">${fpr(p.price)}</div>
-    ${!p.available?'<div class="unavail">این محصول در حال حاضر در دسترس نیست</div>':''}
-    <div class="ds"><h4><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ترکیبات</h4>
-    <div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">—</span>'}</div></div>
-    <div class="ds"><h4><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>آلرژن‌ها</h4>
-    <div class="ch">${(p.allergens||[]).map(a=>'<span class="all">'+(AF[a]||a)+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">ندارد</span>'}</div></div>`;
-  document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';
-}
-function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
-function openLightbox(){const s=document.getElementById('di').src;if(s){document.getElementById('lb-img').src=s;document.getElementById('lb').classList.add('open');}}
-function closeLightbox(){document.getElementById('lb').classList.remove('open');}
-function showInfo(){alert('بلک‌استون گریل\nبرگر و استیک\n\nمنوی دیجیتال — برای مشاهده جزئیات روی هر محصول کلیک کنید.')}
+    <section id="ngSignatureSection" aria-labelledby="ngSignatureHeading">
+      <div class="ng-section-head">
+        <div class="ng-section-title-wrap">
+          <span class="ng-copper-bar" aria-hidden="true"></span>
+          <h2 class="ng-section-title" id="ngSignatureHeading">برش‌های امضای سرآشپز</h2>
+        </div>
+        <span class="ng-section-sub">پخت سفارشی: رِر، مدیوم یا ول‌دان</span>
+      </div>
+      <div class="ng-signature-grid" id="ngSignatureGrid"></div>
+    </section>
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();cd();}});
-rc();rg();
-</script>
+    <main id="ngMenuRoot" aria-live="polite"></main>
+
+    <footer class="ng-footer" id="ngFooter"></footer>
+  </div>
+
+  <div class="ng-modal-backdrop" id="ngModal" role="dialog" aria-modal="true" aria-labelledby="ngModalTitle">
+    <div class="ng-modal">
+      <button type="button" class="ng-modal-close" id="ngModalClose" aria-label="بستن جزئیات">×</button>
+      <div class="ng-modal-media" id="ngModalMedia"></div>
+      <div class="ng-modal-body">
+        <div class="ng-modal-title-row">
+          <h2 class="ng-modal-title" id="ngModalTitle"></h2>
+          <div class="ng-price" id="ngModalPrice"></div>
+        </div>
+        <p class="ng-modal-desc" id="ngModalDesc"></p>
+        <div class="ng-modal-tags" id="ngModalTags"></div>
+        <div class="ng-modal-note" id="ngModalNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function esc(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function faNum(num) {
+        return Number(num || 0).toLocaleString('fa-IR');
+      }
+
+      function placeholderMarkup(title) {
+        return '<svg viewBox="0 0 160 120" width="100%" height="100%" role="img" aria-label="' + esc(title || 'بدون تصویر') + '" style="background:#1B1714;">' +
+          '<rect x="10" y="10" width="140" height="100" rx="12" fill="none" stroke="rgba(232,155,84,0.28)" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+          '<path d="M55 72 L80 42 L105 72 Z" fill="none" stroke="#D47234" stroke-width="2"/>' +
+          '<text x="80" y="92" text-anchor="middle" font-size="11" fill="#B6AA9B">بدون تصویر</text></svg>';
+      }
+
+      var defaultData = {
+        restaurant: {
+          name: 'گریل و کافه شبانه',
+          tagline: 'برش‌های واکس‌ایج گوشت، برگرهای دست‌ساز روی آتش باز و لانژ نوشیدنی‌های تخصصی شبانه',
+          hours: 'هر روز ۱۷:۰۰ تا ۰۱:۳۰ بامداد',
+          phone: '۰۲۱-۲۶۴۰۹۸۱۰',
+          address: 'تهران، الهیه، نبش خیابان فرشته، پلاک ۱۲',
+          currency: 'تومان'
+        },
+        categories: [
+          { id: 'steaks', name: 'استیک و برش‌های ویژه', description: 'گوشت راسته و فیله عمل‌آوری‌شده ۲۱ روزه روی گریل ذغالی' },
+          { id: 'grill-sea', name: 'گریل مرغ و دریایی', description: 'فیله‌های تازه مرینیت‌شده با گیاهان معطر و کره لیمو' },
+          { id: 'burgers', name: 'برگرهای دست‌ساز زغالی', description: 'نان بریوش تنوری و گوشت گوساله تازه با سس‌های امضای شبانه' },
+          { id: 'pasta', name: 'پاستا و بشقاب‌های داغ', description: 'پاستاهای ایتالیایی با سس‌های پخته‌شده در آشپزخانه' },
+          { id: 'starters', name: 'پیش‌غذاهای داغ و اسنک بار', description: 'مناسب اشتراک‌گذاری کنار میز پیش از غذای اصلی' },
+          { id: 'salads', name: 'سالادهای همراه گریل', description: 'سبزیجات ترد فصل با سس‌های دست‌ساز' },
+          { id: 'desserts', name: 'دسرهای شبانه', description: 'پایان شیرین و گرم در کنار اسپرسو' },
+          { id: 'lounge-bar', name: 'قهوه تخصصی و بار شبانه', description: 'اسپرسوهای برشته‌کاری اختصاصی و نوشیدنی‌های خنک دست‌ساز' }
+        ],
+        products: [
+          // 1. Steaks (6)
+          { id: 'ng-01', category_id: 'steaks', name: 'استیک تاماهاوک دودی واکس‌ایج (۴۵۰ گرم)', description: 'برش دنده استخوان‌دار گوساله ۲۱ روزه با کره رزماری، سیر تنوری و سبزیجات کبابی', price: 1480000, image: 'images/tomahawk-steak-smoke.webp', is_featured: true, is_available: true, ingredients: ['راسته استخوان‌دار', 'کره رزماری', 'سیر کبابی', 'فلفل سیاه درشت'], allergens: ['لبنیات'] },
+          { id: 'ng-02', category_id: 'steaks', name: 'ریب‌آی زغالی با سس پیاز کاراملی', description: '۳۰۰ گرم ریب‌آی آبدار گریل‌شده روی ذغال بلوط به همراه سیب‌زمینی ودج تنوری', price: 1180000, is_featured: true, is_available: true, image: 'images/grilled-steak-fine-dining-dark-moody-foo-2.webp', ingredients: ['ریب‌آی گوساله', 'پیاز کاراملی', 'آویشن تازه'], allergens: [] },
+          { id: 'ng-03', category_id: 'steaks', name: 'دنده کبابی دودی آهسته‌پخت (BBQ Ribs)', description: '۶ ساعت پخت آرام با سس باربیکیو خانگی دودی، ذرت گریل‌شده و سالاد تازه', price: 960000, is_featured: true, is_available: true, image: 'images/bbq-beef-ribs-board.webp', ingredients: ['دنده گوساله', 'سس باربیکیو دودی', 'ذرت شیرین', 'فلفل دلمه‌ای کبابی'], allergens: ['خردل'] },
+          { id: 'ng-04', category_id: 'steaks', name: 'فیله‌مینیون کلاسیک با کره ترافل', description: '۲۵۰ گرم لطیف‌ترین بخش فیله گوساله همراه با مارچوبه گریل و سس قارچ ترافل', price: 1290000, is_available: true, image: 'images/grilled-steak-fine-dining-dark-moody-foo-3.webp', ingredients: ['فیله گوساله', 'کره ترافل', 'مارچوبه'], allergens: ['لبنیات'] },
+          { id: 'ng-05', category_id: 'steaks', name: 'استیک نیویورک استریپ و فلفل سبز', description: '۳۲۰ گرم راسته با سس خامه‌ای فلفل سبز و پوره سیب‌زمینی رزماری', price: 1090000, is_available: true, image: 'images/new-york-strip-steak-sliced.webp', ingredients: ['راسته گوساله', 'فلفل سبز تازه', 'خامه'], allergens: ['لبنیات'] },
+          { id: 'ng-06', category_id: 'steaks', name: 'مدالیون فیله گوساله و سس قارچ وحشی', description: 'دو تکه مدالیون گریل‌شده با سس غلیظ قارچ شیتاکه و سرکه بالزامیک کهنه', price: 1120000, is_available: false, image: 'images/beef-tenderloin-mushroom-medallions.webp', ingredients: ['فیله گوساله', 'قارچ وحشی', 'بالزامیک'], allergens: [] },
+
+          // 2. Grill Chicken & Seafood (5)
+          { id: 'ng-07', category_id: 'grill-sea', name: 'فیله سالمون نروژی گریل با مارچوبه', description: '۲۴۰ گرم سالمون تازه با پوست ترد، مارچوبه گریل، لیمو کبابی و کره شوید', price: 890000, is_available: true, image: 'images/grilled-salmon-asparagus.webp', ingredients: ['سالمون نروژی', 'مارچوبه', 'لیمو تازه'], allergens: ['ماهی'] },
+          { id: 'ng-08', category_id: 'grill-sea', name: 'شاه‌میگو گریل با کره سیر و کیپر', description: 'میگوهای درشت گریل‌شده روی شعله تند با سس کره لیمو، جعفری و کیپر', price: 840000, is_available: true, image: 'images/garlic-butter-shrimp-dark.webp', ingredients: ['شاه‌میگو', 'کره سیر', 'کیپر', 'لیمو'], allergens: ['سخت‌پوستان', 'لبنیات'] },
+          { id: 'ng-09', category_id: 'grill-sea', name: 'استیک سینه مرغ گریل با سبزیجات معطر', description: 'سینه مرغ مرینیت‌شده در روغن زیتون و رزماری همراه با کدو و فلفل کبابی', price: 465000, is_available: true, image: 'images/chicken-steak-grilled-plate-vegetables-1.webp', ingredients: ['سینه مرغ', 'رزماری', 'سبزیجات کبابی'], allergens: [] },
+          { id: 'ng-10', category_id: 'grill-sea', name: 'هشت‌پای مدیترانه‌ای گریل‌شده', description: 'هشت‌پای آرام‌پز و برشته‌شده روی ذغال با سیب‌زمینی گریل، پاپریکا دودی و روغن زیتون', price: 940000, is_available: true, image: 'images/grilled-octopus-plate.webp', ingredients: ['هشت‌پا', 'روغن زیتون فرابکر', 'پاپریکا دودی'], allergens: ['نرم‌تنان'] },
+          { id: 'ng-11', category_id: 'grill-sea', name: 'شیشلیک بره معطر با کره و سماق', description: 'دنده‌های بره تازه مرینیت‌شده با پیاز و ماست چکیده، سرو با پیاز کبابی', price: 980000, is_available: true, image: 'images/shishlik-lamb-chops.webp', ingredients: ['دنده بره', 'زعفران', 'سماق'], allergens: [] },
+
+          // 3. Burgers (6)
+          { id: 'ng-12', category_id: 'burgers', name: 'دبل اسمَش برگر شبانه با چدار و بیکن', description: 'دو عدد پتی ۱۵۰ گرمی گوشت تازه روی صفحه داغ با پنیر چدار، پیاز کاراملی و سس شبانه', price: 495000, is_available: true, image: 'images/double-smash-burger-dark.webp', ingredients: ['گوشت گوساله', 'پنیر چدار', 'نان بریوش', 'بیکن گوساله'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-13', category_id: 'burgers', name: 'بلک‌برگر ذغالی با سس قارچ و ترافل', description: 'نان برگر سیاه با پودر ذغال خوراکی، پتی ۲۰۰ گرمی گوساله، پنیر گودا و مایونز ترافل', price: 525000, is_available: true, image: 'images/black-burger-dark-bun-sesame-overhead-1.webp', ingredients: ['نان ذغالی', 'گوشت گوساله', 'قارچ تفت‌داده', 'ترافل'], allergens: ['گلوتن', 'لبنیات', 'کنجد'] },
+          { id: 'ng-14', category_id: 'burgers', name: 'برگر پیاز سوخاری ترد و دبل چیز', description: 'سه لایه گوشت کبابی با پیاز حلقه‌ای سوخاری، سس خردل عسلی و کاهوی ترد', price: 540000, is_available: true, image: 'images/crispy-onion-smash-burger.webp', ingredients: ['پتی گوساله', 'پیاز سوخاری', 'چدار مذاب'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-15', category_id: 'burgers', name: 'سینی برگر و حلقه‌های پیاز شبانه', description: 'برگر باربیکیو با پیاز داغ کاراملی، حلقه‌های پیاز سوخاری و سیب‌زمینی سرخ‌کرده ترد', price: 560000, is_available: true, image: 'images/burger-onion-rings-feast.webp', ingredients: ['گوشت گریل', 'سس باربیکیو', 'آنیون رینگ'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-16', category_id: 'burgers', name: 'بلک‌برگر دبل پنیر و هالوپینو تند', description: 'نان سیاه کنجدی، پتی گریل تند با فلفل هالوپینو، گوجه خشک و سس چیپوتله', price: 490000, is_available: true, image: 'images/black-burger-dark-bun-sesame-overhead-2.webp', ingredients: ['نان ذغالی', 'هالوپینو', 'سس چیپوتله'], allergens: ['گلوتن', 'کنجد'] },
+          { id: 'ng-17', category_id: 'burgers', name: 'اسموکی رویال برگر و بیکن ترد', description: 'برگر دست‌ساز ذغالی با سس دودی خانگی و خیارشور تخمیری', price: 475000, is_available: true, image: 'images/black-burger-dark-bun-sesame-overhead-4.webp', ingredients: ['گوشت راسته', 'خیارشور تخمیری', 'پنیر چدار'], allergens: ['گلوتن', 'لبنیات'] },
+
+          // 4. Pasta & Hot Bowls (4)
+          { id: 'ng-18', category_id: 'pasta', name: 'فتوچینی آلفردو با پارمسان کهنه', description: 'نودل فتوچینی تازه با سس خامه و کره سیر، قارچ، مرغ گریل و پنیر پارمسان رنده‌شده', price: 435000, is_available: true, image: 'images/fettuccine-alfredo-dark.webp', ingredients: ['فتوچینی', 'خامه', 'پارمسان', 'مرغ گریل'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-19', category_id: 'pasta', name: 'اسپاگتی بولونز آرام‌پز ایتالیایی', description: 'سس گوشت چرخ‌کرده پخته‌شده ۴ ساعته با گوجه فرنگی سان مارزانو، ریحان و پارمسان', price: 420000, is_available: true, image: 'images/spaghetti-bolognese-meat-sauce-overhead--1.webp', ingredients: ['اسپاگتی', 'راگوی گوشت', 'گوجه', 'پارمسان'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-20', category_id: 'pasta', name: 'پنه آرابیاتا تند با ریحان تازه', description: 'پاستای پنه با سس تند گوجه و سیر بوداده، زیتون سیاه و روغن فلفل', price: 365000, is_available: true, image: 'images/penne-arrabbiata-basil.webp', ingredients: ['پنه', 'فلفل چیلی', 'سیر', 'ریحان'], allergens: ['گلوتن'] },
+          { id: 'ng-21', category_id: 'pasta', name: 'ریزوتوی سبز ریحان و مارچوبه', description: 'برنج آربوریوی ایتالیایی پخته‌شده با عصاره سبزیجات، پستو ریحان و پارمسان', price: 395000, is_available: true, image: 'images/green-risotto-overhead.webp', ingredients: ['برنج آربوریو', 'پستو ریحان', 'مارچوبه'], allergens: ['لبنیات', 'مغزها'] },
+
+          // 5. Starters & Bar Snacks (6)
+          { id: 'ng-22', category_id: 'starters', name: 'موزارلا استیک طلایی با سس مارینارا', description: 'چوب‌های پنیر موزارلای کشدار سوخاری شده در پودر سوخاری گیاهی همراه با دیپ گوجه', price: 295000, is_available: true, image: 'images/crispy-mozzarella-sticks.webp', ingredients: ['پنیر موزارلا', 'پودر سوخاری', 'سس دیپ'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-23', category_id: 'starters', name: 'ودج سیب‌زمینی تنوری با رزماری و سیر', description: 'سیب‌زمینی‌های قاچ درشت برشته‌شده در فر با نمک دریایی، رزماری و سس آیولی', price: 235000, is_available: true, image: 'images/rosemary-potato-wedges.webp', ingredients: ['سیب‌زمینی', 'رزماری تازه', 'نمک دریایی'], allergens: ['تخم‌مرغ'] },
+          { id: 'ng-24', category_id: 'starters', name: 'کارپاچو راسته گوساله با روکولا و پارمسان', description: 'ورقه‌های بسیار نازک گوشت خام عمل‌آوری‌شده، روغن زیتون، کیپر و پرک پارمسان', price: 410000, is_available: true, image: 'images/beef-carpaccio-plate.webp', ingredients: ['فیله عمل‌آوری‌شده', 'برگ روکولا', 'پارمسان'], allergens: ['لبنیات'] },
+          { id: 'ng-25', category_id: 'starters', name: 'بروشتای گوجه گیلاسی و ریحان', description: 'نان باگت برشته‌شده روی گریل با مخلوط گوجه فرنگی تازه، سیر و سرکه بالزامیک', price: 225000, is_available: true, image: 'images/bruschetta-tomato-basil-olive-oil-crosti-1.webp', ingredients: ['نان خمیرترش', 'گوجه گیلاسی', 'ریحان'], allergens: ['گلوتن'] },
+          { id: 'ng-26', category_id: 'starters', name: 'نان سیر کره‌ای برشته تنوری', description: 'نان تازه تنوری با کره سیر و جعفری خردشده و روکش پنیر پیتزا', price: 195000, is_available: true, image: 'images/garlic-bread-fresh-baked-baguette-1.webp', ingredients: ['باگت تازه', 'کره سیر', 'موزارلا'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-27', category_id: 'starters', name: 'حمص کلاسیک با روغن زیتون و نان پیتای گرم', description: 'پوره نخود و ارده با پاپریکای دودی و نان پیتای برشته‌شده روی گریل', price: 245000, is_available: true, image: 'images/hummus-pita-mezze.webp', ingredients: ['نخود', 'ارده', 'روغن زیتون'], allergens: ['کنجد', 'گلوتن'] },
+
+          // 6. Salads (4)
+          { id: 'ng-28', category_id: 'salads', name: 'سالاد سزار کلاسیک با فیله مرغ گریل', description: 'کاهوی رسمی ترد، کروتان سیر، پرک پارمسان، سس سزار اصیل و فیله مرغ کبابی', price: 345000, is_available: true, image: 'images/caesar-salad-overhead-photography-white--1.webp', ingredients: ['کاهو رسمی', 'فیله مرغ گریل', 'پارمسان', 'کروتان'], allergens: ['گلوتن', 'لبنیات', 'تخم‌مرغ'] },
+          { id: 'ng-29', category_id: 'salads', name: 'سالاد مدیترانه‌ای زیتون و پنیر فتا', description: 'گوجه گیلاسی، خیار، پیاز قرمز، زیتون کالاماتا و مکعب‌های پنیر فتا با سس لیمو و آویشن', price: 295000, is_available: true, image: 'images/greek-feta-olive-salad.webp', ingredients: ['پنیر فتا', 'زیتون', 'خیار و گوجه'], allergens: ['لبنیات'] },
+          { id: 'ng-30', category_id: 'salads', name: 'کاسه کینوا، مرغ گریل و آووکادو', description: 'کینوای سه‌رنگ، فیله مرغ گریل، آووکادو تازه، هویج و گوجه گیلاسی با سس لیمو', price: 390000, is_available: true, image: 'images/chicken-quinoa-protein-bowl.webp', ingredients: ['کینوا', 'آووکادو', 'سینه مرغ'], allergens: [] },
+          { id: 'ng-31', category_id: 'salads', name: 'تست آووکادو و تخم‌مرغ برای میز اشتراکی', description: 'نان خمیرترش برشته، پوره آووکادو، تخم‌مرغ پوچ‌شده و فلفل سیاه', price: 285000, is_available: true, image: 'images/avocado-toast-egg-poached-sourdough-plat-1.webp', ingredients: ['نان خمیرترش', 'آووکادو', 'تخم‌مرغ'], allergens: ['گلوتن', 'تخم‌مرغ'] },
+
+          // 7. Desserts (4)
+          { id: 'ng-32', category_id: 'desserts', name: 'لاوا کیک شکلات تلخ با سس وانیل', description: 'کیک شکلاتی داغ با مغز شکلات مذاب ۷۰ درصد و تمشک تازه روی بشقاب سنگی', price: 275000, is_available: true, image: 'images/chocolate-lava-cake-dark.webp', ingredients: ['شکلات تلخ بلژیکی', 'کره', 'تخم‌مرغ', 'سس وانیل'], allergens: ['گلوتن', 'لبنیات', 'تخم‌مرغ'] },
+          { id: 'ng-33', category_id: 'desserts', name: 'براونی فاج دو‌شکلاته داغ', description: 'کیک براونی فشرده و شکلاتی سرو شده گرم به همراه تکه‌های شکلات تلخ', price: 225000, is_available: true, image: 'images/chocolate-brownie-fudgy-stack-plate-over-1.webp', ingredients: ['شکلات تلخ', 'کاکائو', 'بادام'], allergens: ['گلوتن', 'مغزها'] },
+          { id: 'ng-34', category_id: 'desserts', name: 'چیزکیک تنوری نیویورکی', description: 'چیزکیک خامه‌ای با پایه بیسکویت کره‌ای و سس توت‌های جنگلی', price: 245000, is_available: true, image: 'images/new-york-cheesecake-slice-cafe-plate-pho-2.webp', ingredients: ['پنیر خامه‌ای', 'توت جنگلی'], allergens: ['گلوتن', 'لبنیات'] },
+          { id: 'ng-35', category_id: 'desserts', name: 'تیرامیسوی اسپرسو شبانه', description: 'لایه بیسکویت لیدی‌فینگر آغشته به اسپرسو دبل و کرم ماسکارپونه', price: 240000, is_available: true, image: 'images/tiramisu-italian-dessert-slice-cocoa-pla-1.webp', ingredients: ['پنیر ماسکارپونه', 'اسپرسو', 'پودر کاکائو'], allergens: ['گلوتن', 'لبنیات', 'تخم‌مرغ'] },
+
+          // 8. Coffee & Lounge Drinks (5)
+          { id: 'ng-36', category_id: 'lounge-bar', name: 'کاپوچینو و لاته‌آرت برشته‌تیره', description: 'اسپرسو دبل عربیکا ۱۰۰٪ با شیر مخملی بخارداده', price: 145000, is_available: true, image: 'images/cappuccino-art-cafe.webp', ingredients: ['دانه عربیکا', 'شیر تازه'], allergens: ['لبنیات'] },
+          { id: 'ng-37', category_id: 'lounge-bar', name: 'آیس موکا شبانه با شکلات تلخ', description: 'اسپرسو سرد، سس شکلات تلخ بلژیکی، یخ کریستالی و خامه زده‌شده', price: 185000, is_available: true, image: 'images/iced-mocha-coffee-drink-whipped-cream-pl-1.webp', ingredients: ['اسپرسو', 'شکلات تلخ', 'شیر'], allergens: ['لبنیات'] },
+          { id: 'ng-38', category_id: 'lounge-bar', name: 'موهیتو لیمو ترش و نعنای تازه', description: 'برگ نعنای کوبیده‌شده، لیموترش تازه، سودا و یخ خردشده', price: 165000, is_available: true, image: 'images/mojito-lime-mint-drink-glass-cafe-photog-1.webp', ingredients: ['لیموی تازه', 'نعنا', 'سودا'], allergens: [] },
+          { id: 'ng-39', category_id: 'lounge-bar', name: 'لیموناد دست‌ساز نعنا و یخ', description: 'آب لیمو ترش طبیعی، شربت نیشکر سبک و برگ نعنا', price: 145000, is_available: true, image: 'images/fresh-mint-lemonade-glass.webp', ingredients: ['لیموترش', 'نعنا تازه'], allergens: [] },
+          { id: 'ng-40', category_id: 'lounge-bar', name: 'شیک وانیل ماداگاسکار و کارامل', description: 'بستنی وانیل دست‌ساز، شیر پرچرب و کارامل نمکی', price: 195000, is_available: true, image: 'images/vanilla-milkshake-whipped-cream-pexels-s-2.webp', ingredients: ['بستنی وانیلی', 'شیر', 'کارامل'], allergens: ['لبنیات'] }
+        ]
+      };
+
+      function normalizeMenuData(raw) {
+        var source = (raw && typeof raw === 'object') ? raw : defaultData;
+        var rest = source.restaurant || defaultData.restaurant;
+        var rawCats = Array.isArray(source.categories) ? source.categories : [];
+        var rawProds = Array.isArray(source.products) ? source.products : null;
+
+        var categories = [];
+        var products = [];
+
+        if (rawCats.length > 0 && rawCats.some(function (c) { return Array.isArray(c.products); })) {
+          rawCats.forEach(function (c, idx) {
+            var cid = c.id !== undefined ? c.id : ('cat-' + idx);
+            categories.push({
+              id: cid,
+              name: c.name || 'دسته‌بندی',
+              description: c.description || ''
+            });
+            (c.products || []).forEach(function (p) {
+              products.push(Object.assign({}, p, { category_id: cid }));
+            });
+          });
+        } else {
+          categories = rawCats.length ? rawCats : defaultData.categories;
+          products = rawProds || defaultData.products;
+        }
+
+        return {
+          restaurant: {
+            name: rest.name || defaultData.restaurant.name,
+            tagline: rest.tagline || rest.description || defaultData.restaurant.tagline,
+            hours: rest.hours || rest.working_hours || defaultData.restaurant.hours,
+            phone: rest.phone || defaultData.restaurant.phone,
+            address: rest.address || defaultData.restaurant.address,
+            currency: rest.currency || 'تومان'
+          },
+          categories: categories,
+          products: products
+        };
+      }
+
+      var data = normalizeMenuData(window.__MENU_DATA__);
+      var currency = data.restaurant.currency || 'تومان';
+      var byId = Object.create(null);
+      data.products.forEach(function (p) { byId[String(p.id)] = p; });
+
+      document.title = data.restaurant.name + ' — منوی دیجیتال';
+      document.getElementById('ngBrandName').textContent = data.restaurant.name;
+      document.getElementById('ngBrandTagline').textContent = data.restaurant.tagline;
+      document.getElementById('ngTotalDishes').textContent = faNum(data.products.length);
+
+      var pills = [];
+      if (data.restaurant.hours) pills.push('<span class="ng-meta-pill">ساعت سرویس: ' + esc(data.restaurant.hours) + '</span>');
+      if (data.restaurant.phone) pills.push('<span class="ng-meta-pill">تلفن رزرو: ' + esc(data.restaurant.phone) + '</span>');
+      if (data.restaurant.address) pills.push('<span class="ng-meta-pill">' + esc(data.restaurant.address) + '</span>');
+      document.getElementById('ngMetaPills').innerHTML = pills.join('');
+
+      // Signature spotlight
+      var featured = data.products.filter(function (p) { return p.is_featured || p.featured; });
+      if (featured.length === 0) featured = data.products.slice(0, 3);
+      featured = featured.slice(0, 3);
+
+      var sigSection = document.getElementById('ngSignatureSection');
+      var sigGrid = document.getElementById('ngSignatureGrid');
+      if (featured.length === 0) {
+        sigSection.style.display = 'none';
+      } else {
+        sigGrid.innerHTML = featured.map(function (item) {
+          var avail = item.is_available !== false && item.available !== false;
+          var media = item.image
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="eager" decoding="async">'
+            : placeholderMarkup(item.name);
+          return '<button type="button" class="ng-sig-card ng-reveal' + (avail ? '' : ' is-unavailable') + '" data-item-id="' + esc(item.id) + '">' +
+            '<div class="ng-sig-thumb">' + media +
+              '<span class="ng-sig-tag">' + (avail ? 'برش ویژه سرآشپز' : 'ناموجود') + '</span>' +
+            '</div>' +
+            '<div class="ng-sig-body">' +
+              '<h3 class="ng-sig-name">' + esc(item.name) + '</h3>' +
+              '<p class="ng-sig-desc">' + esc(item.description || '') + '</p>' +
+              '<div class="ng-sig-foot">' +
+                '<span class="ng-price">' + faNum(item.price) + '<small>' + esc(currency) + '</small></span>' +
+                '<span class="ng-inspect-hint">مشاهده جزئیات ←</span>' +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      // Nav & Categories
+      var navEl = document.getElementById('ngCategoryNav');
+      var rootEl = document.getElementById('ngMenuRoot');
+      var navHtml = [];
+      var secHtml = [];
+
+      data.categories.forEach(function (cat, idx) {
+        var items = data.products.filter(function (p) { return String(p.category_id) === String(cat.id); });
+        if (!items.length) return;
+        var secId = 'ng-cat-' + esc(cat.id);
+        navHtml.push(
+          '<button type="button" class="ng-nav-btn' + (navHtml.length === 0 ? ' is-active' : '') + '" data-target="' + secId + '">' +
+            '<span>' + esc(cat.name) + '</span>' +
+            '<span class="ng-nav-count">' + faNum(items.length) + '</span>' +
+          '</button>'
+        );
+
+        var cardsHtml = items.map(function (item) {
+          var avail = item.is_available !== false && item.available !== false;
+          var imgHtml = item.image
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" decoding="async">'
+            : placeholderMarkup(item.name);
+          var chips = [];
+          if (!avail) chips.push('<span class="ng-chip is-out">ناموجود</span>');
+          if (Array.isArray(item.allergens) && item.allergens.length) {
+            chips.push('<span class="ng-chip">' + esc(item.allergens[0]) + '</span>');
+          }
+          return '<button type="button" class="ng-item-card ng-reveal' + (avail ? '' : ' is-unavailable') + '" data-item-id="' + esc(item.id) + '">' +
+            '<div class="ng-item-thumb">' + imgHtml + '</div>' +
+            '<div class="ng-item-info">' +
+              '<div>' +
+                '<div class="ng-item-top"><h3 class="ng-item-name">' + esc(item.name) + '</h3></div>' +
+                '<p class="ng-item-desc">' + esc(item.description || '') + '</p>' +
+              '</div>' +
+              '<div class="ng-item-bottom">' +
+                '<span class="ng-price">' + faNum(item.price) + '<small>' + esc(currency) + '</small></span>' +
+                '<div class="ng-chip-row">' + chips.join('') + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        secHtml.push(
+          '<section class="ng-cat-section" id="' + secId + '">' +
+            '<div class="ng-section-head">' +
+              '<div class="ng-section-title-wrap">' +
+                '<span class="ng-copper-bar" aria-hidden="true"></span>' +
+                '<div>' +
+                  '<h2 class="ng-section-title">' + esc(cat.name) + '</h2>' +
+                  (cat.description ? '<p class="ng-section-sub">' + esc(cat.description) + '</p>' : '') +
+                '</div>' +
+              '</div>' +
+              '<span class="ng-section-sub">' + faNum(items.length) + ' مورد</span>' +
+            '</div>' +
+            '<div class="ng-cat-grid">' + cardsHtml + '</div>' +
+          '</section>'
+        );
+      });
+
+      if (!secHtml.length) {
+        rootEl.innerHTML = '<div class="ng-empty">در حال حاضر موردی در منو ثبت نشده است.</div>';
+      } else {
+        navEl.innerHTML = navHtml.join('');
+        rootEl.innerHTML = secHtml.join('');
+      }
+
+      document.getElementById('ngFooter').innerHTML =
+        '<div><strong>' + esc(data.restaurant.name) + '</strong> — منوی دیجیتال نمایشی</div>' +
+        '<div>' + esc(data.restaurant.address || '') + (data.restaurant.phone ? ' | ' + esc(data.restaurant.phone) : '') + '</div>';
+
+      // Smooth category scroll
+      navEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.ng-nav-btn');
+        if (!btn) return;
+        navEl.querySelectorAll('.ng-nav-btn').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var sec = document.getElementById(btn.getAttribute('data-target'));
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Reveal observer
+      var revealNodes = document.querySelectorAll('.ng-reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealNodes.forEach(function (el, i) {
+          el.style.transitionDelay = Math.min((i % 8) * 35, 210) + 'ms';
+          io.observe(el);
+        });
+      } else {
+        revealNodes.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // View-Only Detail Modal
+      var modal = document.getElementById('ngModal');
+      var modalMedia = document.getElementById('ngModalMedia');
+      var modalTitle = document.getElementById('ngModalTitle');
+      var modalPrice = document.getElementById('ngModalPrice');
+      var modalDesc = document.getElementById('ngModalDesc');
+      var modalTags = document.getElementById('ngModalTags');
+      var modalNote = document.getElementById('ngModalNote');
+
+      function openModal(item) {
+        if (!item) return;
+        var avail = item.is_available !== false && item.available !== false;
+        modalMedia.innerHTML = item.image
+          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '">'
+          : placeholderMarkup(item.name);
+        modalTitle.textContent = item.name || '';
+        modalPrice.innerHTML = faNum(item.price) + '<small>' + esc(currency) + '</small>';
+        modalDesc.textContent = item.description || '';
+
+        var tags = [];
+        if (!avail) tags.push('<span class="ng-chip is-out">در حال حاضر ناموجود</span>');
+        if (Array.isArray(item.ingredients)) {
+          item.ingredients.forEach(function (ing) {
+            tags.push('<span class="ng-modal-tag">' + esc(ing) + '</span>');
+          });
+        }
+        if (Array.isArray(item.allergens)) {
+          item.allergens.forEach(function (al) {
+            tags.push('<span class="ng-modal-tag is-allergen">حساسیت‌زا: ' + esc(al) + '</span>');
+          });
+        }
+        modalTags.innerHTML = tags.join('');
+        modalNote.textContent = avail
+          ? 'این صفحه صرفاً برای مشاهده منو و انتخاب حضوری در سالن است.'
+          : 'این آیتم در حال حاضر در آشپزخانه موجود نیست.';
+        modal.classList.add('is-open');
+      }
+
+      function closeModal() { modal.classList.remove('is-open'); }
+
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('[data-item-id]');
+        if (trigger) {
+          openModal(byId[trigger.getAttribute('data-item-id')]);
+        }
+      });
+      document.getElementById('ngModalClose').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
 </body>
 </html>
