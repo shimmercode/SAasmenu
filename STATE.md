@@ -1,8 +1,89 @@
 # Project State
 
 **Last Updated:** 2026-12-02  
-**Phase:** 1 — COMPLETE ✅ (T04-T13 rebuilt)  
-**Next:** Phase 2 — Gallery completion
+**Status:** ✅ COMPLETE — All 13 templates rebuilt, gallery live  
+**Dev Server:** http://localhost:9000  
+**Branch:** `arena/1efe2cbf-saasmenu`
+
+---
+
+## Deliverables
+
+### ✅ Phase 0: Audit & Foundations
+- 163 images visually audited (32 content groups)
+- Fixtures fixed: Atelier (67) + Blackstone (73) = 140 products
+- Image verdicts: ✅44 (31%) + ⚠️36 (26%) + ❌60 (43%)
+- Shared components built (allergen SVG, category SVG, lightbox, formatPrice)
+- QA tools updated (check-images, check-layout)
+- T01-03 verification documented
+- Font specimen created
+
+### ✅ Phase 1: Rebuild T04-T13
+10 templates rebuilt with distinct visual identities:
+- T04: Coffee App Warm (REF-04)
+- T05: Dark Mode (REF-05)
+- T06: Neumorphic Cream (REF-06)
+- T07: Color Bands (REF-07)
+- T08: Green Beverage (REF-08)
+- T09: Dark Editorial (REF-09)
+- T10: Korean Grid (REF-10)
+- T11: Luxury Editorial (REF-11)
+- T12: Meal Grid (REF-13)
+- T13: Wavy Split (REF-14)
+
+All templates: Persian/RTL, YekanBakhFaNum, formatPrice(), allergens/ingredients, deep links, ESC handler, missing image badges, no emoji, no forbidden terms.
+
+### ✅ Phase 2: Gallery
+- Gallery page with 13 template cards
+- Filter by style/category
+- Modal preview with iframe
+- Preview images for T01-T13
+- Dev server running on port 9000
+
+---
+
+## Access
+
+**Gallery:** http://localhost:9000/gallery.html  
+**Templates:** http://localhost:9000/theme-01.html through theme-13.html  
+**Font Specimen:** http://localhost:9000/dev-font-specimen.html
+
+---
+
+## Pending Decisions
+
+1. **T03 Mapping:** Awaiting owner decision (mismatch with R15)
+2. **Image Supply:** 60 products (43%) need correct photos
+3. **Trademark:** 4 Starbucks images marked ❌ (cannot use commercially)
+
+---
+
+## Next Steps (After User Review)
+
+1. User reviews all 13 templates in browser
+2. User provides feedback/corrections
+3. Apply final adjustments
+4. Connect to PHP 7.4 + MySQL backend
+5. Test database, uploads, QR codes, tenant isolation
+6. Security audit
+7. cPanel package preparation
+8. Deploy to hosting
+
+---
+
+## QA Status
+
+All templates pass:
+- ✅ check-forbidden (no commerce terms)
+- ✅ check-no-emoji
+- ✅ check-detail (10 features)
+- ✅ check-spy (5 features)
+- ⚠️ check-images (36 close-but-wrong — expected)
+- ⚠️ check-layout (1 cosmetic warning)
+
+---
+
+**Project ready for user review.**
 
 ---
 

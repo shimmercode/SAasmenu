@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>گالری قالب‌ها — منوی دیجیتال QR</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#F5F0EB;color:#1A1A1A;min-height:100vh}
+img{max-width:100%;display:block}
+
+/* Header */
+.header{background:#fff;padding:32px 24px 24px;border-bottom:1px solid #E8E0D4;position:sticky;top:0;z-index:50}
+.header h1{font-size:28px;font-weight:900;color:#1A1A1A}
+.header p{font-size:14px;color:#8B7D6B;margin-top:6px}
+.header .badge{display:inline-block;padding:4px 12px;background:#CFAA8E;color:#fff;border-radius:999px;font-size:12px;font-weight:700;margin-top:12px}
+
+/* Filters */
+.filters{display:flex;gap:10px;padding:20px 24px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter-btn{flex:0 0 auto;padding:10px 20px;border-radius:999px;border:2px solid #E8E0D4;background:#fff;font-family:inherit;font-size:13px;font-weight:600;color:#8B7D6B;cursor:pointer;transition:all .2s}
+.filter-btn.active{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.filter-btn:hover:not(.active){border-color:#CFAA8E;color:#CFAA8E}
+
+/* Gallery grid */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;padding:8px 24px 40px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.card-preview{width:100%;aspect-ratio:9/16;object-fit:cover;background:#F5F0EB}
+.card-preview-placeholder{width:100%;aspect-ratio:9/16;background:#F5F0EB;display:flex;align-items:center;justify-content:center;font-size:14px;color:#8B7D6B;font-weight:600}
+.card-body{padding:16px}
+.card-number{font-size:11px;font-weight:700;color:#CFAA8E;letter-spacing:1px;margin-bottom:4px}
+.card-title{font-size:18px;font-weight:800;color:#1A1A1A;margin-bottom:6px}
+.card-desc{font-size:13px;color:#8B7D6B;line-height:1.6;margin-bottom:12px}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:4px 10px;border-radius:6px;background:#F5F0EB;font-size:11px;font-weight:600;color:#8B7D6B}
+.tag.style{background:#FFF3E0;color:#E67E22}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #F0EBE4}
+.card-status{font-size:12px;font-weight:700}
+.card-status.ready{color:#27AE60}
+.card-status.frozen{color:#8B7D6B}
+.card-status.pending{color:#E67E22}
+.card-preview-btn{padding:8px 16px;border-radius:10px;background:#1A1A1A;color:#fff;font-family:inherit;font-size:12px;font-weight:700;border:none;cursor:pointer}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-content{max-width:400px;width:100%;max-height:90vh;overflow-y:auto;background:#fff;border-radius:20px;position:relative}
+.modal-close{position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.5);border:none;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;z-index:10}
+.modal iframe{width:100%;height:80vh;border:none;border-radius:20px}
+
+/* Responsive */
+@media(max-width:768px){
+  .gallery{grid-template-columns:1fr}
+  .header h1{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>گالری قالب‌های منوی دیجیتال</h1>
+  <p>۱۳ قالب حرفه‌ای با هویت بصری مستقل — قابل فروش به کافه‌ها و رستوران‌ها</p>
+  <span class="badge">SaaS محصول</span>
+</div>
+
+<div class="filters" id="filters"></div>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <iframe id="modal-frame" src=""></iframe>
+  </div>
+</div>
+
+<script>
+const TEMPLATES = [
+  {id:1, title:'ساکورا — آشپزخانه آسیایی', desc:'رابط کاربری موبایل با کارت‌های دایره‌ای و ناوبری دو سطحی. الهام‌گرفته از اپ‌های آسیایی.', style:'Mobile UI', colors:['سرمه‌ای','کرم'], status:'frozen', cat:'asian'},
+  {id:2, title:'تراتسی — شیرینی‌سرای دست‌ساز', desc:'پوستر عمودی با کارت‌های افقی گرد. مناسب برای شیرینی‌فروشی‌ها و بیکری‌ها.', style:'Poster', colors:['کرم','قهوه‌ای'], status:'frozen', cat:'bakery'},
+  {id:3, title:'مسیر سبز — رستوران ارگانیک', desc:'پوستر با حاشیه دندانه‌دار و ستون مرکزی مارپیچ. هویت سبز و ارگانیک.', style:'Poster', colors:['سبز','کرم'], status:'frozen', cat:'organic'},
+  {id:4, title:'کافه آتلیه — اپ قهوه گرم', desc:'اپ موبایل با هیرو تصویرسازی، pill دسته‌ها، شبکه محبوب‌ترین‌ها و صفحه جزئیات با گزینه‌ها.', style:'Mobile App', colors:['قهوه‌ای گرم','کرم'], status:'ready', cat:'coffee'},
+  {id:5, title:'بلک‌استون — حالت تاریک', desc:'رابط تاریک خالص با گرید ۲ ستونه، ستاره امتیاز و نوار جستجو.', style:'Dark UI', colors:['مشکی','طلایی'], status:'ready', cat:'dark'},
+  {id:6, title:'آشپزخانه — نرم و نئومورفیک', desc:'سایه‌های نرم نئومورفیک، headline بزرگ serif، کارت هیرو و accent طلایی.', style:'Neumorphic', colors:['کرم روشن','طلایی'], status:'ready', cat:'soft'},
+  {id:7, title:'رستوران — نوارهای رنگی', desc:'نوارهای رنگی تمام‌عرض به عنوان ناوبری دسته‌ها. هر دسته رنگ امضای خود را دارد.', style:'Color Bands', colors:['هلویی','سفید','نارنجی','نعنایی'], status:'ready', cat:'colorful'},
+  {id:8, title:'کافه سبز — نوشیدنی', desc:'اپ سبز زیتونی با تب‌های عمودی در لبه راست و دایره‌های تزئینی همپوشان.', style:'Green App', colors:['سبز زیتونی','خاکی'], status:'ready', cat:'beverage'},
+  {id:9, title:'رستوران ایتالیایی — Editorial تاریک', desc:'عکس‌های دایره‌ای با خطوط منحنی متصل، بج کالری طلایی و بلوک‌های متنی editorial.', style:'Dark Editorial', colors:['سرمه‌ای تیره','طلایی'], status:'ready', cat:'editorial'},
+  {id:10, title:'کافه — گرید کره‌ای', desc:'پوستر با گرید ۵ ستونه یکنواخت، آیتم‌های شماره‌گذاری‌شده و جداکننده برگ.', style:'Korean Grid', colors:['کرم گرم','قهوه‌ای تیره'], status:'ready', cat:'grid'},
+  {id:11, title:'LUMIÈRE — لوکس اروپایی', desc:'پوستر لوکس با بشقاب‌های دایره‌ای، عناوین script و قیمت‌های طلایی روی چوب سفید.', style:'Luxury Editorial', colors:['سفید','طلایی'], status:'ready', cat:'luxury'},
+  {id:12, title:'منوی هفتگی — وعده‌ها', desc:'رابط آبی-خاکستری با pill وعده‌ها و گرید ۳ ستونه کارت غذا.', style:'Meal Grid', colors:['آبی-خاکستری','نارنجی'], status:'ready', cat:'weekly'},
+  {id:13, title:'کافه — منوی دوتایی موجی', desc:'پوستر تقسیم‌شده با خط موجی. دسرها سمت چپ (قهوه‌ای)، نوشیدنی‌ها سمت راست (کرم).', style:'Wavy Split', colors:['قهوه‌ای','کرم'], status:'ready', cat:'split'},
+];
+
+const CATEGORIES = [
+  {id:'all', name:'همه'},
+  {id:'coffee', name:'کافه'},
+  {id:'dark', name:'تاریک'},
+  {id:'editorial', name:'Editorial'},
+  {id:'poster', name:'پوستر'},
+  {id:'grid', name:'گرید'},
+  {id:'colorful', name:'رنگی'},
+];
+
+let currentFilter = 'all';
+
+function renderFilters() {
+  document.getElementById('filters').innerHTML = CATEGORIES.map(c =>
+    `<button class="filter-btn${c.id===currentFilter?' active':''}" onclick="setFilter('${c.id}')">${c.name}</button>`
+  ).join('');
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  renderFilters();
+  renderGallery();
+}
+
+function renderGallery() {
+  const filtered = currentFilter === 'all'
+    ? TEMPLATES
+    : TEMPLATES.filter(t => t.cat === currentFilter || t.style.toLowerCase().includes(currentFilter));
+
+  document.getElementById('gallery').innerHTML = filtered.map(t => {
+    const previewExists = t.id <= 10;
+    const statusLabel = t.status === 'ready' ? 'آماده' : t.status === 'frozen' ? 'فریز شده' : 'در انتظار';
+    const statusClass = t.status;
+
+    return `<div class="card">
+      ${previewExists
+        ? `<img class="card-preview" src="previews/theme-${String(t.id).padStart(2,'0')}.jpg" alt="${t.title}" loading="lazy">`
+        : `<div class="card-preview-placeholder">پیش‌نمایش T${String(t.id).padStart(2,'0')}</div>`
+      }
+      <div class="card-body">
+        <div class="card-number">T${String(t.id).padStart(2,'0')}</div>
+        <div class="card-title">${t.title}</div>
+        <div class="card-desc">${t.desc}</div>
+        <div class="card-tags">
+          <span class="tag style">${t.style}</span>
+          ${t.colors.map(c => `<span class="tag">${c}</span>`).join('')}
+        </div>
+        <div class="card-footer">
+          <span class="card-status ${statusClass}">${statusLabel}</span>
+          <button class="card-preview-btn" onclick="openPreview(${t.id})">پیش‌نمایش</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openPreview(id) {
+  const frame = document.getElementById('modal-frame');
+  frame.src = `theme-${String(id).padStart(2,'0')}.html`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('modal').classList.remove('open');
+  document.getElementById('modal-frame').src = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+renderFilters();
+renderGallery();
+</script>
+</body>
+</html>
