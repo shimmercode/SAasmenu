@@ -3,195 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه قهوه — منوی دیجیتال</title>
+<title>آتلیه</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-
-:root{
-  --brown:#5C4033;
-  --brown-dark:#3E2C1C;
-  --cream:#F5EDE0;
-  --cream-light:#FAF6EE;
-  --text-dark:#2C1810;
-  --text-light:#F5EDE0;
-  --accent:#C49B6A;
-}
-
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#5C4033;--brd:#3E2C1C;--cr:#F5EDE0;--crl:#FAF6EE;--txd:#2C1810;--txl:#F5EDE0;--ac:#C49B6A}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;overflow-x:hidden}
 img{max-width:100%;display:block}
-
 .app{max-width:900px;margin:0 auto;display:flex;min-height:100vh}
-
-/* Left Panel - Dark */
-.left{flex:1;background:var(--brown);color:var(--text-light);padding:40px 30px;position:relative;overflow:hidden}
-.left-wave{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
-.left-wave svg{width:100%;height:100%}
-
-.left-title{font-size:42px;font-weight:900;color:var(--text-light);margin-bottom:8px;position:relative;z-index:2}
-.left-sub{font-size:14px;color:rgba(245,237,224,.7);margin-bottom:30px;position:relative;z-index:2}
-
-.dessert-list{display:flex;flex-direction:column;gap:28px;position:relative;z-index:2}
-.dessert-item{display:flex;align-items:center;gap:14px;cursor:pointer;padding:10px;border-radius:12px;transition:background .2s}
-.dessert-item:hover{background:rgba(255,255,255,.08)}
-.dessert-img{width:80px;height:80px;border-radius:50%;overflow:hidden;flex:0 0 80px;background:var(--brown-dark);border:3px solid rgba(255,255,255,.2)}
-.dessert-img img{width:100%;height:100%;object-fit:cover}
-.dessert-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:8px;color:rgba(255,255,255,.5);font-weight:700;text-align:center;padding:4px}
-.dessert-name{font-size:16px;font-weight:800;color:var(--text-light);margin-bottom:2px}
-.dessert-price{font-size:13px;color:var(--accent);font-weight:700}
-.dessert-label{font-size:18px;font-weight:900;color:var(--text-light);margin-bottom:16px;letter-spacing:2px}
-
-/* Right Panel - Light */
-.right{flex:1.3;background:var(--cream);padding:40px 30px;position:relative}
-.right-header{text-align:center;margin-bottom:24px}
-.right-title{font-size:36px;font-weight:900;color:var(--text-dark);margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
-.right-badge{display:inline-block;padding:6px 20px;background:var(--brown);color:var(--text-light);border-radius:999px;font-size:12px;font-weight:700}
-
-.coffee-list{display:flex;flex-direction:column;gap:18px}
-.coffee-item{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.6);cursor:pointer;transition:background .2s}
-.coffee-item:hover{background:rgba(255,255,255,.9)}
-.coffee-info{flex:1}
-.coffee-name{font-size:16px;font-weight:800;color:var(--text-dark);margin-bottom:3px}
-.coffee-desc{font-size:11px;color:#888;line-height:1.5;margin-bottom:4px}
-.coffee-price{font-size:14px;font-weight:800;color:var(--brown);text-align:left;min-width:70px}
-.coffee-img{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:0 0 50px;background:#e8e0d5}
-.coffee-img img{width:100%;height:100%;object-fit:cover}
-.coffee-img-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:7px;color:#999;font-weight:700;text-align:center}
-
-/* Detail */
-.detail{position:fixed;inset:0;z-index:200;background:var(--cream);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
+.left{flex:1;background:var(--br);color:var(--txl);padding:40px 30px;position:relative;overflow:hidden}
+.lw{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.lw svg{width:100%;height:100%}
+.lt{font-size:42px;font-weight:900;color:var(--txl);margin-bottom:8px;position:relative;z-index:2}
+.ls{font-size:14px;color:rgba(245,237,224,.7);margin-bottom:30px;position:relative;z-index:2}
+.dl{display:flex;flex-direction:column;gap:28px;position:relative;z-index:2}
+.di{display:flex;align-items:center;gap:14px;cursor:pointer;padding:10px;border-radius:12px;transition:background .2s}
+.di:hover{background:rgba(255,255,255,.08)}
+.dim{width:80px;height:80px;border-radius:50%;overflow:hidden;flex:0 0 80px;background:var(--brd);border:3px solid rgba(255,255,255,.2)}
+.dim img{width:100%;height:100%;object-fit:cover}
+.dim .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:8px;color:rgba(255,255,255,.5);font-weight:700;text-align:center;padding:4px}
+.dn{font-size:16px;font-weight:800;color:var(--txl);margin-bottom:2px}
+.dp2{font-size:13px;color:var(--ac);font-weight:700}
+.dlb{font-size:18px;font-weight:900;color:var(--txl);margin-bottom:16px;letter-spacing:2px}
+.right{flex:1.3;background:var(--cr);padding:40px 30px;position:relative}
+.rh{text-align:center;margin-bottom:24px}
+.rt{font-size:36px;font-weight:900;color:var(--txd);margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
+.rb{display:inline-block;padding:6px 20px;background:var(--br);color:var(--txl);border-radius:999px;font-size:12px;font-weight:700}
+.cl{display:flex;flex-direction:column;gap:18px}
+.ci{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.6);cursor:pointer;transition:background .2s}
+.ci:hover{background:rgba(255,255,255,.9)}
+.cifo{flex:1}
+.cnm{font-size:16px;font-weight:800;color:var(--txd);margin-bottom:3px}
+.cds{font-size:11px;color:#888;line-height:1.5;margin-bottom:4px}
+.cpr{font-size:14px;font-weight:800;color:var(--br);text-align:left;min-width:70px}
+.cim{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:0 0 50px;background:#e8e0d5}
+.cim img{width:100%;height:100%;object-fit:cover}
+.cim .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:7px;color:#999;font-weight:700;text-align:center}
+.detail{position:fixed;inset:0;z-index:200;background:var(--cr);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
 .detail.open{transform:translateY(0)}
-.detail-hero{height:240px;position:relative}
-.detail-hero-img{width:100%;height:100%;object-fit:cover}
-.detail-hero-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#e8e0d5;color:var(--brown);font-size:11px;font-weight:700}
-.detail-back{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.detail-back svg{width:20px;height:20px;color:var(--text-dark)}
-.detail-body{padding:20px 16px 80px}
-.detail-title{font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:6px}
-.detail-desc{font-size:13px;color:#888;margin-bottom:14px;line-height:1.6}
-.detail-price{font-size:22px;font-weight:800;color:var(--brown);margin-bottom:18px}
-.detail-section{margin-bottom:16px}
-.detail-section h4{font-size:13px;font-weight:700;color:var(--text-dark);margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:#888}
-.chip.warn{background:#FFF3E0;color:#E67E22}
-
-@media(max-width:768px){
-  .app{flex-direction:column}
-  .left,.right{padding:30px 20px}
-  .left-title{font-size:32px}
-  .right-title{font-size:28px}
-}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.dh{height:220px;position:relative}
+.dh img{width:100%;height:100%;object-fit:cover}
+.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#e8e0d5;color:var(--br);font-size:11px;font-weight:700}
+.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.dbk svg{width:20px;height:20px;color:var(--txd)}
+.dbo{padding:20px 16px 80px}
+.dt{font-size:22px;font-weight:800;color:var(--txd);margin-bottom:6px}
+.dd{font-size:13px;color:#888;margin-bottom:14px;line-height:1.6}
+.dp{font-size:22px;font-weight:800;color:var(--br);margin-bottom:18px}
+.ds{margin-bottom:16px}
+.ds h4{font-size:13px;font-weight:700;color:var(--txd);margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.chi{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:#888}
+.chi.w{background:#FFF3E0;color:#E67E22}
+@media(max-width:768px){.app{flex-direction:column}.left,.right{padding:30px 20px}.lt{font-size:32px}.rt{font-size:28px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Left Panel -->
   <div class="left">
-    <div class="left-wave"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 Q30,50 0,100 L100,100 L100,0 Z" fill="rgba(255,255,255,.03)"/></svg></div>
-    <div class="left-title">منو</div>
-    <div class="left-sub">دسرها و شیرینی‌ها</div>
-
-    <div class="dessert-label">waffle</div>
-    <div class="dessert-list" id="dessert-list"></div>
+    <div class="lw"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 Q30,50 0,100 L100,100 L100,0 Z" fill="rgba(255,255,255,.03)"/></svg></div>
+    <div class="lt">منو</div>
+    <div class="ls">دسرها و شیرینی‌ها</div>
+    <div class="dlb">waffle</div>
+    <div class="dl" id="dl"></div>
   </div>
-
-  <!-- Right Panel -->
   <div class="right">
-    <div class="right-header">
-      <div class="right-title">آتلیه</div>
-      <div class="right-badge">Coffee Menu</div>
-    </div>
-    <div class="coffee-list" id="coffee-list"></div>
+    <div class="rh"><div class="rt">آتلیه</div><div class="rb">Coffee Menu</div></div>
+    <div class="cl" id="cl"></div>
   </div>
-
-  <!-- Detail -->
-  <div class="detail" id="detail">
-    <div class="detail-hero">
-      <img class="detail-hero-img" id="d-img" src="">
-      <div class="detail-hero-missing" id="d-missing" style="display:none">عکس در انتظار تأمین</div>
-      <button class="detail-back" onclick="closeD()">
-        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="detail-body" id="d-body"></div>
-  </div>
+  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
 </div>
-
 <script src="data/products.js"></script>
 <script>
-const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-
-const COFFEE_ITEMS=[
-  {id:'cappuccino',name:'cappuccino',desc:'A creamy and balanced coffee drink made with espresso, steamed milk, and a generous layer of foamed milk.',price:150000,img:'images/specialty-coffee-latte-art-minimal-cafe--2.png'},
-  {id:'espresso',name:'espresso',desc:'A single, concentrated shot of coffee, the foundation for many popular coffee drinks like lattes and cappuccinos.',price:120000,img:'images/turkish-coffee-cup-saucer-traditional-1.webp'},
-  {id:'latte',name:'latte',desc:'A creamy coffee drink made with espresso and steamed milk, topped with a thin layer of milk foam.',price:150000,img:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},
-  {id:'americano',name:'americano',desc:'A bold and refreshing iced coffee. Espresso with cold water, served over ice for a smooth, flavorful, and cool drink.',price:150000,img:'images/turkish-coffee-cup-saucer-traditional-3.jpg'},
-  {id:'frappe',name:'frappe',desc:'A refreshing, cold take on the classic Americano. Espresso with a creamy, blended texture.',price:170000,img:'images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg'}
-];
-
-function renderDesserts(){
-  const desserts=PRODUCTS.filter(p=>p.category_id==='desserts'&&p.available).slice(0,5);
-  document.getElementById('dessert-list').innerHTML=desserts.map(p=>`
-    <div class="dessert-item" onclick="openD('${p.id}')">
-      <div class="dessert-img">${p.photo?`<img src="${p.photo}" alt="${p.name}">`:`<div class="dessert-missing">عکس در انتظار<br>تأمین</div>`}</div>
-      <div>
-        <div class="dessert-name">${p.name}</div>
-        <div class="dessert-price">${formatPrice(p.price)}</div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderCoffee(){
-  document.getElementById('coffee-list').innerHTML=COFFEE_ITEMS.map(item=>{
-    const product=PRODUCTS.find(p=>p.id===item.id);
-    return `
-      <div class="coffee-item" onclick="openD('${item.id}')">
-        <div class="coffee-info">
-          <div class="coffee-name">${item.name}</div>
-          <div class="coffee-desc">${item.desc}</div>
-        </div>
-        <div class="coffee-price">${formatPrice(item.price)}</div>
-        <div class="coffee-img">${item.img?`<img src="${item.img}">`:`<div class="coffee-img-missing">عکس ندارد</div>`}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-function openD(pid){
-  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  const img=document.getElementById('d-img'),miss=document.getElementById('d-missing');
-  if(p.photo){img.src=p.photo;img.style.display='block';miss.style.display='none';}
-  else{img.style.display='none';miss.style.display='flex';}
-  document.getElementById('d-body').innerHTML=`
-    <h2 class="detail-title">${p.name}</h2>
-    <p class="detail-desc">${p.description}</p>
-    <div class="detail-price">${formatPrice(p.price)}</div>
-    <div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:#888;font-size:11px">—</span>'}</div></div>
-    <div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip warn">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:#888;font-size:11px">ندارد</span>'}</div></div>
-  `;
-  if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);
-  document.getElementById('detail').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-
-function closeD(){
-  document.getElementById('detail').classList.remove('open');
-  document.body.style.overflow='';
-  if(history&&history.replaceState)history.replaceState(null,'',location.pathname);
-}
-
-function formatPrice(price){
-  if(typeof price!=='number'||isNaN(price))return '—';
-  return price.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';
-}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
-renderDesserts();renderCoffee();
+const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
+const CI=[{id:'cappuccino',n:'cappuccino',d:'A creamy and balanced coffee drink made with espresso, steamed milk, and a generous layer of foamed milk.',p:150000,im:'images/specialty-coffee-latte-art-minimal-cafe--2.png'},{id:'espresso',n:'espresso',d:'A single, concentrated shot of coffee, the foundation for many popular coffee drinks.',p:120000,im:'images/turkish-coffee-cup-saucer-traditional-1.webp'},{id:'latte',n:'latte',d:'A creamy coffee drink made with espresso and steamed milk, topped with milk foam.',p:150000,im:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},{id:'americano',n:'americano',d:'A bold and refreshing iced coffee. Espresso with cold water over ice.',p:150000,im:'images/turkish-coffee-cup-saucer-traditional-3.jpg'},{id:'frappe',n:'frappe',d:'A refreshing, cold take on the classic Americano with creamy blended texture.',p:170000,im:'images/iced-mocha-coffee-drink-whipped-cream-pl-1.jpg'}];
+function rd(){const ds=PRODUCTS.filter(p=>p.category_id==='desserts'&&p.available).slice(0,5);
+document.getElementById('dl').innerHTML=ds.map(p=>`<div class="di" onclick="od('${p.id}')"><div class="dim">${p.photo?`<img src="${p.photo}">`:`<div class="mi">عکس در انتظار<br>تأمین</div>`}</div><div><div class="dn">${p.name}</div><div class="dp2">${fpr(p.price)}</div></div></div>`).join('');}
+function rc(){document.getElementById('cl').innerHTML=CI.map(it=>{const pr=PRODUCTS.find(p=>p.id===it.id);
+return `<div class="ci" onclick="od('${it.id}')"><div class="cifo"><div class="cnm">${it.n}</div><div class="cds">${it.d}</div></div><div class="cpr">${fpr(it.p)}</div><div class="cim">${it.im?`<img src="${it.im}">`:`<div class="mi">ندارد</div>`}</div></div>`}).join('');}
+function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
+document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:#888;font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:#888;font-size:11px">ندارد</span>'}</div></div>`;
+document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
+function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
+function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
+rd();rc();
 </script>
 </body>
 </html>

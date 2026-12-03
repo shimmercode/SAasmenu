@@ -3,241 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه قهوه — منوی دیجیتال</title>
+<title>آتلیه</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-
-:root{
-  --green:#2D6B4F;
-  --green-dark:#1E4A35;
-  --green-light:#4A8B6A;
-  --tan:#C4A265;
-  --text:#FFFFFF;
-  --text-muted:rgba(255,255,255,.7);
-  --yellow:#F5C518;
-}
-
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#fff;color:var(--text);line-height:1.6;overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#2D6B4F;--gd:#1E4A35;--gl:#4A8B6A;--tn:#C4A265;--yl:#F5C518}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:#fff;color:#fff;overflow-x:hidden}
 img{max-width:100%;display:block}
-
-.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--green);position:relative}
-
-/* Hero */
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--g);position:relative}
 .hero{padding:20px 20px 24px;position:relative;overflow:hidden}
-.hero-bg{position:absolute;top:-20px;left:-20px;right:-20px;bottom:-20px;background:var(--green-dark);border-radius:0 0 40px 40px}
-.hero-circles{position:absolute;top:-30px;left:-30px;width:200px;height:200px}
-.hero-circles .c1{position:absolute;width:120px;height:120px;border-radius:50%;background:var(--green-light);top:0;right:0;opacity:.6}
-.hero-circles .c2{position:absolute;width:80px;height:80px;border-radius:50%;background:var(--green-light);top:20px;right:20px;opacity:.4}
-.hero-content{position:relative;z-index:2}
-.hero-bell{position:absolute;top:16px;left:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
-.hero-bell svg{width:20px;height:20px;color:#fff}
-.hero-bell .badge{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#E74C3C;color:#fff;font-size:8px;font-weight:800;display:grid;place-items:center}
-.hero h1{font-size:26px;font-weight:900;color:#fff;margin-bottom:6px;margin-top:20px}
-.hero p{font-size:13px;color:var(--text-muted);line-height:1.6}
-.hero-credit{font-size:10px;color:var(--text-muted);margin-top:12px;text-align:left;opacity:.6}
-
-/* Main Layout */
+.hbg{position:absolute;top:-20px;left:-20px;right:-20px;bottom:-20px;background:var(--gd);border-radius:0 0 40px 40px}
+.hc{position:absolute;top:-30px;left:-30px;width:200px;height:200px}
+.hc .c1{position:absolute;width:120px;height:120px;border-radius:50%;background:var(--gl);top:0;right:0;opacity:.6}
+.hc .c2{position:absolute;width:80px;height:80px;border-radius:50%;background:var(--gl);top:20px;right:20px;opacity:.4}
+.hcon{position:relative;z-index:2}
+.hbell{position:absolute;top:16px;left:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.hbell svg{width:20px;height:20px;color:#fff}
+.hbell .bdg{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:#E74C3C;color:#fff;font-size:8px;font-weight:800;display:grid;place-items:center}
+.hcon h1{font-size:26px;font-weight:900;color:#fff;margin-bottom:6px;margin-top:20px}
+.hcon p{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6}
+.hcon .cr{font-size:10px;color:rgba(255,255,255,.5);margin-top:12px;text-align:left;opacity:.6}
 .main{display:flex;min-height:calc(100vh - 140px);position:relative}
-
-/* Vertical Category Tabs */
-.v-tabs{position:sticky;top:0;right:0;width:70px;background:var(--green-dark);display:flex;flex-direction:column;align-items:center;padding:20px 0;z-index:10;border-radius:0 20px 20px 0}
-.v-tab{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);padding:16px 8px;cursor:pointer;color:var(--text-muted);font-size:14px;font-weight:700;transition:all .2s;border-radius:12px 0 0 12px;margin-bottom:4px}
-.v-tab.active{background:var(--green);color:#fff;font-weight:900}
-
-/* Product Cards */
-.products{flex:1;padding:16px 16px 16px 8px;display:flex;flex-direction:column;gap:14px}
-.product-card{display:flex;align-items:center;gap:0;cursor:pointer}
-.product-img-wrap{width:110px;height:110px;border-radius:16px;overflow:hidden;background:var(--tan);flex:0 0 110px;position:relative;z-index:2}
-.product-img{width:100%;height:100%;object-fit:cover}
-.product-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--tan);color:rgba(0,0,0,.4);font-size:9px;font-weight:700;text-align:center;padding:6px}
-.product-info{flex:1;background:var(--green);border-radius:0 20px 20px 0;padding:14px 16px;margin-right:-10px;position:relative;min-height:110px;display:flex;flex-direction:column;justify-content:center}
-.product-name{font-size:16px;font-weight:800;color:#fff;margin-bottom:4px}
-.product-price{font-size:13px;color:var(--text-muted);margin-bottom:10px}
-.product-bottom{display:flex;justify-content:space-between;align-items:center}
-.product-rating{display:flex;align-items:center;gap:4px}
-.product-rating svg{width:14px;height:14px}
-.product-rating span{font-size:13px;font-weight:700;color:var(--yellow)}
-.product-plus{width:36px;height:36px;border-radius:50%;background:var(--green-light);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.product-plus svg{width:20px;height:20px;color:#fff}
-
-/* Bottom Nav */
-.bnav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:380px;width:calc(100% - 32px);background:var(--green-dark);border-radius:20px;padding:12px 0;display:flex;justify-content:space-around;align-items:center;z-index:100}
-.bnav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 10px}
-.bnav-item svg{width:22px;height:22px;color:var(--text-muted)}
-.bnav-item.active svg{color:#fff}
-.bnav-item span{font-size:8px;color:var(--text-muted);font-weight:600}
-.bnav-item.active span{color:#fff}
-.bnav-center{width:52px;height:52px;border-radius:50%;background:var(--green);border:3px solid #fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);margin-top:-20px}
-.bnav-center svg{width:26px;height:26px;color:#fff}
-
-/* Detail */
-.detail{position:fixed;inset:0;z-index:200;background:var(--green);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
+.vt{position:sticky;top:0;right:0;width:70px;background:var(--gd);display:flex;flex-direction:column;align-items:center;padding:20px 0;z-index:10;border-radius:0 20px 20px 0}
+.vtb{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);padding:16px 8px;cursor:pointer;color:rgba(255,255,255,.5);font-size:14px;font-weight:700;transition:all .2s;border-radius:12px 0 0 12px;margin-bottom:4px}
+.vtb.ac{background:var(--g);color:#fff;font-weight:900}
+.prods{flex:1;padding:16px 16px 16px 8px;display:flex;flex-direction:column;gap:14px}
+.pc{display:flex;align-items:center;gap:0;cursor:pointer}
+.piw{width:110px;height:110px;border-radius:16px;overflow:hidden;background:var(--tn);flex:0 0 110px;position:relative;z-index:2}
+.piw img{width:100%;height:100%;object-fit:cover}
+.piw .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--tn);color:rgba(0,0,0,.4);font-size:9px;font-weight:700;text-align:center;padding:6px}
+.pinfo{flex:1;background:var(--g);border-radius:0 20px 20px 0;padding:14px 16px;margin-right:-10px;position:relative;min-height:110px;display:flex;flex-direction:column;justify-content:center}
+.pn{font-size:16px;font-weight:800;color:#fff;margin-bottom:4px}
+.pp{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:10px}
+.pb{display:flex;justify-content:space-between;align-items:center}
+.pr{display:flex;align-items:center;gap:4px}
+.pr svg{width:14px;height:14px}
+.pr span{font-size:13px;font-weight:700;color:var(--yl)}
+.bnav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:380px;width:calc(100% - 32px);background:var(--gd);border-radius:20px;padding:12px 0;display:flex;justify-content:space-around;align-items:center;z-index:100}
+.bn{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 10px}
+.bn svg{width:22px;height:22px;color:rgba(255,255,255,.5)}
+.bn.ac svg{color:#fff}
+.bn span{font-size:8px;color:rgba(255,255,255,.5);font-weight:600}
+.bn.ac span{color:#fff}
+.bnc{width:52px;height:52px;border-radius:50%;background:var(--g);border:3px solid #fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);margin-top:-20px}
+.bnc svg{width:26px;height:26px;color:#fff}
+.detail{position:fixed;inset:0;z-index:200;background:var(--g);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
 .detail.open{transform:translateY(0)}
-.detail-hero{height:240px;position:relative}
-.detail-hero-img{width:100%;height:100%;object-fit:cover}
-.detail-hero-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--tan);color:rgba(0,0,0,.4);font-size:11px;font-weight:700}
-.detail-back{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(0,0,0,.4);display:grid;place-items:center;cursor:pointer;border:none}
-.detail-back svg{width:20px;height:20px;color:#fff}
-.detail-body{padding:20px 16px 80px}
-.detail-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
-.detail-desc{font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.6}
-.detail-price{font-size:22px;font-weight:800;color:var(--tan);margin-bottom:18px}
-.detail-section{margin-bottom:16px}
-.detail-section h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);font-size:11px;color:var(--text-muted)}
-.chip.warn{background:rgba(232,160,80,.2);color:#E8A050}
-
-@media(max-width:390px){
-  .app{max-width:100%}
-  .bnav{max-width:calc(100% - 20px)}
-  .product-img-wrap{width:90px;height:90px}
-  .product-info{min-height:90px;padding:10px 12px}
-  .product-name{font-size:14px}
-}
-
-@media(min-width:768px){
-  body{display:grid;place-items:center;min-height:100vh;background:#ddd}
-  .app{box-shadow:0 8px 40px rgba(0,0,0,.2);border-radius:32px;overflow:hidden;min-height:auto;max-height:90vh}
-}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.dh{height:220px;position:relative}
+.dh img{width:100%;height:100%;object-fit:cover}
+.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:var(--tn);color:rgba(0,0,0,.4);font-size:11px;font-weight:700}
+.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(0,0,0,.4);display:grid;place-items:center;cursor:pointer;border:none}
+.dbk svg{width:20px;height:20px;color:#fff}
+.dbo{padding:20px 16px 80px}
+.dt{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
+.dd{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:14px;line-height:1.6}
+.dp{font-size:22px;font-weight:800;color:var(--tn);margin-bottom:18px}
+.ds{margin-bottom:16px}
+.ds h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.chi{padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);font-size:11px;color:rgba(255,255,255,.7)}
+.chi.w{background:rgba(232,160,80,.2);color:#E8A050}
+@media(max-width:390px){.app{max-width:100%}.bnav{max-width:calc(100% - 20px)}.piw{width:90px;height:90px}.pinfo{min-height:90px;padding:10px 12px}.pn{font-size:14px}}
+@media(min-width:768px){body{display:grid;place-items:center;min-height:100vh;background:#ddd}.app{box-shadow:0 8px 40px rgba(0,0,0,.2);border-radius:32px;overflow:hidden;min-height:auto;max-height:90vh}}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-circles"><div class="c1"></div><div class="c2"></div></div>
-    <div class="hero-content">
-      <div class="hero-bell">
-        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.73 21a2 2 0 01-3.46 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <div class="badge">1</div>
-      </div>
-      <h1>سلام، دوستان</h1>
-      <p>تو این هوای گرم، یه نوشیدنی خنک امتحان کنید. نظرتون چیه؟</p>
-      <div class="hero-credit">Created by Quincy2708</div>
-    </div>
-  </div>
-
-  <!-- Main -->
-  <div class="main">
-    <div class="v-tabs" id="v-tabs"></div>
-    <div class="products" id="products"></div>
-  </div>
-
-  <!-- Bottom Nav -->
-  <nav class="bnav">
-    <div class="bnav-item active">
-      <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="currentColor"/></svg>
-      <span>خانه</span>
-    </div>
-    <div class="bnav-item">
-      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      <span>کیف</span>
-    </div>
-    <div class="bnav-center">
-      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"/><path d="M16 10a4 4 0 01-8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    </div>
-    <div class="bnav-item">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      <span>پروفایل</span>
-    </div>
-    <div class="bnav-item">
-      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="16 17 21 12 16 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>خروج</span>
-    </div>
-  </nav>
-
-  <!-- Detail -->
-  <div class="detail" id="detail">
-    <div class="detail-hero">
-      <img class="detail-hero-img" id="d-img" src="">
-      <div class="detail-hero-missing" id="d-missing" style="display:none">عکس در انتظار تأمین</div>
-      <button class="detail-back" onclick="closeD()">
-        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="detail-body" id="d-body"></div>
-  </div>
+  <div class="hero"><div class="hbg"></div><div class="hc"><div class="c1"></div><div class="c2"></div></div><div class="hcon"><div class="hbell"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.73 21a2 2 0 01-3.46 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="bdg">1</div></div><h1>سلام، دوستان</h1><p>تو این هوای گرم، یه نوشیدنی خنک امتحان کنید. نظرتون چیه؟</p><div class="cr">Created by Quincy2708</div></div></div>
+  <div class="main"><div class="vt" id="vt"></div><div class="prods" id="prods"></div></div>
+  <nav class="bnav"><div class="bn ac"><svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="currentColor"/></svg><span>خانه</span></div><div class="bn"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>کیف</span></div><div class="bnc"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"/><path d="M16 10a4 4 0 01-8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="bn"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>پروفایل</span></div><div class="bn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="16 17 21 12 16 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>خروج</span></div></nav>
+  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
 </div>
-
 <script src="data/products.js"></script>
 <script>
-const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-
-const CATS=[
-  {id:'breakfast',name:'غذا'},
-  {id:'smoothies',name:'نوشیدنی'},
-  {id:'desserts',name:'تنقلات'}
-];
-
-let curCat='breakfast';
-
-function renderTabs(){
-  document.getElementById('v-tabs').innerHTML=CATS.map(c=>`
-    <div class="v-tab${c.id===curCat?' active':''}" onclick="setCat('${c.id}')">${c.name}</div>
-  `).join('');
-}
-
-function setCat(c){curCat=c;renderTabs();renderProducts();}
-
-function renderProducts(){
-  const items=PRODUCTS.filter(p=>p.category_id===curCat&&p.available).slice(0,8);
-  document.getElementById('products').innerHTML=items.map(p=>{
-    const rating=(Math.random()*2+7).toFixed(1);
-    return `
-    <div class="product-card" onclick="openD('${p.id}')">
-      <div class="product-img-wrap">
-        ${p.photo?`<img class="product-img" src="${p.photo}" alt="${p.name}" loading="lazy">`:`<div class="product-missing">عکس در انتظار تأمین</div>`}
-      </div>
-      <div class="product-info">
-        <div class="product-name">${p.name}</div>
-        <div class="product-price">${formatPrice(p.price)}</div>
-        <div class="product-bottom">
-          <div class="product-rating">
-            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#F5C518"/></svg>
-            <span>${rating}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  `}).join('');
-}
-
-function openD(pid){
-  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  const img=document.getElementById('d-img'),miss=document.getElementById('d-missing');
-  if(p.photo){img.src=p.photo;img.style.display='block';miss.style.display='none';}
-  else{img.style.display='none';miss.style.display='flex';}
-  document.getElementById('d-body').innerHTML=`
-    <h2 class="detail-title">${p.name}</h2>
-    <p class="detail-desc">${p.description}</p>
-    <div class="detail-price">${formatPrice(p.price)}</div>
-    <div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:var(--text-muted);font-size:11px">—</span>'}</div></div>
-    <div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip warn">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:var(--text-muted);font-size:11px">ندارد</span>'}</div></div>
-  `;
-  if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);
-  document.getElementById('detail').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-
-function closeD(){
-  document.getElementById('detail').classList.remove('open');
-  document.body.style.overflow='';
-  if(history&&history.replaceState)history.replaceState(null,'',location.pathname);
-}
-
-function formatPrice(price){
-  if(typeof price!=='number'||isNaN(price))return '—';
-  return price.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';
-}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
-renderTabs();renderProducts();
+const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
+const CT=[{id:'breakfast',n:'غذا'},{id:'smoothies',n:'نوشیدنی'},{id:'desserts',n:'تنقلات'}];
+let cc='breakfast';
+function rt(){document.getElementById('vt').innerHTML=CT.map(c=>`<div class="vtb${c.id===cc?' ac':''}" onclick="sc('${c.id}')">${c.n}</div>`).join('');}
+function sc(c){cc=c;rt();rp();}
+function rp(){const it=PRODUCTS.filter(p=>p.category_id===cc&&p.available).slice(0,8);
+document.getElementById('prods').innerHTML=it.map(p=>{const r=(Math.random()*2+7).toFixed(1);
+return `<div class="pc" onclick="od('${p.id}')"><div class="piw">${p.photo?`<img src="${p.photo}" loading="lazy">`:`<div class="mi">عکس در انتظار تأمین</div>`}</div><div class="pinfo"><div class="pn">${p.name}</div><div class="pp">${fpr(p.price)}</div><div class="pb"><div class="pr"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#F5C518"/></svg><span>${r}</span></div></div></div></div>`}).join('');}
+function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
+document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:rgba(255,255,255,.7);font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:rgba(255,255,255,.7);font-size:11px">ندارد</span>'}</div></div>`;
+document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
+function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
+function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
+rt();rp();
 </script>
 </body>
 </html>

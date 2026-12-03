@@ -3,191 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه قهوه — منوی دیجیتال</title>
+<title>آتلیه</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-
-:root{
-  --text:#2C3E50;
-  --text-light:#fff;
-}
-
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;color:#2C3E50;overflow-x:hidden}
 img{max-width:100%;display:block}
-
 .app{max-width:100%;margin:0 auto}
-
-/* Top Nav */
-.top-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:#fff;z-index:50;border-bottom:1px solid #eee}
-.top-nav .menu-btn{width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
-.top-nav .menu-btn svg{width:24px;height:24px;color:var(--text)}
-.top-nav .logo{font-size:18px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--text)}
-.top-nav .search-btn{width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
-.top-nav .search-btn svg{width:22px;height:22px;color:var(--text)}
-
-/* Category Band */
-.band{min-height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer}
-.band-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:500px;padding:30px 20px;position:relative;z-index:2}
-.band.reverse{flex-direction:row-reverse}
-.band-text{text-align:center;flex:1}
-.band-text h2{font-size:28px;font-weight:900;letter-spacing:4px;text-transform:uppercase;line-height:1.4}
-.band-text p{font-size:11px;color:rgba(0,0,0,.5);margin-top:4px;letter-spacing:1px}
-.band-img{width:160px;height:160px;border-radius:50%;overflow:hidden;flex:0 0 160px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.15);border:4px solid rgba(255,255,255,.8)}
-.band-img-missing{width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:0 0 160px;font-size:10px;font-weight:700;color:rgba(0,0,0,.4);text-align:center;padding:8px}
-
-/* Band Colors */
-.band-fish{background:#3E4F5E;color:#fff}
-.band-fish .band-text{color:#fff}
-.band-fish .band-text p{color:rgba(255,255,255,.6)}
-.band-breakfast{background:#F5CBA7}
-.band-pasta{background:#FDFEFE}
-.band-pasta .band-text h2{color:#2C3E50}
-.band-pizza{background:#E8945A}
-.band-pizza .band-text{color:#fff}
-.band-pizza .band-text p{color:rgba(255,255,255,.6)}
-.band-lunch{background:#F0ECE3}
-.band-coffee{background:#82C9A8}
-.band-coffee .band-text{color:#fff}
-.band-coffee .band-text p{color:rgba(255,255,255,.6)}
-.band-cocktails{background:#2C3E50}
-.band-cocktails .band-text{color:#fff}
-.band-cocktails .band-text p{color:rgba(255,255,255,.6)}
-
-/* Products Grid under band */
-.band-products{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.band-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer;transition:transform .2s}
-.band-card:active{transform:scale(.96)}
-.band-card-img{width:100%;aspect-ratio:1.2;background:#f0f0f0;position:relative}
-.band-card-img img{width:100%;height:100%;object-fit:cover}
-.band-card-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0f0f0;color:#999;font-size:9px;font-weight:600;text-align:center;padding:4px}
-.band-card-body{padding:8px}
-.band-card-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.band-card-price{font-size:11px;font-weight:800;color:#E8945A}
-
-/* Detail */
+.tnav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:#fff;z-index:50;border-bottom:1px solid #eee}
+.tnav .mb{width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+.tnav .mb svg{width:24px;height:24px;color:#2C3E50}
+.tnav .lg{font-size:18px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.tnav .sb{width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+.tnav .sb svg{width:22px;height:22px;color:#2C3E50}
+.band{min-height:180px;display:flex;align-items:center;position:relative;overflow:hidden;cursor:pointer}
+.bi{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:500px;margin:0 auto;padding:24px 20px}
+.band.rv{flex-direction:row-reverse}
+.bt{text-align:center;flex:1}
+.bt h2{font-size:26px;font-weight:900;letter-spacing:4px;text-transform:uppercase;line-height:1.4}
+.bt p{font-size:11px;opacity:.5;margin-top:4px;letter-spacing:1px}
+.bim{width:140px;height:140px;border-radius:50%;overflow:hidden;flex:0 0 140px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.15);border:4px solid rgba(255,255,255,.8)}
+.bim .mi{width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex:0 0 140px;font-size:10px;font-weight:700;color:rgba(0,0,0,.4);text-align:center;padding:8px}
+.b1{background:#3E4F5E;color:#fff}.b1 .bt{color:#fff}.b1 .bt p{color:rgba(255,255,255,.6)}
+.b2{background:#F5CBA7}.b3{background:#FDFEFE}.b3 .bt h2{color:#2C3E50}
+.b4{background:#E8945A;color:#fff}.b4 .bt{color:#fff}.b4 .bt p{color:rgba(255,255,255,.6)}
+.b5{background:#F0ECE3}.b6{background:#82C9A8;color:#fff}.b6 .bt{color:#fff}.b6 .bt p{color:rgba(255,255,255,.6)}
+.b7{background:#2C3E50;color:#fff}.b7 .bt{color:#fff}.b7 .bt p{color:rgba(255,255,255,.6)}
+.bp{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bc{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
+.bc:active{transform:scale(.96)}
+.bc-i{width:100%;aspect-ratio:1.2;background:#f0f0f0;position:relative}
+.bc-i img{width:100%;height:100%;object-fit:cover}
+.bc-i .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0f0f0;color:#999;font-size:9px;font-weight:600;text-align:center;padding:4px}
+.bc-b{padding:8px}
+.bc-n{font-size:12px;font-weight:700;color:#2C3E50;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-p{font-size:11px;font-weight:800;color:#E8945A}
 .detail{position:fixed;inset:0;z-index:200;background:#fff;overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
 .detail.open{transform:translateY(0)}
-.detail-hero{height:240px;position:relative}
-.detail-hero-img{width:100%;height:100%;object-fit:cover}
-.detail-hero-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0f0f0;color:#999;font-size:11px;font-weight:600}
-.detail-back{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.detail-back svg{width:20px;height:20px;color:var(--text)}
-.detail-body{padding:20px 16px 80px}
-.detail-title{font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px}
-.detail-desc{font-size:13px;color:#888;margin-bottom:14px;line-height:1.6}
-.detail-price{font-size:22px;font-weight:800;color:#E8945A;margin-bottom:18px}
-.detail-section{margin-bottom:16px}
-.detail-section h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 12px;border-radius:10px;background:#f5f5f5;font-size:11px;color:#666}
-.chip.warn{background:#FFF3E0;color:#E67E22}
-
-@media(min-width:768px){
-  body{display:grid;place-items:center;min-height:100vh;background:#eee}
-  .app{max-width:430px;box-shadow:0 8px 40px rgba(0,0,0,.15);border-radius:32px;overflow:hidden}
-}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.dh{height:220px;position:relative}
+.dh img{width:100%;height:100%;object-fit:cover}
+.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0f0f0;color:#999;font-size:11px;font-weight:600}
+.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.dbk svg{width:20px;height:20px;color:#2C3E50}
+.dbo{padding:20px 16px 80px}
+.dt{font-size:22px;font-weight:800;margin-bottom:6px}
+.dd{font-size:13px;color:#888;margin-bottom:14px;line-height:1.6}
+.dp{font-size:22px;font-weight:800;color:#E8945A;margin-bottom:18px}
+.ds{margin-bottom:16px}
+.ds h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.chi{padding:6px 12px;border-radius:10px;background:#f5f5f5;font-size:11px;color:#666}
+.chi.w{background:#FFF3E0;color:#E67E22}
+@media(min-width:768px){body{display:grid;place-items:center;min-height:100vh;background:#eee}.app{max-width:430px;box-shadow:0 8px 40px rgba(0,0,0,.15);border-radius:32px;overflow:hidden}}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Top Nav -->
-  <div class="top-nav">
-    <div class="menu-btn"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-    <div class="logo">ATELIER</div>
-    <div class="search-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-  </div>
-
+  <div class="tnav"><div class="mb"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div class="lg">ATELIER</div><div class="sb"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
   <div id="bands"></div>
-
-  <!-- Detail -->
-  <div class="detail" id="detail">
-    <div class="detail-hero">
-      <img class="detail-hero-img" id="d-img" src="">
-      <div class="detail-hero-missing" id="d-missing" style="display:none">عکس در انتظار تأمین</div>
-      <button class="detail-back" onclick="closeD()">
-        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="detail-body" id="d-body"></div>
-  </div>
+  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
 </div>
-
 <script src="data/products.js"></script>
 <script>
-const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-
-const BANDS=[
-  {id:'hot-coffee',name:'HOT COFFEE',fa:'قهوه گرم',cls:'band-fish',img:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},
-  {id:'breakfast',name:'BREAKFAST',fa:'صبحانه',cls:'band-breakfast',img:'images/avocado-toast-brunch-minimal-food-photog-1.jpg'},
-  {id:'iced-coffee',name:'ICED COFFEE',fa:'قهوه سرد',cls:'band-pasta',img:'images/iced-latte-coffee-cold-glass-layered-mil-1.jpg'},
-  {id:'tea',name:'TEA',fa:'چای و دمنوش',cls:'band-pizza',img:'images/saffron-tea-persian-glass-cup-1.jpg'},
-  {id:'smoothies',name:'SMOOTHIES',fa:'اسموتی',cls:'band-lunch',img:'images/fresh-juice-smoothie-colorful-glass-phot-1.jpg'},
-  {id:'desserts',name:'DESSERTS',fa:'کیک و دسر',cls:'band-coffee',img:'images/chocolate-brownie-fudgy-stack-plate-over-1.jpg'}
-];
-
-function renderBands(){
-  document.getElementById('bands').innerHTML=BANDS.map((b,i)=>{
-    const products=PRODUCTS.filter(p=>p.category_id===b.id&&p.available).slice(0,4);
-    const reverse=i%2===1?'reverse':'';
-    return `
-      <div class="band ${b.cls}" id="band-${b.id}">
-        <div class="band-inner ${reverse}">
-          <div class="band-text">
-            <h2>${b.name}</h2>
-            <p>${b.fa}</p>
-          </div>
-          ${b.img?`<img class="band-img" src="${b.img}" alt="${b.fa}" loading="lazy">`:`<div class="band-img-missing">عکس در انتظار تأمین</div>`}
-        </div>
-      </div>
-      <div class="band-products">
-        ${products.map(p=>`
-          <div class="band-card" onclick="openD('${p.id}')">
-            <div class="band-card-img">${p.photo?`<img src="${p.photo}" alt="${p.name}" loading="lazy">`:`<div class="band-card-missing">عکس در انتظار تأمین</div>`}</div>
-            <div class="band-card-body">
-              <div class="band-card-name">${p.name}</div>
-              <div class="band-card-price">${formatPrice(p.price)}</div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  }).join('');
-}
-
-function openD(pid){
-  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  const img=document.getElementById('d-img'),miss=document.getElementById('d-missing');
-  if(p.photo){img.src=p.photo;img.style.display='block';miss.style.display='none';}
-  else{img.style.display='none';miss.style.display='flex';}
-  document.getElementById('d-body').innerHTML=`
-    <h2 class="detail-title">${p.name}</h2>
-    <p class="detail-desc">${p.description}</p>
-    <div class="detail-price">${formatPrice(p.price)}</div>
-    <div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:#888;font-size:11px">—</span>'}</div></div>
-    <div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip warn">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:#888;font-size:11px">ندارد</span>'}</div></div>
-  `;
-  if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);
-  document.getElementById('detail').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-
-function closeD(){
-  document.getElementById('detail').classList.remove('open');
-  document.body.style.overflow='';
-  if(history&&history.replaceState)history.replaceState(null,'',location.pathname);
-}
-
-function formatPrice(price){
-  if(typeof price!=='number'||isNaN(price))return '—';
-  return price.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';
-}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
-renderBands();
+const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
+const BD=[{id:'hot-coffee',n:'HOT COFFEE',f:'قهوه گرم',c:'b1',im:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},{id:'breakfast',n:'BREAKFAST',f:'صبحانه',c:'b2',im:'images/avocado-toast-brunch-minimal-food-photog-1.jpg'},{id:'iced-coffee',n:'ICED COFFEE',f:'قهوه سرد',c:'b3',im:'images/iced-latte-coffee-cold-glass-layered-mil-1.jpg'},{id:'tea',n:'TEA',f:'چای',c:'b4',im:'images/saffron-tea-persian-glass-cup-1.jpg'},{id:'smoothies',n:'SMOOTHIES',f:'اسموتی',c:'b5',im:'images/fresh-juice-smoothie-colorful-glass-phot-1.jpg'},{id:'desserts',n:'DESSERTS',f:'دسر',c:'b6',im:'images/chocolate-brownie-fudgy-stack-plate-over-1.jpg'}];
+function rb(){document.getElementById('bands').innerHTML=BD.map((b,i)=>{const ps=PRODUCTS.filter(p=>p.category_id===b.id&&p.available).slice(0,4);const rv=i%2===1?'rv':'';
+return `<div class="band ${b.c}" id="band-${b.id}"><div class="bi ${rv}"><div class="bt"><h2>${b.n}</h2><p>${b.f}</p></div>${b.im?`<img class="bim" src="${b.im}" loading="lazy">`:`<div class="bim mi">عکس در انتظار تأمین</div>`}</div></div><div class="bp">${ps.map(p=>`<div class="bc" onclick="od('${p.id}')"><div class="bc-i">${p.photo?`<img src="${p.photo}" loading="lazy">`:`<div class="mi">عکس در انتظار تأمین</div>`}</div><div class="bc-b"><div class="bc-n">${p.name}</div><div class="bc-p">${fpr(p.price)}</div></div></div>`).join('')}</div>`}).join('');}
+function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
+document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:#888;font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:#888;font-size:11px">ندارد</span>'}</div></div>`;
+document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
+function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
+function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
+rb();
 </script>
 </body>
 </html>

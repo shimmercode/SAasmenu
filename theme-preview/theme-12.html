@@ -3,210 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>آتلیه قهوه — منوی دیجیتال</title>
+<title>آتلیه</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-
-:root{
-  --bg:#F0EEEC;
-  --card:#FFFFFF;
-  --text:#2C2C2C;
-  --text-muted:#999999;
-  --accent:#C41E2A;
-  --accent-hover:#A01822;
-}
-
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F0EEEC;--cd:#fff;--tx:#2C2C2C;--tm:#999;--ac:#C41E2A;--ah:#A01822}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden}
 img{max-width:100%;display:block}
-
 .app{max-width:900px;margin:0 auto;padding:30px 20px 60px}
-
-/* Header */
-.header{text-align:center;margin-bottom:24px}
-.header-logo{font-size:28px;font-weight:900;color:var(--text);margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
-.header-nav{display:flex;justify-content:center;gap:24px;margin-bottom:30px;font-size:12px;color:var(--text-muted);flex-wrap:wrap}
-.header-nav span{cursor:pointer;transition:color .2s}
-.header-nav span.active{color:var(--accent);font-weight:700}
-
-/* Category Pills */
+.hdr{text-align:center;margin-bottom:24px}
+.hdr-l{font-size:28px;font-weight:900;margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
+.hnav{display:flex;justify-content:center;gap:24px;margin-bottom:30px;font-size:12px;color:var(--tm);flex-wrap:wrap}
+.hnav span{cursor:pointer}
+.hnav span.ac{color:var(--ac);font-weight:700}
 .cats{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
-.cat-pill{padding:8px 20px;border-radius:999px;border:1.5px solid #ddd;background:var(--card);font-family:inherit;font-size:12px;font-weight:700;color:var(--text-muted);cursor:pointer;transition:all .2s}
-.cat-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* Section Title */
-.section-title{font-size:28px;font-weight:900;color:var(--accent);text-align:center;margin-bottom:24px;letter-spacing:2px;text-transform:uppercase}
-
-/* Grid */
+.cp{padding:8px 20px;border-radius:999px;border:1.5px solid #ddd;background:var(--cd);font-family:inherit;font-size:12px;font-weight:700;color:var(--tm);cursor:pointer}
+.cp.ac{background:var(--ac);color:#fff;border-color:var(--ac)}
+.st{font-size:28px;font-weight:900;color:var(--ac);text-align:center;margin-bottom:24px;letter-spacing:2px;text-transform:uppercase}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;transition:transform .2s;position:relative}
-.card:active{transform:scale(.97)}
-.card-img-wrap{width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 10px;background:#f0ebe4;position:relative}
-.card-img{width:100%;height:100%;object-fit:cover}
-.card-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0ebe4;color:var(--accent);font-size:8px;font-weight:700;text-align:center;padding:4px}
-.card-heart{position:absolute;top:10px;left:10px;width:24px;height:24px;cursor:pointer;display:grid;place-items:center}
-.card-heart svg{width:16px;height:16px}
-.card-heart svg.liked{color:var(--accent);fill:var(--accent)}
-.card-heart svg:not(.liked){color:#ddd;fill:none}
-.card-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:2px;text-align:center}
-.card-time{font-size:10px;color:var(--text-muted);text-align:center;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:4px}
-.card-time svg{width:12px;height:12px}
-.card-desc{font-size:10px;color:var(--text-muted);text-align:center;margin-bottom:12px;height:30px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
-.card-bottom{display:flex;justify-content:space-between;align-items:center}
-.card-price{font-size:14px;font-weight:800;color:var(--accent)}
-.card-add{padding:6px 14px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;transition:background .2s}
-.card-add:hover{background:var(--accent-hover)}
-
-/* Detail */
+.cd{background:var(--cd);border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;position:relative}
+.cd:active{transform:scale(.97)}
+.ciw{width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 10px;background:#f0ebe4;position:relative}
+.ciw img{width:100%;height:100%;object-fit:cover}
+.ciw .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0ebe4;color:var(--ac);font-size:8px;font-weight:700;text-align:center;padding:4px}
+.cht{position:absolute;top:10px;left:10px;width:24px;height:24px;cursor:pointer;display:grid;place-items:center}
+.cht svg{width:16px;height:16px}
+.cht svg.lk{color:var(--ac);fill:var(--ac)}
+.cht svg:not(.lk){color:#ddd;fill:none}
+.cn{font-size:14px;font-weight:800;text-align:center;margin-bottom:2px}
+.ct{font-size:10px;color:var(--tm);text-align:center;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:4px}
+.ct svg{width:12px;height:12px}
+.cds{font-size:10px;color:var(--tm);text-align:center;margin-bottom:12px;height:30px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
+.cbt{display:flex;justify-content:space-between;align-items:center}
+.cpr{font-size:14px;font-weight:800;color:var(--ac)}
+.cad{padding:6px 14px;border-radius:8px;background:var(--ac);color:#fff;border:none;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
+.cad:hover{background:var(--ah)}
 .detail{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
 .detail.open{transform:translateY(0)}
-.detail-hero{height:240px;position:relative}
-.detail-hero-img{width:100%;height:100%;object-fit:cover}
-.detail-hero-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0ebe4;color:var(--accent);font-size:11px;font-weight:700}
-.detail-back{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.detail-back svg{width:20px;height:20px;color:var(--text)}
-.detail-body{padding:20px 16px 80px}
-.detail-title{font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px}
-.detail-desc{font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.6}
-.detail-price{font-size:22px;font-weight:800;color:var(--accent);margin-bottom:18px}
-.detail-section{margin-bottom:16px}
-.detail-section h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:var(--text-muted)}
-.chip.warn{background:#FFF3E0;color:#E67E22}
-
-@media(max-width:768px){
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-}
-
-@media(max-width:480px){
-  .grid{grid-template-columns:1fr 1fr;gap:8px}
-  .app{padding:16px 10px 40px}
-  .card{padding:12px}
-  .card-img-wrap{width:64px;height:64px}
-  .card-name{font-size:12px}
-}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.dh{height:220px;position:relative}
+.dh img{width:100%;height:100%;object-fit:cover}
+.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0ebe4;color:var(--ac);font-size:11px;font-weight:700}
+.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.dbk svg{width:20px;height:20px;color:var(--tx)}
+.dbo{padding:20px 16px 80px}
+.dt{font-size:22px;font-weight:800;margin-bottom:6px}
+.dd{font-size:13px;color:var(--tm);margin-bottom:14px;line-height:1.6}
+.dp{font-size:22px;font-weight:800;color:var(--ac);margin-bottom:18px}
+.ds{margin-bottom:16px}
+.ds h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.chi{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:var(--tm)}
+.chi.w{background:#FFF3E0;color:#E67E22}
+@media(max-width:768px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:8px}.app{padding:16px 10px 40px}.cd{padding:12px}.ciw{width:64px;height:64px}.cn{font-size:12px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Header -->
-  <div class="header">
-    <div class="header-logo">آتلیه</div>
-  </div>
-
-  <!-- Nav -->
-  <div class="header-nav">
-    <span>خانه</span><span>خدمات</span><span>کمپین‌ها</span><span class="active">منو</span><span>رزرو</span><span>ورود</span>
-  </div>
-
-  <!-- Category Pills -->
+  <div class="hdr"><div class="hdr-l">آتلیه</div></div>
+  <div class="hnav"><span>خانه</span><span>خدمات</span><span>کمپین‌ها</span><span class="ac">منو</span><span>رزرو</span><span>ورود</span></div>
   <div class="cats" id="cats"></div>
-
-  <!-- Section Title -->
-  <div class="section-title" id="section-title">صبحانه</div>
-
-  <!-- Grid -->
+  <div class="st" id="st">صبحانه</div>
   <div class="grid" id="grid"></div>
-
-  <!-- Detail -->
-  <div class="detail" id="detail">
-    <div class="detail-hero">
-      <img class="detail-hero-img" id="d-img" src="">
-      <div class="detail-hero-missing" id="d-missing" style="display:none">عکس در انتظار تأمین</div>
-      <button class="detail-back" onclick="closeD()">
-        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="detail-body" id="d-body"></div>
-  </div>
+  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
 </div>
-
 <script src="data/products.js"></script>
 <script>
-const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-
-const CATS=[
-  {id:'breakfast',name:'صبحانه'},
-  {id:'hot-coffee',name:'قهوه گرم'},
-  {id:'iced-coffee',name:'قهوه سرد'},
-  {id:'tea',name:'چای'},
-  {id:'smoothies',name:'اسموتی'},
-  {id:'desserts',name:'دسر'}
-];
-
-let curCat='breakfast',liked=new Set();
-
-function renderCats(){
-  document.getElementById('cats').innerHTML=CATS.map(c=>`
-    <button class="cat-pill${c.id===curCat?' active':''}" onclick="setCat('${c.id}')">${c.name}</button>
-  `).join('');
-  const catName=CATS.find(c=>c.id===curCat)?.name||'';
-  document.getElementById('section-title').textContent=catName;
-}
-
-function setCat(c){curCat=c;renderCats();renderGrid();}
-
-function renderGrid(){
-  const items=PRODUCTS.filter(p=>p.category_id===curCat&&p.available).slice(0,12);
-  const times=['۵','۱۰','۱۵','۲۰','۲۵','۳۰','۳۵'];
-  document.getElementById('grid').innerHTML=items.map((p,i)=>`
-    <div class="card" onclick="openD('${p.id}')">
-      <div class="card-img-wrap">
-        ${p.photo?`<img class="card-img" src="${p.photo}" alt="${p.name}" loading="lazy">`:`<div class="card-missing">عکس در انتظار تأمین</div>`}
-      </div>
-      <div class="card-heart" onclick="event.stopPropagation();toggleLike('${p.id}',this)">
-        <svg viewBox="0 0 24 24" class="${liked.has(p.id)?'liked':''}"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" stroke-width="2"/></svg>
-      </div>
-      <div class="card-name">${p.name}</div>
-      <div class="card-time"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${times[i%times.length]} دقیقه</div>
-      <div class="card-desc">${p.description}</div>
-      <div class="card-bottom">
-        <div class="card-price">${formatPrice(p.price)}</div>
-        <button class="card-add" onclick="event.stopPropagation()">افزودن +</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function toggleLike(pid,el){
-  if(liked.has(pid)){liked.delete(pid);el.querySelector('svg').classList.remove('liked');el.querySelector('svg').setAttribute('fill','none');}
-  else{liked.add(pid);el.querySelector('svg').classList.add('liked');el.querySelector('svg').setAttribute('fill','currentColor');}
-}
-
-function openD(pid){
-  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  const img=document.getElementById('d-img'),miss=document.getElementById('d-missing');
-  if(p.photo){img.src=p.photo;img.style.display='block';miss.style.display='none';}
-  else{img.style.display='none';miss.style.display='flex';}
-  document.getElementById('d-body').innerHTML=`
-    <h2 class="detail-title">${p.name}</h2>
-    <p class="detail-desc">${p.description}</p>
-    <div class="detail-price">${formatPrice(p.price)}</div>
-    <div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:var(--text-muted);font-size:11px">—</span>'}</div></div>
-    <div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip warn">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:var(--text-muted);font-size:11px">ندارد</span>'}</div></div>
-  `;
-  if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);
-  document.getElementById('detail').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-
-function closeD(){
-  document.getElementById('detail').classList.remove('open');
-  document.body.style.overflow='';
-  if(history&&history.replaceState)history.replaceState(null,'',location.pathname);
-}
-
-function formatPrice(price){
-  if(typeof price!=='number'||isNaN(price))return '—';
-  return price.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';
-}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
-renderCats();renderGrid();
+const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
+const CT=[{id:'breakfast',n:'صبحانه'},{id:'hot-coffee',n:'قهوه گرم'},{id:'iced-coffee',n:'قهوه سرد'},{id:'tea',n:'چای'},{id:'smoothies',n:'اسموتی'},{id:'desserts',n:'دسر'}];
+let cc='breakfast',lk=new Set();
+function rc(){document.getElementById('cats').innerHTML=CT.map(c=>`<button class="cp${c.id===cc?' ac':''}" onclick="sc('${c.id}')">${c.n}</button>`).join('');document.getElementById('st').textContent=CT.find(c=>c.id===cc)?.n||'';}
+function sc(c){cc=c;rc();rg();}
+function rg(){const it=PRODUCTS.filter(p=>p.category_id===cc&&p.available).slice(0,12);const ts=['۵','۱۰','۱۵','۲۰','۲۵','۳۰','۳۵'];
+document.getElementById('grid').innerHTML=it.map((p,i)=>`<div class="cd" onclick="od('${p.id}')"><div class="ciw">${p.photo?`<img src="${p.photo}" loading="lazy">`:`<div class="mi">عکس در انتظار تأمین</div>`}</div><div class="cht" onclick="event.stopPropagation();tl('${p.id}',this)"><svg class="${lk.has(p.id)?'lk':''}" viewBox="0 0 24 24" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="cn">${p.name}</div><div class="ct"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${ts[i%ts.length]} دقیقه</div><div class="cds">${p.description}</div><div class="cbt"><div class="cpr">${fpr(p.price)}</div><button class="cad" onclick="event.stopPropagation()">افزودن +</button></div></div>`).join('');}
+function tl(pid,el){if(lk.has(pid)){lk.delete(pid);el.querySelector('svg').classList.remove('lk');el.querySelector('svg').setAttribute('fill','none');}else{lk.add(pid);el.querySelector('svg').classList.add('lk');el.querySelector('svg').setAttribute('fill','currentColor');}}
+function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
+document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">ندارد</span>'}</div></div>`;
+document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
+function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
+function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
+rc();rg();
 </script>
 </body>
 </html>

@@ -3,181 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>LUMIÈRE — Modern European Cuisine</title>
+<title>LUMIÈRE</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-
-:root{
-  --bg:#F5F2ED;
-  --text:#2C2C2C;
-  --text-muted:#888888;
-  --accent:#B8956A;
-  --accent-light:#D4B896;
-  --white:#FFFFFF;
-  --shadow:0 4px 20px rgba(0,0,0,.08);
-}
-
-body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23F5F2ED" width="100" height="100"/><path d="M0 50 Q25 45 50 50 Q75 55 100 50" stroke="%23E8E0D5" stroke-width="0.5" fill="none" opacity="0.3"/></svg>')}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F5F2ED;--tx:#2C2C2C;--tm:#888;--ac:#B8956A;--wh:#fff;--sh:0 4px 20px rgba(0,0,0,.08)}
+body{font-family:'YekanBakhFaNum','Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23F5F2ED" width="100" height="100"/><path d="M0 50 Q25 45 50 50 Q75 55 100 50" stroke="%23E8E0D5" stroke-width="0.5" fill="none" opacity="0.3"/></svg>')}
 img{max-width:100%;display:block}
-
 .app{max-width:800px;margin:0 auto;padding:40px 20px 60px}
-
-/* Header */
-.header{text-align:center;margin-bottom:50px}
-.header-logo{font-size:42px;font-weight:900;letter-spacing:12px;color:var(--text);margin-bottom:8px;font-family:'Vazirmatn',system-ui,sans-serif}
-.header-sub{font-size:11px;letter-spacing:4px;color:var(--text-muted);text-transform:uppercase}
-
-/* Item Row */
-.item-row{display:flex;align-items:center;gap:40px;margin-bottom:50px;cursor:pointer}
-.item-row.reverse{flex-direction:row-reverse}
-.item-row.reverse .item-text{text-align:right}
-
-.item-circle{width:220px;height:220px;border-radius:50%;overflow:hidden;flex:0 0 220px;position:relative;box-shadow:var(--shadow);border:6px solid var(--white)}
-.item-circle::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(0,0,0,.08);pointer-events:none}
-.item-circle img{width:100%;height:100%;object-fit:cover}
-.item-circle-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0ebe4;color:var(--accent);font-size:11px;font-weight:700;text-align:center;padding:8px}
-
-.item-text{flex:1}
-.item-title{font-size:36px;font-weight:300;font-style:italic;color:var(--text);margin-bottom:12px;font-family:'Vazirmatn',system-ui,sans-serif;line-height:1.2}
-.item-desc{font-size:11px;color:var(--text-muted);margin-bottom:16px;line-height:1.8;text-transform:uppercase;letter-spacing:1px}
-.item-price{font-size:18px;font-weight:700;color:var(--accent);letter-spacing:1px}
-
-/* Logo Bottom */
-.logo-bottom{text-align:center;margin-top:60px}
-.logo-circle{width:40px;height:40px;border:2px solid var(--accent);border-radius:50%;margin:0 auto 12px;display:grid;place-items:center}
-.logo-circle svg{width:20px;height:20px;color:var(--accent)}
-.logo-text{font-size:18px;font-weight:900;letter-spacing:8px;color:var(--text);margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
-.logo-tagline{font-size:10px;letter-spacing:3px;color:var(--text-muted);text-transform:uppercase}
-
-/* Detail */
+.hdr{text-align:center;margin-bottom:50px}
+.hdr-l{font-size:42px;font-weight:900;letter-spacing:12px;margin-bottom:8px;font-family:'Vazirmatn',system-ui,sans-serif}
+.hdr-s{font-size:11px;letter-spacing:4px;color:var(--tm);text-transform:uppercase}
+.ir{display:flex;align-items:center;gap:40px;margin-bottom:50px;cursor:pointer}
+.ir.rv{flex-direction:row-reverse}
+.ir.rv .itx{text-align:right}
+.ic{width:220px;height:220px;border-radius:50%;overflow:hidden;flex:0 0 220px;position:relative;box-shadow:var(--sh);border:6px solid var(--wh)}
+.ic::after{content:'';position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(0,0,0,.08);pointer-events:none}
+.ic img{width:100%;height:100%;object-fit:cover}
+.ic .mi{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0ebe4;color:var(--ac);font-size:11px;font-weight:700;text-align:center;padding:8px}
+.itx{flex:1}
+.it{font-size:36px;font-weight:300;font-style:italic;margin-bottom:12px;font-family:'Vazirmatn',system-ui,sans-serif;line-height:1.2}
+.id{font-size:11px;color:var(--tm);margin-bottom:16px;line-height:1.8;text-transform:uppercase;letter-spacing:1px}
+.ip{font-size:18px;font-weight:700;color:var(--ac);letter-spacing:1px}
+.lb{text-align:center;margin-top:60px}
+.lbc{width:40px;height:40px;border:2px solid var(--ac);border-radius:50%;margin:0 auto 12px;display:grid;place-items:center}
+.lbc svg{width:20px;height:20px;color:var(--ac)}
+.lbt{font-size:18px;font-weight:900;letter-spacing:8px;margin-bottom:4px;font-family:'Vazirmatn',system-ui,sans-serif}
+.lbg{font-size:10px;letter-spacing:3px;color:var(--tm);text-transform:uppercase}
 .detail{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .3s ease}
 .detail.open{transform:translateY(0)}
-.detail-hero{height:240px;position:relative}
-.detail-hero-img{width:100%;height:100%;object-fit:cover}
-.detail-hero-missing{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#f0ebe4;color:var(--accent);font-size:11px;font-weight:700}
-.detail-back{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:var(--shadow)}
-.detail-back svg{width:20px;height:20px;color:var(--text)}
-.detail-body{padding:20px 16px 80px}
-.detail-title{font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px}
-.detail-desc{font-size:13px;color:var(--text-muted);margin-bottom:14px;line-height:1.6}
-.detail-price{font-size:22px;font-weight:800;color:var(--accent);margin-bottom:18px}
-.detail-section{margin-bottom:16px}
-.detail-section h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:var(--text-muted)}
-.chip.warn{background:#FFF3E0;color:#E67E22}
-
-@media(max-width:768px){
-  .item-row,.item-row.reverse{flex-direction:column;text-align:center;gap:20px}
-  .item-circle{width:180px;height:180px}
-  .item-title{font-size:28px}
-  .header-logo{font-size:32px;letter-spacing:8px}
-}
-
-@media(max-width:480px){
-  .app{padding:20px 12px 40px}
-  .item-circle{width:150px;height:150px}
-  .item-title{font-size:24px}
-  .item-row{margin-bottom:30px}
-}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.dh{height:220px;position:relative}
+.dh img{width:100%;height:100%;object-fit:cover}
+.dh .mi{display:flex;align-items:center;justify-content:center;height:100%;background:#f0ebe4;color:var(--ac);font-size:11px;font-weight:700}
+.dbk{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;border:none;box-shadow:var(--sh)}
+.dbk svg{width:20px;height:20px;color:var(--tx)}
+.dbo{padding:20px 16px 80px}
+.dt{font-size:22px;font-weight:800;margin-bottom:6px}
+.dd{font-size:13px;color:var(--tm);margin-bottom:14px;line-height:1.6}
+.dp{font-size:22px;font-weight:800;color:var(--ac);margin-bottom:18px}
+.ds{margin-bottom:16px}
+.ds h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.chi{padding:6px 12px;border-radius:10px;background:#f5f0eb;font-size:11px;color:var(--tm)}
+.chi.w{background:#FFF3E0;color:#E67E22}
+@media(max-width:768px){.ir,.ir.rv{flex-direction:column;text-align:center;gap:20px}.ic{width:180px;height:180px}.it{font-size:28px}.hdr-l{font-size:32px;letter-spacing:8px}}
+@media(max-width:480px){.app{padding:20px 12px 40px}.ic{width:150px;height:150px}.it{font-size:24px}.ir{margin-bottom:30px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- Header -->
-  <div class="header">
-    <div class="header-logo">LUMIÈRE</div>
-    <div class="header-sub">Modern European Cuisine</div>
-  </div>
-
-  <!-- Items -->
+  <div class="hdr"><div class="hdr-l">LUMIÈRE</div><div class="hdr-s">Modern European Cuisine</div></div>
   <div id="items"></div>
-
-  <!-- Logo Bottom -->
-  <div class="logo-bottom">
-    <div class="logo-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div>
-    <div class="logo-text">LUMIÈRE</div>
-    <div class="logo-tagline">Where Ingredients Tell a Story</div>
-  </div>
-
-  <!-- Detail -->
-  <div class="detail" id="detail">
-    <div class="detail-hero">
-      <img class="detail-hero-img" id="d-img" src="">
-      <div class="detail-hero-missing" id="d-missing" style="display:none">عکس در انتظار تأمین</div>
-      <button class="detail-back" onclick="closeD()">
-        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="detail-body" id="d-body"></div>
-  </div>
+  <div class="lb"><div class="lbc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div><div class="lbt">LUMIÈRE</div><div class="lbg">Where Ingredients Tell a Story</div></div>
+  <div class="detail" id="dtl"><div class="dh"><img id="di" src=""><div class="mi" id="dm" style="display:none">عکس در انتظار تأمین</div><button class="dbk" onclick="cd()"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dbo" id="db"></div></div>
 </div>
-
 <script src="data/products.js"></script>
 <script>
-const ALLERGEN_FA={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
-
-const FEATURED=[
-  {id:'espresso',title:'Avocado Soup',desc:'Creamy avocado soup with salmon cubes, black sesame seeds & lime oil',price:125000,img:'images/avocado-toast-brunch-minimal-food-photog-1.jpg'},
-  {id:'latte',title:'Green Risotto',desc:'Basil risotto with poached egg, parmesan cheese & micro greens',price:165000,img:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},
-  {id:'cappuccino',title:'Beef Carpaccio',desc:'Beef carpaccio with truffle oil, crispy potato strings, capers & parmesan',price:155000,img:'images/specialty-coffee-latte-art-minimal-cafe--2.png'},
-  {id:'mocha',title:'Grilled Octopus',desc:'Grilled octopus with tomato sauce, potato purée & smoked paprika oil',price:185000,img:'images/specialty-coffee-latte-art-minimal-cafe--4.jpg'}
-];
-
-function renderItems(){
-  document.getElementById('items').innerHTML=FEATURED.map((item,i)=>{
-    const reverse=i%2===1?'reverse':'';
-    const product=PRODUCTS.find(p=>p.id===item.id);
-    const photo=item.img||product?.photo;
-    return `
-      <div class="item-row ${reverse}" onclick="openD('${item.id}')">
-        <div class="item-circle">
-          ${photo?`<img src="${photo}" alt="${item.title}" loading="lazy">`:`<div class="item-circle-missing">عکس در انتظار تأمین</div>`}
-        </div>
-        <div class="item-text">
-          <div class="item-title">${item.title}</div>
-          <div class="item-desc">${item.desc}</div>
-          <div class="item-price">${formatPrice(item.price)}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function openD(pid){
-  const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;
-  const img=document.getElementById('d-img'),miss=document.getElementById('d-missing');
-  if(p.photo){img.src=p.photo;img.style.display='block';miss.style.display='none';}
-  else{img.style.display='none';miss.style.display='flex';}
-  document.getElementById('d-body').innerHTML=`
-    <h2 class="detail-title">${p.name}</h2>
-    <p class="detail-desc">${p.description}</p>
-    <div class="detail-price">${formatPrice(p.price)}</div>
-    <div class="detail-section"><h4>مواد تشکیل‌دهنده</h4><div class="chips">${(p.ingredients||[]).map(i=>'<span class="chip">'+i+'</span>').join('')||'<span style="color:var(--text-muted);font-size:11px">—</span>'}</div></div>
-    <div class="detail-section"><h4>حساسیت‌زا</h4><div class="chips">${(p.allergens||[]).map(a=>'<span class="chip warn">'+(ALLERGEN_FA[a]||a)+'</span>').join('')||'<span style="color:var(--text-muted);font-size:11px">ندارد</span>'}</div></div>
-  `;
-  if(history&&history.replaceState)history.replaceState(null,'','#p-'+p.id);
-  document.getElementById('detail').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-
-function closeD(){
-  document.getElementById('detail').classList.remove('open');
-  document.body.style.overflow='';
-  if(history&&history.replaceState)history.replaceState(null,'',location.pathname);
-}
-
-function formatPrice(price){
-  if(typeof price!=='number'||isNaN(price))return '—';
-  return price.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';
-}
-
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
-renderItems();
+const AF={gluten:'گلوتن',milk:'لبنیات',egg:'تخم‌مرغ',nuts:'آجیل',peanut:'بادام‌زمینی',soy:'سویا',fish:'ماهی',shellfish:'سخت‌پوستان',sesame:'کنجد'};
+const FT=[{id:'espresso',t:'Avocado Soup',d:'Creamy avocado soup with salmon cubes, black sesame seeds & lime oil',p:125000,im:'images/avocado-toast-brunch-minimal-food-photog-1.jpg'},{id:'latte',t:'Green Risotto',d:'Basil risotto with poached egg, parmesan cheese & micro greens',p:165000,im:'images/specialty-coffee-latte-art-minimal-cafe--1.jpg'},{id:'cappuccino',t:'Beef Carpaccio',d:'Beef carpaccio with truffle oil, crispy potato strings, capers & parmesan',p:155000,im:'images/specialty-coffee-latte-art-minimal-cafe--2.png'},{id:'mocha',t:'Grilled Octopus',d:'Grilled octopus with tomato sauce, potato purée & smoked paprika oil',p:185000,im:'images/specialty-coffee-latte-art-minimal-cafe--4.jpg'}];
+function ri(){document.getElementById('items').innerHTML=FT.map((it,i)=>{const rv=i%2===1?'rv':'';const pr=PRODUCTS.find(p=>p.id===it.id);const ph=it.im||pr?.photo;
+return `<div class="ir ${rv}" onclick="od('${it.id}')"><div class="ic">${ph?`<img src="${ph}" loading="lazy">`:`<div class="mi">عکس در انتظار تأمین</div>`}</div><div class="itx"><div class="it">${it.t}</div><div class="id">${it.d}</div><div class="ip">${fpr(it.p)}</div></div></div>`}).join('');}
+function od(pid){const p=PRODUCTS.find(x=>x.id===pid);if(!p)return;const i=document.getElementById('di'),m=document.getElementById('dm');if(p.photo){i.src=p.photo;i.style.display='block';m.style.display='none';}else{i.style.display='none';m.style.display='flex';}
+document.getElementById('db').innerHTML=`<h2 class="dt">${p.name}</h2><p class="dd">${p.description}</p><div class="dp">${fpr(p.price)}</div><div class="ds"><h4>مواد تشکیل‌دهنده</h4><div class="ch">${(p.ingredients||[]).map(i=>'<span class="chi">'+i+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">—</span>'}</div></div><div class="ds"><h4>حساسیت‌زا</h4><div class="ch">${(p.allergens||[]).map(a=>'<span class="chi w">'+(AF[a]||a)+'</span>').join('')||'<span style="color:var(--tm);font-size:11px">ندارد</span>'}</div></div>`;
+document.getElementById('dtl').classList.add('open');document.body.style.overflow='hidden';}
+function cd(){document.getElementById('dtl').classList.remove('open');document.body.style.overflow='';}
+function fpr(p){if(typeof p!=='number'||isNaN(p))return '—';return p.toLocaleString('fa-IR').replace(/,/g,'٬')+' تومان';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cd();});
+ri();
 </script>
 </body>
 </html>
