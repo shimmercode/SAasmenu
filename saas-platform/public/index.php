@@ -17,10 +17,25 @@ $request = app('request');
 try {
     $response = $router->dispatch($request);
     $response->send();
-} catch (\Exception $e) {
-    $code = $e->getCode() ?: 500;
+} catch (\Throwable $e) {
+    $rawCode = (int)$e->getCode();
+    $code = ($rawCode >= 400 && $rawCode <= 599) ? $rawCode : 500;
+    error_log(sprintf(
+        '[HTTP %d] %s in %s:%d',
+        $code,
+        $e->getMessage(),
+        $e->getFile(),
+        $e->getLine()
+    ));
     $message = config('debug') ? $e->getMessage() : 'Internal Server Error';
-    http_response_code($code);
-    header('Content-Type: application/json');
-    echo json_encode(['error' => $message, 'status' => $code]);
+    if (!headers_sent()) {
+        http_response_code($code);
+        header('Content-Type: application/json; charset=utf-8');
+        header('X-Content-Type-Options: nosniff');
+    }
+    echo json_encode([
+        'success' => false,
+        'error' => $message,
+        'status' => $code,
+    ], JSON_UNESCAPED_UNICODE);
 }

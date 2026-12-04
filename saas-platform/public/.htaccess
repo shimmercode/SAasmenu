@@ -2,11 +2,23 @@
     RewriteEngine On
     RewriteBase /
 
+    # Preserve Authorization header on CGI/FastCGI/cPanel
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
     # Redirect to HTTPS (uncomment after SSL is active on cPanel)
     # RewriteCond %{HTTPS} off
     # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Handle front controller
+    # Never rewrite already-dispatched front controller
+    RewriteRule ^index\.php$ - [L]
+
+    # Route /admin and /admin/... SPA paths cleanly without colliding with /api/admin/...
+    RewriteCond %{REQUEST_URI} ^/admin(/.*)?$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^admin(/.*)?$ index.php [QSA,L]
+
+    # Handle front controller for all non-static routes (/api, /menu, /login, etc.)
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(.*)$ index.php [QSA,L]
@@ -14,17 +26,17 @@
 
 # Security headers
 <IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "SAMEORIGIN"
-    Header set X-XSS-Protection "1; mode=block"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
 # Prevent directory listing
 Options -Indexes
 
 # Protect sensitive files (Apache 2.4 + 2.2 fallback)
-<FilesMatch "(^\.env|\.(env|log|sql|md|lock|sh|json|bak)$)">
+<FilesMatch "(^\.env|^\.git|\.(env|log|sql|md|lock|sh|bak|yml|yaml|ini|dist)$|^composer\.(json|lock)$|^package(-lock)?\.json$)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

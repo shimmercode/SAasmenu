@@ -13,50 +13,54 @@ use App\Models\StoreTheme;
 use App\Models\Theme;
 
 class ThemeRenderer {
-    
+
     public function render(Tenant $tenant): string {
-        $storeTheme = StoreTheme::forTenant($tenant->id);
+        if (!$tenant->isActive()) {
+            return $this->renderError('فروشگاه در حال حاضر فعال نیست');
+        }
+
+        $storeTheme = StoreTheme::forTenant((int)$tenant->id);
         if (!$storeTheme) {
             return $this->renderError('قالب فعالی انتخاب نشده است');
         }
-        
+
         $theme = Theme::find($storeTheme->theme_id);
         if (!$theme || !$theme->is_active) {
             return $this->renderError('قالب در دسترس نیست');
         }
-        
+
         $restaurant = Restaurant::where('tenant_id', $tenant->id)[0] ?? null;
         if (!$restaurant || !$restaurant->is_published) {
             return $this->renderError('منو منتشر نشده است');
         }
-        
+
         $data = [
             'restaurant' => $restaurant->toArray(),
-            'categories' => $this->getMenuData($tenant->id),
+            'categories' => $this->getMenuData((int)$tenant->id),
             'theme' => $theme->toArray(),
-            'settings' => json_decode($storeTheme->custom_settings ?? '{}', true),
+            'settings' => json_decode($storeTheme->custom_settings ?? '{}', true) ?: [],
         ];
-        
+
         return $this->renderTheme($theme->slug, $data);
     }
-    
+
     private function getMenuData(int $tenantId): array {
         $categories = Category::whereTenant($tenantId);
         $visibleCategories = array_values(array_filter($categories, fn($c) => (bool)$c->is_visible));
-        
-        return array_map(function($category) use ($tenantId) {
+
+        return array_map(function ($category) use ($tenantId) {
             $products = Product::whereTenant($tenantId, (int)$category->id);
-            $visibleProducts = array_values(array_filter($products, function($p) {
+            $visibleProducts = array_values(array_filter($products, function ($p) {
                 return (bool)$p->is_visible;
             }));
-            
+
             return [
                 'id' => (int)$category->id,
                 'name' => $category->name,
                 'description' => $category->description,
                 'image' => $category->image_path,
                 'sort_order' => (int)$category->sort_order,
-                'products' => array_map(function($p) {
+                'products' => array_map(function ($p) {
                     $ingredients = is_array($p->ingredients) ? $p->ingredients : json_decode((string)($p->ingredients ?? '[]'), true);
                     $allergens = is_array($p->allergens) ? $p->allergens : json_decode((string)($p->allergens ?? '[]'), true);
                     return [
@@ -118,18 +122,18 @@ class ThemeRenderer {
         }
         return $out;
     }
-    
+
     private function renderTheme(string $slug, array $data): string {
         $safeSlug = basename($slug);
         if (!preg_match('/^[a-zA-Z0-9_-]+$/', $safeSlug)) {
             return $this->renderError('شناسه قالب نامعتبر است');
         }
         $path = BASE_PATH . '/resources/themes/' . $safeSlug . '/index.html';
-        
+
         if (!file_exists($path)) {
             return $this->renderError('قالب یافت نشد');
         }
-        
+
         $html = file_get_contents($path);
         $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         $bootScript = "<script>window.__MENU_DATA__={$json};</script>\n";
@@ -140,8 +144,9 @@ class ThemeRenderer {
 
         return str_replace('</body>', $bootScript . '</body>', $html);
     }
-    
+
     private function renderError(string $msg): string {
-        return "<!DOCTYPE html><html lang='fa' dir='rtl'><head><meta charset='UTF-8'><title>خطا</title></head><body><div style='text-align:center;padding:40px'><h1>خطا</h1><p>{$msg}</p></div></body></html>";
+        $safeMsg = htmlspecialchars($msg, ENT_QUOTES, 'UTF-8');
+        return "<!DOCTYPE html><html lang='fa' dir='rtl'><head><meta charset='UTF-8'><title>خطا</title></head><body><div style='text-align:center;padding:40px'><h1>خطا</h1><p>{$safeMsg}</p></div></body></html>";
     }
 }

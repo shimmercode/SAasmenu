@@ -15,6 +15,7 @@ saas-platform/storage/logs/*
 saas-platform/storage/cache/*
 saas-platform/storage/install.lock
 saas-platform/public/uploads/*
+!saas-platform/public/uploads/.htaccess
 
 # Archives, backups & local OS junk
 dist/

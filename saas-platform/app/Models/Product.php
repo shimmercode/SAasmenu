@@ -18,7 +18,7 @@ class Product extends Model {
         return ProductImage::where('product_id', $this->id);
     }
     
-    public static function whereTenant(int $tenantId, int $categoryId = null): array {
+    public static function whereTenant(int $tenantId, ?int $categoryId = null): array {
         $sql = "SELECT * FROM products WHERE tenant_id = :tenant_id";
         $params = ['tenant_id' => $tenantId];
         

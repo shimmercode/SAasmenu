@@ -1,43 +1,34 @@
 <?php
+/**
+ * Tenant Middleware
+ * Identifies tenant from subdomain or verified custom domain.
+ */
+
 namespace App\Core\Http\Middleware;
 
-use App\Models\Tenant;
 use App\Core\Http\Request;
 use App\Core\Http\Response;
+use App\Models\Tenant;
 
 class TenantMiddleware {
     public function handle(Request $request, callable $next) {
-        $host = $request->host();
-        $subdomain = $this->extractSubdomain($host);
-        
-        $tenant = null;
-        if ($subdomain) {
-            $tenant = Tenant::findBySubdomain($subdomain);
+        $host = $request->hostWithoutPort();
+        if ($host === '') {
+            return Response::error('Invalid host', 400);
         }
-        
+
+        $tenant = Tenant::resolveByHost($host);
         if (!$tenant) {
-            $tenant = Tenant::findByDomain($host);
+            return Response::notFound('Store not found');
         }
-        
-        if (!$tenant) {
-            return Response::notFound('Tenant not found');
-        }
-        
+
         if (!$tenant->isActive()) {
-            return Response::forbidden('Tenant is not active');
+            return Response::forbidden('Store is suspended or inactive');
         }
-        
-        // Store tenant in request context
-        $GLOBALS['current_tenant'] = $tenant;
-        
+
+        $request->setAttribute('tenant', $tenant);
+        app()->instance('tenant', $tenant);
+
         return $next($request);
-    }
-    
-    private function extractSubdomain(string $host): ?string {
-        $parts = explode('.', $host);
-        if (count($parts) >= 3) {
-            return $parts[0];
-        }
-        return null;
     }
 }
