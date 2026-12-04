@@ -218,7 +218,7 @@ class ThemeCatalogService {
             }
 
             $id = $dbRow ? (int)$dbRow->id : null;
-            $isActive = $dbRow ? (bool)$dbRow->is_active : $hasFiles;
+            $isActive = $dbRow ? (bool)(int)$dbRow->is_active : $hasFiles;
             $rendererCompatible = $hasFiles && $this->checkRendererCompatibility($themesDir . '/' . $slug . '/index.html');
 
             $items[] = [
@@ -233,11 +233,14 @@ class ThemeCatalogService {
                 'is_active' => $isActive,
                 'is_installed' => $hasFiles,
                 'in_database' => $dbRow !== null,
-                'is_premium' => $dbRow ? (bool)$dbRow->is_premium : false,
+                'is_premium' => $dbRow ? (bool)(int)$dbRow->is_premium : false,
                 'usage_count' => $id !== null ? ($usageMap[$id] ?? 0) : 0,
                 'file_path' => $hasFiles ? "resources/themes/{$slug}/index.html" : null,
                 'renderer_compatible' => $rendererCompatible,
-                'preview_url' => "/api/themes/{$slug}/preview",
+                'demo_url' => "/demo/{$slug}",
+                'demo_render_url' => "/demo/{$slug}/render",
+                'preview_url' => "/demo/{$slug}/render",
+                'tenant_preview_url' => "/api/themes/{$slug}/preview",
                 'admin_preview_url' => "/api/admin/themes/{$slug}/preview",
             ];
         }

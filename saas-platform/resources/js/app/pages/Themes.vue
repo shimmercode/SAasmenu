@@ -59,7 +59,7 @@
           </div>
         </div>
         <div class="iframe-stage">
-          <iframe :src="previewTheme.preview_url" :class="['preview-frame', device]" title="پیش‌نمایش زنده قالب"></iframe>
+          <iframe :src="previewTheme.tenant_preview_url || previewTheme.preview_url" :class="['preview-frame', device]" title="پیش‌نمایش زنده قالب"></iframe>
         </div>
       </div>
     </div>

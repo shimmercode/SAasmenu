@@ -10,16 +10,17 @@
       </a>
     </div>
 
+    <div v-if="themeAppliedBanner" class="alert-success">{{ themeAppliedBanner }}</div>
     <div v-if="error" class="alert-error">{{ error }}</div>
     <div v-else-if="loading" class="empty-box">در حال بارگذاری...</div>
 
     <template v-else>
       <div v-if="!data.has_tenant" class="setup-banner">
         <h3>حساب رستوران شما هنوز راه‌اندازی کامل نشده است</h3>
-        <p>برای فعال‌سازی منو، ابتدا پلن اشتراک را انتخاب کرده و اطلاعات رستوران را تکمیل کنید.</p>
+        <p>برای فعال‌سازی منو، مراحل سریع انتخاب پلن، ثبت رستوران و ذخیره قالب را تکمیل کنید.</p>
         <div class="banner-actions">
-          <router-link to="/subscription" class="btn-primary">انتخاب پلن و اشتراک</router-link>
-          <router-link to="/restaurant" class="btn-outline">تنظیمات رستوران</router-link>
+          <router-link to="/onboarding" class="btn-primary">شروع راه‌اندازی سریع</router-link>
+          <router-link to="/subscription" class="btn-outline">مشاهده پلن‌ها</router-link>
         </div>
       </div>
 
@@ -46,7 +47,7 @@
         <div class="panel">
           <div class="panel-head">
             <h2>قالب فعال منو</h2>
-            <router-link to="/themes" class="link-more">تغییر قالب</router-link>
+            <router-link to="/panel/themes" class="link-more">تغییر قالب</router-link>
           </div>
           <div v-if="data.active_theme" class="theme-preview-row">
             <img v-if="data.active_theme.preview_image" :src="data.active_theme.preview_image" :alt="data.active_theme.name">
@@ -57,7 +58,7 @@
             </div>
           </div>
           <div v-else class="empty-inline">
-            هنوز قالبی انتخاب نشده است. <router-link to="/themes">از گالری انتخاب کنید</router-link>.
+            هنوز قالبی انتخاب نشده است. <router-link to="/panel/themes">از گالری انتخاب کنید</router-link>.
           </div>
         </div>
 
@@ -79,15 +80,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import AppShell from '../components/AppShell.vue'
 import { useApi } from '../composables/useApi'
 import { formatFaNumber, translateStatus } from '../utils/format'
 
+const route = useRoute()
 const { get, extractErrorMessage } = useApi()
 const data = ref<any>({})
 const loading = ref(true)
 const error = ref('')
+const themeAppliedBanner = computed(() =>
+  typeof route.query.theme_applied === 'string' && route.query.theme_applied
+    ? `قالب انتخابی (${route.query.theme_applied}) با موفقیت روی رستوران شما ذخیره شد.`
+    : ''
+)
 
 onMounted(async () => {
   try {
@@ -105,6 +113,7 @@ onMounted(async () => {
 .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; h1 { font-size: 22px; font-weight: 700; } .subtitle { font-size: 13.5px; color: #64748b; margin-top: 4px; } }
 .btn-primary { display: inline-block; background: #4f46e5; color: #fff; padding: 9px 18px; border-radius: 9px; text-decoration: none; font-size: 13px; font-weight: 600; }
 .btn-outline { display: inline-block; background: #fff; color: #334155; border: 1px solid #cbd5e1; padding: 9px 18px; border-radius: 9px; text-decoration: none; font-size: 13px; font-weight: 600; }
+.alert-success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 13.5px; }
 .alert-error { background: #fff1f2; color: #be123c; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; }
 .empty-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 48px; text-align: center; color: #64748b; }
 .setup-banner { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 14px; padding: 20px; margin-bottom: 20px; h3 { color: #312e81; margin-bottom: 6px; } p { font-size: 13.5px; color: #4338ca; margin-bottom: 12px; } .banner-actions { display: flex; gap: 10px; } }

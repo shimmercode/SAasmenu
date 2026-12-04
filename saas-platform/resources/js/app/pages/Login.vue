@@ -1,8 +1,13 @@
 <template>
-  <div class="auth-page">
+  <div class="auth-page" dir="rtl" lang="fa">
     <div class="auth-card">
+      <router-link to="/" class="back-home">← بازگشت به صفحه اصلی</router-link>
       <h1>ورود به حساب</h1>
       <p class="subtitle">به پنل مدیریت منوی دیجیتال خوش آمدید</p>
+
+      <div v-if="pendingTheme" class="theme-intent-banner">
+        پس از ورود، قالب انتخاب‌شده (<strong dir="ltr">{{ pendingTheme }}</strong>) برای رستوران شما اعمال خواهد شد.
+      </div>
 
       <form @submit.prevent="handleLogin">
         <div class="form-group">
@@ -22,24 +27,32 @@
         </button>
       </form>
 
-      <p class="link">حساب ندارید؟ <router-link to="/register">ثبت‌نام کنید</router-link></p>
+      <p class="link">
+        حساب ندارید؟
+        <router-link :to="{ path: '/register', query: pendingTheme ? { theme: pendingTheme } : {} }">ثبت‌نام کنید</router-link>
+      </p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
-import { extractErrorMessage } from '../composables/useApi'
+import { useApi } from '../composables/useApi'
+import { getPendingTheme, clearPendingTheme } from '../utils/themeIntent'
 
+const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const { post, extractErrorMessage } = useApi()
 
 const email = ref('')
 const password = ref('')
 const error = ref('')
 const loading = ref(false)
+
+const pendingTheme = computed(() => getPendingTheme(route.query.theme))
 
 async function handleLogin() {
   error.value = ''
@@ -48,11 +61,34 @@ async function handleLogin() {
   try {
     const response = await auth.login(email.value, password.value)
     if (response?.success) {
-      if (response.data?.user?.role === 'super-admin') {
+      const user = response.data?.user
+      if (user?.role === 'super-admin') {
         window.location.href = '/admin'
-      } else {
-        router.push('/dashboard')
+        return
       }
+
+      const themeSlug = pendingTheme.value
+      if (user?.tenant_id && themeSlug) {
+        try {
+          const applyRes = await post('/onboarding/theme', { slug: themeSlug })
+          if (applyRes?.success) {
+            clearPendingTheme()
+            router.push({ path: '/dashboard', query: { theme_applied: themeSlug } })
+            return
+          }
+        } catch {
+          // If restaurant/subscription isn't ready yet, continue via onboarding
+        }
+        router.push({ path: '/onboarding', query: { theme: themeSlug } })
+        return
+      }
+
+      if (!user?.tenant_id) {
+        router.push({ path: '/onboarding', query: themeSlug ? { theme: themeSlug } : {} })
+        return
+      }
+
+      router.push('/dashboard')
     } else {
       error.value = response?.error || 'خطا در ورود'
     }
@@ -81,8 +117,20 @@ async function handleLogin() {
   border: 1px solid #e2e8f0;
   width: 100%;
   max-width: 410px;
-  h1 { font-size: 24px; margin-bottom: 6px; color: #0f172a; }
-  .subtitle { color: #64748b; margin-bottom: 26px; font-size: 13.5px; }
+  h1 { font-size: 24px; margin: 10px 0 6px; color: #0f172a; }
+  .subtitle { color: #64748b; margin-bottom: 20px; font-size: 13.5px; }
+}
+
+.back-home { font-size: 12.5px; color: #4f46e5; text-decoration: none; font-weight: 600; }
+
+.theme-intent-banner {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  margin-bottom: 16px;
 }
 
 .form-group {

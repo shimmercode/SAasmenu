@@ -91,7 +91,7 @@ class TenantController {
     }
 
     public function themes(): Response {
-        $tenantId = AuthService::tenantId();
+        $tenantId = AuthService::check() ? AuthService::tenantId() : null;
         $catalog = new ThemeCatalogService();
         $all = $catalog->listAll(true);
         $activeThemes = array_values(array_filter($all, fn($t) => !empty($t['is_active']) && !empty($t['is_installed'])));
@@ -114,6 +114,37 @@ class TenantController {
             'selected_theme_id' => $selectedThemeId,
             'selected_slug' => $selectedSlug,
         ]);
+    }
+
+    public function publicDemoRender(string $slug): Response {
+        $safeSlug = basename($slug);
+        if (!preg_match('/^[a-zA-Z0-9_-]+$/', $safeSlug)) {
+            return Response::html($this->renderDemoNotice('شناسه قالب نامعتبر است.'), 404);
+        }
+
+        $catalog = new ThemeCatalogService();
+        $item = $catalog->findBySlug($safeSlug, false);
+        if (!$item || empty($item['is_installed'])) {
+            return Response::html($this->renderDemoNotice('فایل این قالب روی سرور یافت نشد.'), 404);
+        }
+        if (empty($item['is_active'])) {
+            return Response::html($this->renderDemoNotice('این قالب در حال حاضر توسط مدیریت غیرفعال شده است.'), 404);
+        }
+
+        $renderer = new ThemeRenderer();
+        return Response::html($renderer->renderPreview($safeSlug, null));
+    }
+
+    private function renderDemoNotice(string $message): string {
+        $safe = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
+        return '<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            . '<title>پیش‌نمایش قالب</title></head>'
+            . '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#f8fafc;font-family:Tahoma,sans-serif;padding:24px;text-align:center">'
+            . '<div style="max-width:440px;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:28px">'
+            . '<h1 style="margin:0 0 10px;font-size:20px">دموی قالب در دسترس نیست</h1>'
+            . '<p style="margin:0 0 18px;color:#cbd5e1;font-size:14px">' . $safe . '</p>'
+            . '<a href="/themes" style="display:inline-block;padding:10px 20px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-size:13px">بازگشت به گالری قالب‌ها</a>'
+            . '</div></body></html>';
     }
 
     public function previewTheme(string $slug): Response {

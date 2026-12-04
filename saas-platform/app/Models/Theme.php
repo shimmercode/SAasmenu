@@ -10,7 +10,7 @@ class Theme extends Model {
     ];
     
     public static function active(): array {
-        return static::where('is_active', true);
+        return static::where('is_active', 1);
     }
     
     public static function findBySlug(string $slug): ?self {

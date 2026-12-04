@@ -28,8 +28,11 @@
         <router-link to="/products" active-class="active" class="nav-item" @click="mobileOpen = false">
           <UtensilsCrossed :size="19" /><span v-if="!collapsed">محصولات</span>
         </router-link>
-        <router-link to="/themes" active-class="active" class="nav-item" @click="mobileOpen = false">
+        <router-link to="/panel/themes" active-class="active" class="nav-item" @click="mobileOpen = false">
           <Palette :size="19" /><span v-if="!collapsed">گالری و انتخاب قالب</span>
+        </router-link>
+        <router-link to="/themes" class="nav-item" @click="mobileOpen = false">
+          <Globe :size="19" /><span v-if="!collapsed">نمایش دموهای عمومی</span>
         </router-link>
         <router-link to="/restaurant" active-class="active" class="nav-item" @click="mobileOpen = false">
           <Store :size="19" /><span v-if="!collapsed">تنظیمات رستوران</span>

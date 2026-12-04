@@ -70,13 +70,17 @@ $router->get('/menu', function (Request $request) {
     return Response::html($renderer->render($tenant));
 });
 
+// Public isolated live theme demo render (no login required, controlled sample data)
+$router->get('/demo/{slug}/render', [TenantController::class, 'publicDemoRender']);
+
 // Frontend Vue SPA browser routes
 $serveAppSpa = function () {
     return Response::html(render_vite_html(BASE_PATH . '/resources/views/app.html', 'resources/js/app/main.ts'));
 };
 foreach ([
-    '/login', '/register', '/dashboard',
-    '/categories', '/products', '/themes',
+    '/login', '/register', '/onboarding', '/dashboard',
+    '/categories', '/products', '/themes', '/panel/themes',
+    '/demo/{slug}',
     '/restaurant', '/domains', '/qr',
     '/media', '/subscription',
 ] as $spaRoute) {
@@ -123,10 +127,11 @@ $router->group(['prefix' => '/api'], function (Router $router) {
         ]);
     });
 
-    // Public auth, plans & onboarding registration
+    // Public auth, plans, public theme catalog & onboarding registration
     $router->post('/auth/register', [OnboardingController::class, 'register']);
     $router->post('/auth/login', [AuthController::class, 'login']);
     $router->get('/plans', [TenantController::class, 'plans']);
+    $router->get('/themes', [TenantController::class, 'themes']);
 
     // Public payment callback
     $router->get('/payment/callback', [PaymentController::class, 'callback']);
@@ -139,9 +144,8 @@ $router->group(['prefix' => '/api'], function (Router $router) {
         $router->post('/auth/logout', [AuthController::class, 'logout']);
         $router->put('/auth/password', [AuthController::class, 'changePassword']);
 
-        // Tenant dashboard & theme gallery
+        // Tenant dashboard & authenticated theme preview
         $router->get('/dashboard', [TenantController::class, 'dashboard']);
-        $router->get('/themes', [TenantController::class, 'themes']);
         $router->get('/themes/{slug}/preview', [TenantController::class, 'previewTheme']);
 
         // Onboarding

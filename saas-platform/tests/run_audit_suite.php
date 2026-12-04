@@ -805,6 +805,91 @@ foreach (['/admin', '/admin/dashboard', '/admin/themes', '/admin/tenants', '/adm
     assertTrue(str_contains($r['raw'], 'preload-helper-'), "Admin route {$admRoute} injects Vazirmatn font CSS");
 }
 
+// ---------------------------------------------------------------------------
+// TEST GROUP 9: Public SaaS Website, Unauthenticated Gallery, All 16 Live Demos,
+// All-16 Theme Selection & Render Switch, and Safe Theme Deactivation Rules
+// ---------------------------------------------------------------------------
+
+// 9.1 Unauthenticated visitor accesses Landing, Public Gallery API, Plans API, and all 16 Live Demos
+AuthService::logout();
+$pubThemesRes = dispatchApi('GET', '/api/themes');
+assertSame(200, $pubThemesRes['status'], 'Public GET /api/themes works without login');
+assertTrue(count($pubThemesRes['json']['data']['themes'] ?? []) === 16, 'Public gallery returns all 16 active themes');
+
+$pubPlansRes = dispatchApi('GET', '/api/plans');
+assertSame(200, $pubPlansRes['status'], 'Public GET /api/plans works without login');
+assertTrue(count($pubPlansRes['json']['data']['plans'] ?? []) >= 2, 'Public pricing returns real DB plans');
+
+foreach (['/', '/themes', '/demo/theme-01', '/demo/theme-16', '/onboarding', '/panel/themes'] as $pubSpa) {
+    $r = dispatchApi('GET', $pubSpa, [], [], ['ACCEPT' => 'text/html']);
+    assertSame(200, $r['status'], "Public/SPA route {$pubSpa} responds 200");
+    assertTrue(str_contains($r['raw'], 'id="app"'), "Route {$pubSpa} loads app shell");
+}
+
+// 9.2 All 16 /demo/theme-XX/render render independently via ThemeRenderer without login & without production data
+foreach (range(1, 16) as $idx) {
+    $slug = sprintf('theme-%02d', $idx);
+    $demoRes = dispatchApi('GET', "/demo/{$slug}/render", [], [], ['ACCEPT' => 'text/html']);
+    assertSame(200, $demoRes['status'], "Public demo /demo/{$slug}/render returns 200");
+    assertTrue(str_contains($demoRes['raw'], 'window.__MENU_DATA__'), "Public demo {$slug} uses ThemeRenderer __MENU_DATA__");
+    assertTrue(str_contains($demoRes['raw'], 'رستوران و کافه سرآشپز'), "Public demo {$slug} uses isolated sample restaurant");
+    assertTrue(!str_contains($demoRes['raw'], 'چلوکباب ویژه دقیق'), "Public demo {$slug} never leaks production Tenant A products");
+}
+
+// Non-existent theme returns honest 404 (never falls back silently to another theme)
+$missingDemo = dispatchApi('GET', '/demo/theme-999/render', [], [], ['ACCEPT' => 'text/html']);
+assertSame(404, $missingDemo['status'], 'Missing theme /demo/theme-999/render returns 404');
+
+// 9.3 Every single one of the 16 themes can be selected by Tenant A & actually changes public menu output
+AuthService::logout();
+dispatchApi('POST', '/api/auth/login', ['email' => 'ownera@example.com', 'password' => 'NewStrongPass456']);
+$renderedSnapshots = [];
+foreach (range(1, 16) as $idx) {
+    $slug = sprintf('theme-%02d', $idx);
+    $sel = dispatchApi('POST', '/api/onboarding/theme', ['slug' => $slug]);
+    assertSame(200, $sel['status'], "Tenant A selects {$slug} successfully");
+    $menuOut = dispatchApi('GET', '/menu', [], ['store' => 'cafe-alpha'], ['ACCEPT' => 'text/html']);
+    assertSame(200, $menuOut['status'], "Public menu renders with {$slug}");
+    assertTrue(str_contains($menuOut['raw'], 'چلوکباب ویژه دقیق'), "Public menu with {$slug} contains Tenant A real item");
+    $renderedSnapshots[$slug] = md5($menuOut['raw']);
+}
+assertTrue(count(array_unique(array_values($renderedSnapshots))) === 16, 'Each of the 16 themes produces distinct rendered HTML output');
+
+// 9.4 Deactivating theme-16 hides it from public gallery & new selection, WITHOUT breaking Tenant A's existing menu!
+AuthService::logout();
+dispatchApi('POST', '/api/auth/login', ['email' => 'super@platform.com', 'password' => 'SuperSecret123!']);
+$deactRes = dispatchApi('POST', '/api/admin/themes/theme-16/toggle');
+assertSame(200, $deactRes['status'], 'Admin deactivates theme-16');
+assertSame(false, $deactRes['json']['data']['is_active'] ?? null, 'theme-16 is_active is false in DB');
+
+// Public gallery hides deactivated theme-16
+AuthService::logout();
+$afterDeactThemes = dispatchApi('GET', '/api/themes');
+$slugsAfter = array_column($afterDeactThemes['json']['data']['themes'] ?? [], 'slug');
+assertTrue(!in_array('theme-16', $slugsAfter, true), 'Deactivated theme-16 excluded from public /api/themes');
+assertSame(15, count($slugsAfter), 'Public gallery shows 15 active themes');
+
+// Public demo for deactivated theme-16 returns 404
+$deactDemo = dispatchApi('GET', '/demo/theme-16/render', [], [], ['ACCEPT' => 'text/html']);
+assertSame(404, $deactDemo['status'], 'Deactivated theme-16 public demo returns 404');
+
+// Existing Tenant A (which already had theme-16 selected) STILL renders cleanly!
+$existingMenuStillOk = dispatchApi('GET', '/menu', [], ['store' => 'cafe-alpha'], ['ACCEPT' => 'text/html']);
+assertSame(200, $existingMenuStillOk['status'], 'Existing tenant using deactivated theme-16 still renders 200');
+assertTrue(str_contains($existingMenuStillOk['raw'], 'چلوکباب ویژه دقیق'), 'Existing tenant menu data intact after theme deactivation');
+
+// Tenant B CANNOT newly select deactivated theme-16
+dispatchApi('POST', '/api/auth/login', ['email' => 'ownerb@example.com', 'password' => 'StrongPass123']);
+$tenantBSelectDeact = dispatchApi('POST', '/api/onboarding/theme', ['slug' => 'theme-16']);
+assertSame(400, $tenantBSelectDeact['status'], 'Inactive theme-16 rejected for new tenant selection (400)');
+
+// Re-activate theme-16 so default catalog has all 16 active
+AuthService::logout();
+dispatchApi('POST', '/api/auth/login', ['email' => 'super@platform.com', 'password' => 'SuperSecret123!']);
+$reactRes = dispatchApi('POST', '/api/admin/themes/theme-16/toggle');
+assertSame(200, $reactRes['status'], 'Admin re-activates theme-16');
+assertSame(true, $reactRes['json']['data']['is_active'] ?? null, 'theme-16 is_active restored to true');
+
 echo json_encode([
     'php_version' => PHP_VERSION,
     'passed' => $passed,

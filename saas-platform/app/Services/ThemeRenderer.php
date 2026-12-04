@@ -25,8 +25,16 @@ class ThemeRenderer {
         }
 
         $theme = Theme::find($storeTheme->theme_id);
-        if (!$theme || !$theme->is_active) {
+        if (!$theme) {
             return $this->renderError('قالب در دسترس نیست');
+        }
+
+        // Note: if an admin later deactivates a theme (is_active = 0), existing restaurants
+        // that already activated it continue rendering cleanly as long as theme files exist on disk.
+        // Only new selections are restricted to active themes.
+        $themeFile = BASE_PATH . '/resources/themes/' . basename((string)$theme->slug) . '/index.html';
+        if (!is_file($themeFile)) {
+            return $this->renderError('فایل قالب انتخاب‌شده روی سرور موجود نیست');
         }
 
         $restaurant = Restaurant::where('tenant_id', $tenant->id)[0] ?? null;

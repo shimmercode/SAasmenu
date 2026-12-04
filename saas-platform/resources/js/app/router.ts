@@ -7,6 +7,16 @@ const routes: RouteRecordRaw[] = [
     component: () => import('./pages/Home.vue'),
   },
   {
+    path: '/themes',
+    name: 'public-themes',
+    component: () => import('./pages/PublicThemes.vue'),
+  },
+  {
+    path: '/demo/:slug',
+    name: 'demo-view',
+    component: () => import('./pages/DemoView.vue'),
+  },
+  {
     path: '/login',
     name: 'login',
     component: () => import('./pages/Login.vue'),
@@ -15,6 +25,12 @@ const routes: RouteRecordRaw[] = [
     path: '/register',
     name: 'register',
     component: () => import('./pages/Register.vue'),
+  },
+  {
+    path: '/onboarding',
+    name: 'onboarding',
+    component: () => import('./pages/Onboarding.vue'),
+    meta: { requiresAuth: true, breadcrumb: 'راه‌اندازی رستوران' },
   },
   {
     path: '/dashboard',
@@ -35,8 +51,8 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, breadcrumb: 'محصولات منو' },
   },
   {
-    path: '/themes',
-    name: 'themes',
+    path: '/panel/themes',
+    name: 'panel-themes',
     component: () => import('./pages/Themes.vue'),
     meta: { requiresAuth: true, breadcrumb: 'انتخاب قالب منو' },
   },
@@ -72,7 +88,7 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/dashboard',
+    redirect: '/',
   },
 ]
 
