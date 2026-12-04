@@ -4,6 +4,8 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [vue()],
+  publicDir: false,
+  base: '/build/',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'resources/js'),
@@ -11,6 +13,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'public/build',
+    emptyOutDir: true,
     manifest: true,
     rollupOptions: {
       input: {

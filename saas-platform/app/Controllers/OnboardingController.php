@@ -94,8 +94,15 @@ class OnboardingController {
         }
 
         $themeId = (int)$request->input('theme_id', 0);
+        $slug = trim((string)$request->input('slug', ''));
+
+        if ($themeId <= 0 && $slug !== '') {
+            $catalogItem = (new \App\Services\ThemeCatalogService())->findBySlug($slug, true);
+            $themeId = (int)($catalogItem['id'] ?? 0);
+        }
+
         if ($themeId <= 0) {
-            return Response::error('Valid theme_id is required', 400);
+            return Response::error('Valid theme_id or slug is required', 400);
         }
 
         $service = new OnboardingService();

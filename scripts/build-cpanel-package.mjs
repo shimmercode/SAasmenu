@@ -81,9 +81,14 @@ for (const sub of ['js', 'assets', '.vite']) {
   }
 }
 
-// 3. 5 Persian cPanel guides at package root
+// 3. Persian cPanel guides + v1.1.0 audit/QA/rollback guides at package root
 for (const guide of ['INSTALL.md', 'CPANEL-CHECKLIST.md', 'DATABASE-MIGRATION.md', 'SECURITY.md', 'TROUBLESHOOTING.md']) {
   copyPath(`docs/cpanel/${guide}`, guide);
+}
+for (const doc of ['AUDIT-REPORT.md', 'QA-REPORT.md', 'CPANEL-INSTALL-AND-ROLLBACK.md']) {
+  if (fs.existsSync(path.join(repoRoot, `docs/release-v1.1.0/${doc}`))) {
+    copyPath(`docs/release-v1.1.0/${doc}`, doc);
+  }
 }
 
 // 4. Writable placeholders (no 777, no logs/uploads data)

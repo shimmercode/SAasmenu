@@ -44,6 +44,140 @@ class ThemeRenderer {
         return $this->renderTheme($theme->slug, $data);
     }
 
+    public function renderPreview(string $slug, ?Tenant $tenant = null): string {
+        $safeSlug = basename($slug);
+        if (!preg_match('/^[a-zA-Z0-9_-]+$/', $safeSlug)) {
+            return $this->renderError('شناسه قالب نامعتبر است');
+        }
+
+        $path = BASE_PATH . '/resources/themes/' . $safeSlug . '/index.html';
+        if (!is_file($path)) {
+            return $this->renderError('فایل قالب یافت نشد');
+        }
+
+        $themeModel = Theme::findBySlug($safeSlug);
+        $catalog = (new ThemeCatalogService())->findBySlug($safeSlug, false);
+
+        if ($tenant) {
+            $restaurant = Restaurant::where('tenant_id', $tenant->id)[0] ?? null;
+            $categories = $this->getMenuData((int)$tenant->id);
+            if ($restaurant && !empty($categories)) {
+                return $this->renderTheme($safeSlug, [
+                    'restaurant' => $restaurant->toArray(),
+                    'categories' => $categories,
+                    'theme' => $themeModel ? $themeModel->toArray() : ['slug' => $safeSlug, 'name' => $catalog['name'] ?? $safeSlug],
+                    'settings' => ['currency' => 'تومان'],
+                ]);
+            }
+        }
+
+        // Rich realistic preview dataset when no tenant menu is attached yet (never persisted)
+        $sampleData = [
+            'restaurant' => [
+                'name' => 'رستوران و کافه سرآشپز',
+                'name_en' => 'Sarashpaz Kitchen & Cafe',
+                'description' => 'پیش‌نمایش زنده قالب ' . ($catalog['name'] ?? $safeSlug),
+                'phone' => '۰۲۱-۸۸۷۷۶۶۵۵',
+                'address' => 'تهران، خیابان فرشته، نبش کوچه باغ',
+                'working_hours' => 'همه‌روزه از ۸ صبح تا ۲۳:۳۰',
+                'instagram' => '@sarashpaz.menu',
+            ],
+            'theme' => $themeModel ? $themeModel->toArray() : ['slug' => $safeSlug, 'name' => $catalog['name'] ?? $safeSlug],
+            'settings' => ['currency' => 'تومان'],
+            'categories' => [
+                [
+                    'id' => 101,
+                    'name' => 'غذاهای اصلی و کباب‌ها',
+                    'description' => 'پخت روز با مواد اولیه تازه',
+                    'image' => '/themes-assets/images/persian-koobideh-kebab-with-rice-grilled-1.webp',
+                    'sort_order' => 1,
+                    'products' => [
+                        [
+                            'id' => 1001,
+                            'name' => 'چلوکباب کوبیده زعفرانی مخصوص',
+                            'description' => 'دو سیخ کباب گوشت گوسفندی و گوساله به همراه برنج ایرانی زعفرانی و گوجه کبابی',
+                            'price' => 385000,
+                            'image' => '/themes-assets/images/persian-koobideh-kebab-with-rice-grilled-1.webp',
+                            'ingredients' => ['گوشت تازه گوسفندی', 'برنج طارم', 'زعفران قائنات'],
+                            'allergens' => [],
+                            'nutrition' => ['calories' => 780, 'protein_g' => 42, 'carbs_g' => 68, 'fat_g' => 32],
+                            'is_available' => true,
+                            'is_featured' => true,
+                        ],
+                        [
+                            'id' => 1002,
+                            'name' => 'استیک دنده گریل‌شده با سس قارچ',
+                            'description' => 'گوشت راسته مزه‌دارشده با رزماری، پوره سیب‌زمینی و سبزیجات کبابی',
+                            'price' => 640000,
+                            'image' => '/themes-assets/images/tomahawk-steak-smoke.webp',
+                            'ingredients' => ['استیک راسته', 'رزماری', 'قارچ تازه'],
+                            'allergens' => ['لبنیات'],
+                            'nutrition' => ['calories' => 690, 'protein_g' => 54, 'carbs_g' => 24, 'fat_g' => 38],
+                            'is_available' => true,
+                            'is_featured' => true,
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 102,
+                    'name' => 'کافه و نوشیدنی‌های گرم',
+                    'description' => 'رست تخصصی و دم‌آوری تازه',
+                    'image' => '/themes-assets/images/specialty-coffee-latte-art-minimal-cafe--1.webp',
+                    'sort_order' => 2,
+                    'products' => [
+                        [
+                            'id' => 1003,
+                            'name' => 'لاته آرت اسپشیالتی',
+                            'description' => 'اسپرسو دابل‌شات عربیکا با فوم مخملی شیر تازه',
+                            'price' => 145000,
+                            'image' => '/themes-assets/images/specialty-coffee-latte-art-minimal-cafe--1.webp',
+                            'ingredients' => ['قهوه عربیکا', 'شیر تازه'],
+                            'allergens' => ['لبنیات'],
+                            'nutrition' => ['calories' => 160, 'protein_g' => 8, 'carbs_g' => 14, 'fat_g' => 7],
+                            'is_available' => true,
+                            'is_featured' => true,
+                        ],
+                        [
+                            'id' => 1004,
+                            'name' => 'شربت زعفران و گلاب سنتی',
+                            'description' => 'خنک و معطر با تخم شربتی، زعفران دم‌کرده و یخ قالبی',
+                            'price' => 115000,
+                            'image' => '/themes-assets/images/sharbat-zaferan-persian.webp',
+                            'ingredients' => ['زعفران', 'گلاب کاشان', 'تخم شربتی'],
+                            'allergens' => [],
+                            'nutrition' => ['calories' => 95, 'protein_g' => 1, 'carbs_g' => 22, 'fat_g' => 0],
+                            'is_available' => true,
+                            'is_featured' => false,
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 103,
+                    'name' => 'پیش‌غذا و دسر',
+                    'description' => 'شروع و پایان دلپذیر وعده',
+                    'image' => '/themes-assets/images/tiramisu-italian-dessert-slice-cocoa-pla-1.webp',
+                    'sort_order' => 3,
+                    'products' => [
+                        [
+                            'id' => 1005,
+                            'name' => 'تیرامیسو کلاسیک ایتالیایی',
+                            'description' => 'بیسکویت لیدی‌فینگر آغشته به اسپرسو با کرم ماسکارپونه و پودر کاکائو',
+                            'price' => 195000,
+                            'image' => '/themes-assets/images/tiramisu-italian-dessert-slice-cocoa-pla-1.webp',
+                            'ingredients' => ['ماسکارپونه', 'اسپرسو', 'کاکائو'],
+                            'allergens' => ['گلوتن', 'لبنیات', 'تخم‌مرغ'],
+                            'nutrition' => ['calories' => 340, 'protein_g' => 7, 'carbs_g' => 36, 'fat_g' => 19],
+                            'is_available' => true,
+                            'is_featured' => true,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        return $this->renderTheme($safeSlug, $sampleData);
+    }
+
     private function getMenuData(int $tenantId): array {
         $categories = Category::whereTenant($tenantId);
         $visibleCategories = array_values(array_filter($categories, fn($c) => (bool)$c->is_visible));

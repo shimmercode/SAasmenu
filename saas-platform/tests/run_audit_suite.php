@@ -694,6 +694,117 @@ foreach (QrCode::where('tenant_id', $tenantAId) as $qr) {
     }
 }
 
+// ---------------------------------------------------------------------------
+// TEST GROUP 8: v1.1.0 Theme Gallery (16 Themes), Live Preview, Tenant Dashboard,
+// Unrounded Price Fidelity, Admin Users/Subscriptions & Vite Manifest CSS/JS
+// ---------------------------------------------------------------------------
+
+// 8.1 Super Admin Theme Catalog returns all 16 themes + usage counts + preview images
+$adminThemesRes = dispatchApi('GET', '/api/admin/themes');
+assertSame(200, $adminThemesRes['status'], 'v1.1.0 GET /api/admin/themes returns 200');
+$adminThemesList = $adminThemesRes['json']['data']['themes'] ?? [];
+$installedThemes = array_values(array_filter($adminThemesList, fn($t) => !empty($t['is_installed'])));
+assertTrue(count($installedThemes) === 16, 'v1.1.0 Admin themes discovers all 16 themes on disk', 'got ' . count($installedThemes));
+foreach (['theme-01', 'theme-04', 'theme-10', 'theme-14', 'theme-16'] as $slugCheck) {
+    $found = array_values(array_filter($adminThemesList, fn($t) => ($t['slug'] ?? '') === $slugCheck));
+    assertTrue(count($found) === 1, "Admin themes contains {$slugCheck}");
+    assertTrue(!empty($found[0]['preview_image']), "{$slugCheck} has preview_image path");
+    assertTrue(($found[0]['renderer_compatible'] ?? false) === true, "{$slugCheck} is marked ThemeRenderer compatible");
+}
+
+// 8.2 Admin theme toggle works even for disk-only theme (syncs DB row automatically)
+$toggleRes = dispatchApi('POST', '/api/admin/themes/theme-16/toggle');
+assertSame(200, $toggleRes['status'], 'v1.1.0 POST /api/admin/themes/theme-16/toggle succeeds');
+assertSame(false, $toggleRes['json']['data']['is_active'] ?? null, 'theme-16 toggled to inactive');
+$toggleBackRes = dispatchApi('POST', '/api/admin/themes/theme-16/toggle');
+assertSame(200, $toggleBackRes['status'], 'v1.1.0 toggle theme-16 back succeeds');
+assertSame(true, $toggleBackRes['json']['data']['is_active'] ?? null, 'theme-16 toggled back to active');
+
+// 8.3 Admin live preview renders isolated HTML for all 16 themes without modifying disk files
+foreach (range(1, 16) as $idx) {
+    $slug = sprintf('theme-%02d', $idx);
+    $prevRes = dispatchApi('GET', "/api/admin/themes/{$slug}/preview", [], [], ['ACCEPT' => 'text/html']);
+    assertSame(200, $prevRes['status'], "Admin live preview {$slug} returns 200 HTML");
+    assertTrue(str_contains($prevRes['raw'], 'window.__MENU_DATA__'), "Live preview {$slug} injects window.__MENU_DATA__");
+}
+
+// 8.4 Admin dashboard, subscriptions, payments (no secrets), users
+$admDash = dispatchApi('GET', '/api/admin/dashboard');
+assertSame(200, $admDash['status'], 'v1.1.0 GET /api/admin/dashboard returns 200');
+assertTrue(isset($admDash['json']['data']['total_tenants']), 'Admin dashboard returns total_tenants');
+assertTrue(isset($admDash['json']['data']['recent_registrations']), 'Admin dashboard returns recent_registrations');
+
+$admSubs = dispatchApi('GET', '/api/admin/subscriptions');
+assertSame(200, $admSubs['status'], 'v1.1.0 GET /api/admin/subscriptions returns 200');
+assertTrue(is_array($admSubs['json']['data']['subscriptions'] ?? null), 'Admin subscriptions returns array');
+
+$admUsers = dispatchApi('GET', '/api/admin/users');
+assertSame(200, $admUsers['status'], 'v1.1.0 GET /api/admin/users returns 200');
+$usersRaw = json_encode($admUsers['json']['data'] ?? []);
+assertTrue(!str_contains($usersRaw, '"password"') && !str_contains($usersRaw, 'remember_token'), 'Admin users never leaks password or remember_token');
+
+$payRaw = json_encode($payListRes['json']['data'] ?? []);
+assertTrue(!str_contains($payRaw, '"metadata"') && !str_contains($payRaw, 'secret'), 'Admin payments does not expose sensitive gateway metadata');
+
+// 8.5 Tenant dashboard, theme gallery, slug-based theme selection, and unrounded price fidelity
+AuthService::logout();
+dispatchApi('POST', '/api/auth/login', ['email' => 'ownera@example.com', 'password' => 'NewStrongPass456']);
+
+$tenantDash = dispatchApi('GET', '/api/dashboard');
+assertSame(200, $tenantDash['status'], 'v1.1.0 GET /api/dashboard returns 200 for tenant owner');
+assertSame(true, $tenantDash['json']['data']['has_tenant'] ?? null, 'Tenant dashboard reports has_tenant=true');
+assertTrue(($tenantDash['json']['data']['categories_count'] ?? 0) >= 1, 'Tenant dashboard reports real categories_count');
+assertTrue(($tenantDash['json']['data']['products_count'] ?? 0) >= 1, 'Tenant dashboard reports real products_count');
+
+$tenantThemes = dispatchApi('GET', '/api/themes');
+assertSame(200, $tenantThemes['status'], 'v1.1.0 GET /api/themes returns 200');
+assertTrue(count($tenantThemes['json']['data']['themes'] ?? []) === 16, 'Tenant theme gallery returns all 16 active themes');
+
+// Select theme-15 by slug (auto-syncs DB row & sets store_themes)
+$selSlugRes = dispatchApi('POST', '/api/onboarding/theme', ['slug' => 'theme-15']);
+assertSame(200, $selSlugRes['status'], 'v1.1.0 POST /api/onboarding/theme works with slug=theme-15');
+assertSame('theme-15', $selSlugRes['json']['data']['slug'] ?? null, 'Active theme slug updated to theme-15');
+
+// Exact unrounded decimal price persistence (145250.5 must stay 145250.5!)
+$exactProdRes = dispatchApi('POST', '/api/products', [
+    'category_id' => $catAId,
+    'name' => 'چلوکباب ویژه دقیق',
+    'price' => 145250.5,
+]);
+assertSame(201, $exactProdRes['status'], 'Exact decimal price product created');
+assertSame(145250.5, (float)($exactProdRes['json']['data']['price'] ?? 0), 'Exact price 145250.5 persisted without rounding');
+
+// Tenant preview renders with Tenant A's real restaurant & items
+$tPrevRes = dispatchApi('GET', '/api/themes/theme-14/preview', [], [], ['ACCEPT' => 'text/html']);
+assertSame(200, $tPrevRes['status'], 'Tenant preview /api/themes/theme-14/preview returns 200');
+assertTrue(str_contains($tPrevRes['raw'], 'چلوکباب ویژه دقیق'), 'Tenant preview injects real tenant product');
+
+// 8.6 SPA Routes + Vite Manifest CSS (including Vazirmatn preload-helper CSS) + Admin RBAC
+foreach (['/', '/login', '/dashboard', '/categories', '/products', '/themes', '/restaurant', '/domains', '/qr', '/media', '/subscription'] as $spaRoute) {
+    $r = dispatchApi('GET', $spaRoute, [], [], ['ACCEPT' => 'text/html']);
+    assertSame(200, $r['status'], "SPA route {$spaRoute} returns 200 HTML");
+    assertTrue(str_contains($r['raw'], 'id="app"'), "SPA route {$spaRoute} renders #app shell");
+    assertTrue(str_contains($r['raw'], '/build/js/app.js'), "SPA route {$spaRoute} resolves /build/js/app.js");
+    assertTrue(str_contains($r['raw'], 'preload-helper-'), "SPA route {$spaRoute} injects shared font CSS from manifest imports");
+}
+
+// Tenant user hitting /admin/* browser route must get 403
+foreach (['/admin', '/admin/dashboard', '/admin/themes', '/admin/tenants', '/admin/plans', '/admin/payments', '/admin/stats'] as $admRoute) {
+    $r = dispatchApi('GET', $admRoute, [], [], ['ACCEPT' => 'text/html']);
+    assertSame(403, $r['status'], "Non-super-admin on {$admRoute} gets 403");
+}
+
+// Super Admin hitting /admin/* browser routes gets 200 HTML with admin bundle + Vazirmatn CSS
+AuthService::logout();
+dispatchApi('POST', '/api/auth/login', ['email' => 'super@platform.com', 'password' => 'SuperSecret123!']);
+foreach (['/admin', '/admin/dashboard', '/admin/themes', '/admin/tenants', '/admin/plans', '/admin/payments', '/admin/stats'] as $admRoute) {
+    $r = dispatchApi('GET', $admRoute, [], [], ['ACCEPT' => 'text/html']);
+    assertSame(200, $r['status'], "Super Admin on {$admRoute} gets 200 HTML");
+    assertTrue(str_contains($r['raw'], 'id="admin"'), "Admin route {$admRoute} renders #admin shell");
+    assertTrue(str_contains($r['raw'], '/build/js/admin.js'), "Admin route {$admRoute} resolves /build/js/admin.js");
+    assertTrue(str_contains($r['raw'], 'preload-helper-'), "Admin route {$admRoute} injects Vazirmatn font CSS");
+}
+
 echo json_encode([
     'php_version' => PHP_VERSION,
     'passed' => $passed,

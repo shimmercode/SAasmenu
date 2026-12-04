@@ -217,6 +217,7 @@ class OnboardingService {
         return [
             'success' => true,
             'theme_id' => (int)$theme->id,
+            'slug' => (string)$theme->slug,
             'step' => 'create_menu',
         ];
     }

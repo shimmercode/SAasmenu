@@ -160,12 +160,31 @@ if (!function_exists('render_vite_html')) {
             return $html;
         }
         $entry = $manifest[$entryKey];
-        $cssTags = '';
-        if (!empty($entry['css']) && is_array($entry['css'])) {
-            foreach ($entry['css'] as $cssRel) {
-                $href = '/build/' . ltrim((string)$cssRel, '/');
-                $cssTags .= '  <link rel="stylesheet" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">' . "\n";
+        $cssFiles = [];
+        $visited = [];
+        $collectCss = function (string $key) use (&$collectCss, &$cssFiles, &$visited, $manifest): void {
+            if (isset($visited[$key]) || empty($manifest[$key]) || !is_array($manifest[$key])) {
+                return;
             }
+            $visited[$key] = true;
+            $chunk = $manifest[$key];
+            if (!empty($chunk['imports']) && is_array($chunk['imports'])) {
+                foreach ($chunk['imports'] as $imp) {
+                    $collectCss((string)$imp);
+                }
+            }
+            if (!empty($chunk['css']) && is_array($chunk['css'])) {
+                foreach ($chunk['css'] as $cssRel) {
+                    $cssFiles[(string)$cssRel] = true;
+                }
+            }
+        };
+        $collectCss($entryKey);
+
+        $cssTags = '';
+        foreach (array_keys($cssFiles) as $cssRel) {
+            $href = '/build/' . ltrim($cssRel, '/');
+            $cssTags .= '  <link rel="stylesheet" href="' . htmlspecialchars($href, ENT_QUOTES, 'UTF-8') . '">' . "\n";
         }
         if ($cssTags !== '') {
             $html = preg_replace(
